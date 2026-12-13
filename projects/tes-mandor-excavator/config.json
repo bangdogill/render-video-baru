@@ -1,0 +1,20 @@
+{
+ "assets": [
+  "site-manager-d60b95",
+  "tracked-excavator-8ebd3c",
+  "construction-worker-c1ad8c",
+  "site-traffic-cone-d3ce94",
+  "spoil-heap-9aaa11",
+  "scaffold-bay-4e051b",
+  "rebar-assembly-889031",
+  "oak-tree-50ee7c"
+ ],
+ "channel": "Clockwork Site",
+ "duration": 9,
+ "fps": 30,
+ "height": 1920,
+ "kicker": "CONSTRUCTION SITE",
+ "title": "The foreman checks the excavator",
+ "vo": "Morning on site. The foreman walks over to check the excavator before digging starts. Everything must be ready before the first bucket hits the ground.",
+ "width": 1080
+}

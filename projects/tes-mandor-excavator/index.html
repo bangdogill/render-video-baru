@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Tes sistem render baru</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#bfe3f2;font-family:system-ui,sans-serif}
+  #header{position:fixed;top:0;left:0;right:0;height:12%;box-sizing:border-box;
+    padding:44px 56px 0;color:#fff;pointer-events:none;
+    background:linear-gradient(rgba(10,24,38,.72),rgba(10,24,38,0))}
+  #kicker{font-size:30px;font-weight:800;letter-spacing:6px;color:#ffd23f}
+  #title{font-size:58px;font-weight:800;line-height:1.08;margin-top:10px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+  #badge{position:absolute;top:44px;right:56px;background:#ff7a1a;color:#fff;font-size:28px;font-weight:800;padding:10px 22px;border-radius:999px}
+  #footer{position:fixed;left:0;right:0;bottom:0;height:18%;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;padding-top:36px;pointer-events:none}
+  #subtitle{background:rgba(8,16,26,.82);border-radius:26px;padding:30px 44px;max-width:88%;text-align:center;color:#cfd8e3;font-size:56px;font-weight:700;line-height:1.25}
+  #subtitle .on{color:#ffd23f}
+  #credit{position:fixed;right:28px;bottom:26px;color:rgba(255,255,255,.9);
+    font-size:26px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+</style>
+<script type="importmap">{"imports":{
+  "three":"https://unpkg.com/three@0.180.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.180.0/examples/jsm/"}}</script>
+</head><body>
+<div id="header"><div id="kicker"></div><div id="title"></div><div id="badge"></div></div>
+<div id="footer"><div id="subtitle"></div></div>
+<div id="credit">Aset 3D: Polyfork (CC BY 4.0)</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#bfe3f2');
+scene.fog = new THREE.Fog('#cfe9f5', 34, 80);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 200);
+scene.add(new THREE.HemisphereLight('#ffffff', '#8a7a5f', 1.15));
+const sun = new THREE.DirectionalLight('#fff2d8', 2.4);
+sun.position.set(14, 22, 10);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -22; sun.shadow.camera.right = 22;
+sun.shadow.camera.top = 22; sun.shadow.camera.bottom = -22;
+scene.add(sun);
+
+// Tanah site: hamparan tanah cokelat + jalur jalan mandor.
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(90, 90),
+  new THREE.MeshStandardMaterial({ color: '#b08954', roughness: 1 }));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+const path = new THREE.Mesh(
+  new THREE.PlaneGeometry(20, 2.4),
+  new THREE.MeshStandardMaterial({ color: '#8d8578', roughness: 1 }));
+path.rotation.x = -Math.PI / 2;
+path.position.set(-2, 0.02, 2.6);
+path.receiveShadow = true;
+scene.add(path);
+
+const loader = new GLTFLoader();
+const load = id => loader.loadAsync(`assets/${id}.glb`);
+function place(gltf, x, z, ry = 0, s = 1) {
+  const o = gltf.scene;
+  o.position.set(x, 0, z); o.rotation.y = ry; o.scale.setScalar(s);
+  o.traverse(n => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+  scene.add(o);
+  return o;
+}
+function clip(gltf, name) {
+  const mixer = new THREE.AnimationMixer(gltf.scene);
+  const c = gltf.animations.find(a => a.name.toLowerCase() === name);
+  if (c) mixer.clipAction(c).play();
+  return mixer;
+}
+
+const [mandorG, excavG, workerG, coneG, heapG, scaffoldG, rebarG, treeG] = await Promise.all([
+  load('site-manager-d60b95'), load('tracked-excavator-8ebd3c'),
+  load('construction-worker-c1ad8c'), load('site-traffic-cone-d3ce94'),
+  load('spoil-heap-9aaa11'), load('scaffold-bay-4e051b'),
+  load('rebar-assembly-889031'), load('oak-tree-50ee7c'),
+]);
+
+const mandor = place(mandorG, -8, 2.6, Math.PI / 2, 1.9);
+const mandorMixer = clip(mandorG, 'walk');
+const excavator = place(excavG, 5.5, -1.5, -0.7);
+const worker = place(workerG, 2.2, 4.6, 2.6, 1.9);
+const workerMixer = clip(workerG, 'idle');
+place(heapG, 8.5, 2.5, 0.4);
+place(scaffoldG, -3.5, -6.5, 0.15);
+place(rebarG, 0.5, -6.8, -0.1);
+place(treeG, -11, -7, 0, 1.3);
+place(treeG, 12, -8, 1.2, 1.5);
+for (const x of [-6, -2, 2]) place(coneG, x, 4.3);
+
+const subtitleEl = document.getElementById('subtitle');
+const cfg = await (await fetch('config.json')).json();
+document.getElementById('kicker').textContent = cfg.kicker ?? '';
+document.getElementById('title').textContent = cfg.title ?? '';
+document.getElementById('badge').textContent = cfg.channel ?? '';
+let words = [];
+try { words = await (await fetch('../../out/words.json')).json(); } catch {}
+const groups = [];
+for (let i = 0; i < words.length; i += 4) groups.push(words.slice(i, i + 4));
+function renderSubtitle(t) {
+  const g = groups.find(g => t >= g[0].start - 0.1 && t <= g[g.length - 1].end + 0.25);
+  subtitleEl.style.display = g ? 'block' : 'none';
+  if (!g) return;
+  subtitleEl.innerHTML = g.map(w =>
+    `<span class="${t >= w.start ? 'on' : ''}">${w.word}</span>`).join(' ');
+}
+const clamp01 = v => Math.min(1, Math.max(0, v));
+const smooth = v => { v = clamp01(v); return v * v * (3 - 2 * v); };
+
+window.__setTime = t => {
+  // Mandor jalan dari kiri berhenti menghadap excavator (0-6 dtk), lalu diam.
+  const walkP = smooth(t / 6);
+  mandor.position.x = -8 + walkP * 9.2;
+  mandor.rotation.y = Math.PI / 2 - smooth((t - 6) / 1.2) * 0.9;
+  mandorMixer.setTime(t < 6 ? t : 6);
+  workerMixer.setTime(t);
+  // Excavator berputar pelan (slew) sepanjang video.
+  excavator.rotation.y = -0.7 + Math.sin(t * 0.45) * 0.5;
+  // Kamera dolly masuk mengikuti mandor.
+  const camP = smooth(t / 10);
+  camera.position.set(-4 + camP * 6.5, 7.5 - camP * 2.2, 17 - camP * 4.5);
+  camera.lookAt(mandor.position.x * 0.55 + 1.2, 1.6, 0);
+  renderSubtitle(t);
+  renderer.render(scene, camera);
+};
+window.__setTime(0);
+window.__ready = true;
+</script></body></html>
