@@ -25,6 +25,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { loadCameraViews, applyCameraViews } from '../../engine/camera-views.js';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(innerWidth, innerHeight);
@@ -98,6 +99,8 @@ for (const x of [-6, -2, 2]) place(coneG, x, 4.3);
 
 const subtitleEl = document.getElementById('subtitle');
 const cfg = await (await fetch('config.json')).json();
+// Kamera diatur dari camera.json proyek ini (daftar shot), bukan angka di kode.
+const cameraShots = await loadCameraViews();
 document.getElementById('kicker').textContent = cfg.kicker ?? '';
 document.getElementById('title').textContent = cfg.title ?? '';
 document.getElementById('badge').textContent = cfg.channel ?? '';
@@ -124,10 +127,8 @@ window.__setTime = t => {
   workerMixer.setTime(t);
   // Excavator berputar pelan (slew) sepanjang video.
   excavator.rotation.y = -0.7 + Math.sin(t * 0.45) * 0.5;
-  // Kamera dolly masuk mengikuti mandor.
-  const camP = smooth(t / 10);
-  camera.position.set(-4 + camP * 6.5, 7.5 - camP * 2.2, 17 - camP * 4.5);
-  camera.lookAt(mandor.position.x * 0.55 + 1.2, 1.6, 0);
+  // Kamera mengikuti daftar shot di camera.json.
+  applyCameraViews(camera, cameraShots, t);
   renderSubtitle(t);
   renderer.render(scene, camera);
 };

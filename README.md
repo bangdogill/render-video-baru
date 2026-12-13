@@ -18,6 +18,33 @@ Scene wajib menyediakan:
 - `window.__ready = true` setelah semua aset termuat.
 - `window.__setTime(t)` — mengatur seluruh keadaan visual pada detik `t`.
 
+## Pengaturan camera views
+Kamera tiap proyek diatur di `projects/<nama>/camera.json`, bukan angka yang
+nempel di kode scene. Isinya daftar shot; scene membacanya lewat
+`engine/camera-views.js` (`loadCameraViews()` + `applyCameraViews(camera, shots, t)`
+di dalam `__setTime`).
+
+```json
+{ "shots": [
+  { "name": "wide-pembuka", "start": 0, "end": 2.2,
+    "position": { "from": [-7, 8, 20], "to": [-5.5, 7.5, 19] },
+    "target":   { "from": [1.5, 1.8, -1], "to": [1.2, 1.8, -0.8] },
+    "fov": 50, "easing": "smooth" }
+] }
+```
+
+- `name` — nama view (mis. wide-pembuka, medium-mandor, close-sinyal,
+  low-tracking, over-shoulder-mesin, diagram, wide-payoff).
+- `start`/`end` — detik shot mulai dan selesai. Shot aktif = shot terakhir
+  yang `start`-nya sudah lewat; potongan antar-shot adalah cut keras.
+- `position.from/to` — posisi kamera [x, y, z] awal dan akhir shot
+  (`to` boleh dihilangkan untuk kamera diam).
+- `target.from/to` — titik yang dilihat kamera [x, y, z] awal dan akhir.
+- `fov` — sudut pandang vertikal; angka tetap atau `[awal, akhir]` untuk zoom.
+- `easing` — `linear`, `smooth` (default), `easeIn`, `easeOut`, `easeInOut`.
+
+Patokan framing: hero >= 25% tinggi frame di beat akting, langit <= 35%.
+
 ## Kredit
 Aset 3D: Polyfork (https://polyfork.dev), CC BY 4.0.
 
