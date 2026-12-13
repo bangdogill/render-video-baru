@@ -1,0 +1,62 @@
+name: Render video baru
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Folder proyek di projects/
+        required: true
+        default: tes-mandor-excavator
+  push:
+    branches: [main]
+    paths:
+      - 'projects/**'
+      - 'engine/**'
+      - '.github/workflows/render.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pasang Chromium dan alat VO/subtitle
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+          pip install piper-tts faster-whisper "av==13.1.0"
+      - name: Ambil aset Polyfork
+        run: node engine/fetch-assets.mjs "projects/${{ inputs.project || 'tes-mandor-excavator' }}"
+      - name: Buat VO Inggris (Piper) dari naskah config
+        run: |
+          mkdir -p out
+          VO=$(node -e "console.log(require('./projects/${{ inputs.project || 'tes-mandor-excavator' }}/config.json').vo)")
+          echo "naskah: $VO"
+          engine/make-vo.sh "$VO" out/vo.wav
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/vo.wav
+      - name: Timestamp kata-per-kata (faster-whisper)
+        run: |
+          VO=$(node -e "console.log(require('./projects/${{ inputs.project || 'tes-mandor-excavator' }}/config.json').vo)")
+          python engine/word-timestamps.py out/vo.wav out/words.json en base "$VO"
+          cat out/words.json
+      - name: Render frame (scene + header/footer overlay)
+        run: node engine/capture.mjs "projects/${{ inputs.project || 'tes-mandor-excavator' }}" out/video-tanpa-suara.mp4
+      - name: Gabung VO, loudness -14 LUFS
+        run: node engine/burn-subtitle.mjs out/video-tanpa-suara.mp4 out/vo.wav out/words.json out/video.mp4
+      - name: Info video
+        run: ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of default=noprint_wrappers=1 out/video.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ github.run_number }}
+          path: out/video.mp4
+          retention-days: 14
+          if-no-files-found: error
