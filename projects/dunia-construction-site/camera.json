@@ -1,158 +1,214 @@
 {
+ "catatan": "Kamera dihitung dari bounding box objek fokus: jarak = maks(tinggi/(2*isiTinggi*tan(fov/2)), lebar/(2*0.88*tan(fovH/2))), elevasi 25-28 derajat. Waktu shot sebanding kata; saat render sesuaikan dari words.json.",
  "shots": [
   {
-   "easing": "smooth",
-   "end": 2.9,
-   "fov": 55,
-   "name": "wide-pembuka",
-   "position": {
-    "from": [
-     -7,
-     14,
-     35
-    ],
-    "to": [
-     -4,
-     13,
-     34
-    ]
-   },
+   "name": "gerbang",
+   "zona": "gerbang",
+   "kalimat": "Every morning starts at the gate, where the foreman checks who comes in.",
    "start": 0,
-   "target": {
-    "from": [
-     0,
-     2,
-     -3
-    ],
-    "to": [
-     0,
-     2,
-     -3
-    ]
-   }
-  },
-  {
-   "easing": "easeInOut",
-   "end": 5.8,
-   "fov": 40,
-   "name": "medium-mandor",
+   "end": 2.92,
+   "fov": 50,
+   "easing": "smooth",
    "position": {
     "from": [
-     -9.5,
+     3.34,
+     2.63,
+     13.04
+    ],
+    "to": [
      3.2,
-     14
-    ],
-    "to": [
-     -6.5,
-     3,
-     11.5
+     2.63,
+     12.75
     ]
    },
-   "start": 2.9,
    "target": {
     "from": [
-     -7,
-     1.6,
-     7.8
+     0,
+     0.91,
+     14.6
     ],
     "to": [
-     -4.2,
-     1.6,
-     5.4
+     0,
+     0.91,
+     14.6
     ]
+   },
+   "hitung": {
+    "objekFokus": "mandor di gerbang",
+    "bboxLebar": 1.6,
+    "bboxTinggi": 1.82,
+    "jarakKamera": 4.1,
+    "isiTinggiFrame": 0.48,
+    "isiLebarFrame": 0.75,
+    "elevasiDerajat": 25
    }
   },
   {
+   "name": "kabin",
+   "zona": "kabin",
+   "kalimat": "The site cabins hold the plans, the tools, and the crew base.",
+   "start": 2.92,
+   "end": 5.62,
+   "fov": 50,
    "easing": "smooth",
-   "end": 8.7,
-   "fov": 44,
-   "name": "low-tracking",
    "position": {
     "from": [
-     0,
-     2.2,
-     13.5
+     -9.29,
+     6.22,
+     3.7
     ],
     "to": [
-     4.5,
-     2.5,
-     11.5
+     -9.9,
+     6.22,
+     3.19
     ]
    },
-   "start": 5.8,
    "target": {
     "from": [
-     6.5,
-     1.8,
-     -1
+     -15,
+     1.7,
+     10.5
     ],
     "to": [
-     7.5,
-     1.8,
-     -1.5
+     -15,
+     1.7,
+     10.5
     ]
+   },
+   "hitung": {
+    "objekFokus": "kabin utama",
+    "bboxLebar": 4.6,
+    "bboxTinggi": 3.39,
+    "jarakKamera": 10.0,
+    "isiTinggiFrame": 0.36,
+    "isiLebarFrame": 0.88,
+    "elevasiDerajat": 27
    }
   },
   {
+   "name": "material",
+   "zona": "material",
+   "kalimat": "In the material yard, the mixer keeps concrete ready for the pour.",
+   "start": 5.62,
+   "end": 8.32,
+   "fov": 50,
    "easing": "smooth",
-   "end": 11.6,
-   "fov": 46,
-   "name": "over-shoulder-mesin",
    "position": {
     "from": [
-     -3,
-     4,
-     7.5
+     3.57,
+     7.47,
+     4.75
     ],
     "to": [
-     -2,
-     4.2,
-     6.5
+     3.01,
+     7.47,
+     5.54
     ]
    },
-   "start": 8.7,
    "target": {
     "from": [
-     -3,
-     4.5,
-     -8
+     12.5,
+     2.15,
+     11
     ],
     "to": [
-     -2.5,
-     5,
-     -8
+     12.5,
+     2.15,
+     11
     ]
+   },
+   "hitung": {
+    "objekFokus": "truk molen",
+    "bboxLebar": 5.6,
+    "bboxTinggi": 4.3,
+    "jarakKamera": 12.1,
+    "isiTinggiFrame": 0.38,
+    "isiLebarFrame": 0.88,
+    "elevasiDerajat": 26
    }
   },
   {
-   "easing": "easeOut",
-   "end": 14.6,
-   "fov": 55,
-   "name": "wide-payoff",
+   "name": "rangka",
+   "zona": "rangka",
+   "kalimat": "In the middle, steel frames rise while the tower crane lifts overhead.",
+   "start": 8.32,
+   "end": 11.02,
+   "fov": 50,
+   "easing": "smooth",
    "position": {
     "from": [
-     8,
-     15,
-     37
+     -11.4,
+     6.02,
+     0.4
     ],
     "to": [
-     5,
-     14,
-     36
+     -10.67,
+     6.02,
+     0.16
     ]
    },
-   "start": 11.6,
    "target": {
     "from": [
-     0,
-     2.5,
-     -3
+     -14,
+     1.55,
+     -7.6
     ],
     "to": [
-     0,
-     2.5,
-     -3
+     -14,
+     1.55,
+     -7.6
     ]
+   },
+   "hitung": {
+    "objekFokus": "rangka baja depan + scaffold",
+    "bboxLebar": 4.4,
+    "bboxTinggi": 3.1,
+    "jarakKamera": 9.5,
+    "isiTinggiFrame": 0.35,
+    "isiLebarFrame": 0.88,
+    "elevasiDerajat": 28
+   }
+  },
+  {
+   "name": "galian",
+   "zona": "galian",
+   "kalimat": "At the back, the excavator digs the foundation, bucket by bucket.",
+   "start": 11.02,
+   "end": 13.5,
+   "fov": 50,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     4.65,
+     7.9,
+     -0.98
+    ],
+    "to": [
+     5.41,
+     7.9,
+     -0.38
+    ]
+   },
+   "target": {
+    "from": [
+     11.3,
+     2.39,
+     -9.5
+    ],
+    "to": [
+     11.3,
+     2.39,
+     -9.5
+    ]
+   },
+   "hitung": {
+    "objekFokus": "ekskavator",
+    "bboxLebar": 5.6,
+    "bboxTinggi": 4.78,
+    "jarakKamera": 12.1,
+    "isiTinggiFrame": 0.42,
+    "isiLebarFrame": 0.88,
+    "elevasiDerajat": 27
    }
   }
  ]
