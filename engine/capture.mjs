@@ -2,7 +2,8 @@
 // FFmpeg menggabungkannya jadi MP4. Ditulis segar untuk sistem render baru.
 // Pemakaian: node engine/capture.mjs projects/<nama> [out.mp4]
 import { chromium } from 'playwright';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { readFile, mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
@@ -11,7 +12,21 @@ const projectDir = process.argv[2] ?? 'projects/tes-mandor-excavator';
 const outFile = process.argv[3] ?? 'out/video.mp4';
 const config = JSON.parse(await readFile(path.join(projectDir, 'config.json'), 'utf8'));
 const fps = Number(process.env.RENDER_FPS ?? config.fps ?? 30);
-const duration = Number(process.env.RENDER_SECONDS ?? config.duration ?? 10);
+// Durasi video mengikuti VO: bila out/vo.wav sudah dibuat sebelum capture
+// (urutan workflow memang begitu), panjang render = durasi VO + ekor 0,4 dtk
+// supaya kata terakhir tidak kepotong. config.duration hanya cadangan
+// bila belum ada VO; RENDER_SECONDS tetap menang untuk tes manual.
+function voDuration() {
+  if (!existsSync('out/vo.wav')) return null;
+  const r = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration',
+    '-of', 'csv=p=0', 'out/vo.wav'], { encoding: 'utf8' });
+  const d = Number(r.stdout?.trim());
+  return Number.isFinite(d) && d > 0 ? d : null;
+}
+const voDur = process.env.RENDER_SECONDS ? null : voDuration();
+const duration = Number(process.env.RENDER_SECONDS
+  ?? (voDur ? voDur + 0.4 : config.duration ?? 10));
+if (voDur) console.log(`durasi mengikuti VO ${voDur.toFixed(2)} dtk + ekor 0,4 = ${duration.toFixed(2)} dtk`);
 const width = config.width ?? 1080;
 const height = config.height ?? 1920;
 const totalFrames = Math.round(fps * duration);

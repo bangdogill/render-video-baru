@@ -58,6 +58,19 @@ Font dari Google Fonts (lisensi aman), dimuat saat render:
 - Kredit CC: Josefin Slab, 15px, rata kanan bawah, tulisan persis
   "CC : aset 3D polyfork (4.0)".
 
+## Tempo VO (settingan Hendra, 14 Des 2026)
+Tempo bawaan Piper terasa ngebut, jadi standar sistem memakai
+`length_scale` 1.2 (lebih besar = lebih lambat, tetap natural).
+Atur per proyek lewat `"voLengthScale"` di `config.json` proyek —
+`engine/make-vo.sh` membacanya otomatis dari config yang naskah `vo`-nya
+sama persis dengan teks yang disuarakan. Bisa juga ditimpa manual:
+argumen ke-3 `engine/make-vo.sh "teks" vo.wav 1.3` atau env
+`VO_LENGTH_SCALE`. Durasi video mengikuti VO: `engine/capture.mjs`
+mengukur `out/vo.wav` dan merender sepanjang VO + ekor 0,4 detik
+(`config.duration` hanya cadangan bila belum ada VO), jadi VO yang
+diperlambat tidak kepotong dan subtitle tetap sinkron karena
+timestamp kata dibuat dari VO final.
+
 ## Kredit
 Aset 3D: Polyfork (https://polyfork.dev), CC BY 4.0. Kredit wajib tampil
 terbaca di frame (kanan bawah) dengan ukuran standar 15px — kecil, tapi
