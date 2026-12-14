@@ -45,6 +45,19 @@ di dalam `__setTime`).
 
 Patokan framing: hero >= 25% tinggi frame di beat akting, langit <= 35%.
 
+## Standar font & layout overlay (settingan Hendra, 14 Des 2026)
+Semua proyek memakai `engine/overlay.css`:
+`<link rel="stylesheet" href="../../engine/overlay.css">` di `index.html`,
+dan scene menunggu `await document.fonts.ready` sebelum `window.__ready`.
+Font dari Google Fonts (lisensi aman), dimuat saat render:
+- Badge channel: Bitter medium (500, tidak bold), 28px, oranye, di atas kanan.
+- Kicker: Bitter, 30px, kuning, rata kiri.
+- Judul: Roboto Slab, 35px, rata kiri.
+- Subtitle: Josefin Slab, 56px, center, kata menyala kuning, background
+  gradasi biru gelap transparan seperti header.
+- Kredit CC: Josefin Slab, 15px, rata kanan bawah, tulisan persis
+  "CC : aset 3D polyfork (4.0)".
+
 ## Kredit
 Aset 3D: Polyfork (https://polyfork.dev), CC BY 4.0. Kredit wajib tampil
 terbaca di frame (kanan bawah) dengan ukuran standar 15px — kecil, tapi

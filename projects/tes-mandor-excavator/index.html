@@ -1,28 +1,15 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Tes sistem render baru</title>
-<style>
-  html,body{margin:0;height:100%;overflow:hidden;background:#bfe3f2;font-family:system-ui,sans-serif}
-  #header{position:fixed;top:0;left:0;right:0;height:12%;box-sizing:border-box;
-    padding:44px 56px 0;color:#fff;pointer-events:none;
-    background:linear-gradient(rgba(10,24,38,.72),rgba(10,24,38,0))}
-  #kicker{font-size:30px;font-weight:800;letter-spacing:6px;color:#ffd23f}
-  #title{font-size:58px;font-weight:800;line-height:1.08;margin-top:10px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
-  #badge{position:absolute;top:44px;right:56px;background:#ff7a1a;color:#fff;font-size:28px;font-weight:800;padding:10px 22px;border-radius:999px}
-  #footer{position:fixed;left:0;right:0;bottom:0;height:18%;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;padding-top:36px;pointer-events:none;
-    background:linear-gradient(rgba(10,24,38,0),rgba(10,24,38,.72))}
-  #subtitle{padding:30px 44px;max-width:88%;text-align:center;color:#e8f0f8;font-size:56px;font-weight:700;line-height:1.25;text-shadow:0 3px 14px rgba(0,0,0,.6)}
-  #subtitle .on{color:#ffd23f}
-  #credit{position:fixed;right:28px;bottom:26px;color:rgba(255,255,255,.9);
-    font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
-</style>
+<!-- Standar font/layout overlay: engine/overlay.css (settingan Hendra) -->
+<link rel="stylesheet" href="../../engine/overlay.css">
 <script type="importmap">{"imports":{
   "three":"https://unpkg.com/three@0.180.0/build/three.module.js",
   "three/addons/":"https://unpkg.com/three@0.180.0/examples/jsm/"}}</script>
 </head><body>
 <div id="header"><div id="kicker"></div><div id="title"></div><div id="badge"></div></div>
 <div id="footer"><div id="subtitle"></div></div>
-<div id="credit">Aset 3D: Polyfork (CC BY 4.0)</div>
+<div id="credit">CC : aset 3D polyfork (4.0)</div>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -133,6 +120,9 @@ window.__setTime = t => {
   renderSubtitle(t);
   renderer.render(scene, camera);
 };
+window.__setTime(0);
+// Tunggu font overlay (Bitter/Roboto Slab/Josefin Slab) termuat sebelum capture.
+await document.fonts.ready;
 window.__setTime(0);
 window.__ready = true;
 </script></body></html>
