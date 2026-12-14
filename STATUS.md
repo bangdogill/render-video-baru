@@ -7,3 +7,5 @@
 - Level2 gerak diperbaiki: excavator prosedural gali-angkat-buang, zona eksklusi keselamatan, mandor jalan-berhenti-sinyal paddle. Menunggu render+vonis Hendra.
 - Langkah berikutnya: tunggu ACC Level 2 konstruksi baru, baru Level 3 kamera.
 - Aturan: baca STATUS.md, PELAJARAN.md, STRUKTUR.md, katalog/ di awal sesi. Lulus hanya ACC Hendra.
+- Perbaikan screenshot Hendra 14 Des 21.38: tower crane prosedural jelas (mast lattice+jib+trolley+kabel+beban, GLB crane kecil dibuang), tongkat sign nempel tanah di samping mandor, excavator buang ke BAK truk (yaw+jangkauan diperbaiki, gundukan pasir di bak), kamera level2-gerak pakai nilai preset tabel Hendra.
+- engine/kamera.js: 7 preset wide/medium/cutaway/top/underwater/detail/ground, jarak dari bounding box, push_in/pull_out/static easing, shot ikut words.json. Bukti projects/kamera-preset, dispatch project=kamera-preset; video perbaikan dispatch project=level2-gerak. Menunggu render+vonis Hendra.

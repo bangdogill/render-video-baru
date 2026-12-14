@@ -20,3 +20,7 @@
 - Langit polos terukur %frame: hero 20,7 atas 0 mandor 20,0 galian 20,8 rangka 23,2 material 19,4.
 - Cacat sisa: skyline masih blok pucat, awan pipih, jalur hijau masih keras, gerak belum ditonton sebagai video.
 - Level2 gerak perbaikan (14 Des 2026): excavator GLB tanpa rig lengan = cuma putar; ganti prosedural boom/stick/bucket siklus gali-angkat-slew-buang tanah jatuh ke truk. Orang lalu lalang dekat alat berat = fatal; zona eksklusi pagar+barrier+cone, pekerja hanya jalur pejalan hijau/kabin, mandor berhenti di luar barrier. Mandor lompat = salah; jalan clip walk -> berhenti idle -> sinyal paddle oranye naik/turun, tanpa lompat.
+- Crane GLB kecil tidak terbaca = dianggap tidak ada. Mesin hero harus besar di frame atau klaimnya dihapus dari narasi.
+- Tongkat sign harus nempel tanah/tangan terlihat; melayang di samping badan = cacat.
+- Bucket harus di atas BAK truk, bukan kabin: cek tampak atas posisi bak vs bucket sebelum render.
+- Jarak kamera dari bounding box: bola pembungkus kejauhan untuk box lebar di frame 9:16; proyeksikan box ke bidang frame.
