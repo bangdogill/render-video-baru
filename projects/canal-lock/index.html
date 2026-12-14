@@ -2,18 +2,22 @@
 <html lang="id"><head><meta charset="utf-8">
 <title>Canal Lock</title>
 <link rel="stylesheet" href="../../engine/overlay.css">
-<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
 </head><body>
 <div id="header"><div id="kicker"></div><div id="title"></div><div id="badge"></div></div>
 <div id="footer"><div id="subtitle"></div></div>
+<div id="credit">CC : aset 3D polyfork (4.0)</div>
 <script type="module">
 import * as THREE from 'three';
 import { loadCameraViews, applyCameraViews } from '../../engine/camera-views.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
-// Canal lock prosedural penuh (tanpa aset Polyfork, tanpa campur kit):
-// bak beton, gerbang mitre V ke hulu, katup oranye = seed, tongkang
-// prosedural origin di garis air, air bak naik selevel dengan kapal,
-// mandor bereaksi. Kamera selalu sisi selatan axis (z>0), kapal kiri->kanan.
+// Canal lock kitab Polyfork: dunia/karakter/kendaraan/properti Polyfork
+// (CC BY 4.0, kredit di frame). Prosedural HANYA mekanisme MISSING:
+// bak lock, gerbang mitre V ke hulu, katup oranye = seed, air naik,
+// lambung tongkang (tidak ada barge di katalog; dek didandani peti/barrel
+// Polyfork). Kamera sisi selatan axis (z>0), kapal kiri->kanan.
 // Level hilir y=0, level hulu y=4. Semua gerak fungsi murni t.
 const cfg = await (await fetch('config.json')).json();
 kicker.textContent = cfg.kicker; title.textContent = cfg.title; badge.textContent = cfg.channel;
@@ -206,6 +210,66 @@ for(let i=0;i<26;i++){const x=-20+rnd(i+200)*42;
 for(let i=0;i<7;i++){const b=new THREE.Mesh(new THREE.DodecahedronGeometry(.55+rnd(i+300)*.6),betonGelap);
   b.position.set(-18+rnd(i+310)*38,-.25,11+rnd(i+320)*3);b.castShadow=true;scene.add(b);}
 
+
+// ---------- Polyfork: dunia, karakter, kendaraan, properti ----------
+const loader=new GLTFLoader(); const G={};
+await Promise.all(cfg.assets.map(async id=>{G[id]=await loader.loadAsync(`assets/${id}.glb`);}));
+const mixers=[];
+function taruh(id,x,y,z,ry=0,scale=1,parent=scene){
+  const o=SkeletonUtils.clone(G[id].scene);
+  o.position.set(x,y,z); o.rotation.y=ry; o.scale.setScalar(scale);
+  o.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;}});
+  parent.add(o); return o;}
+function aktor(id,x,y,z,ry=0,scale=1.35){
+  const o=taruh(id,x,y,z,ry,scale);
+  const mixer=new THREE.AnimationMixer(o); mixers.push(mixer);
+  const idle=G[id].animations.find(a=>/idle/i.test(a.name))||G[id].animations[0];
+  if(idle)mixer.clipAction(idle).play();
+  return o;}
+// latar utara: pohon + semak + water mill + cottage di tepi hulu/hilir
+for(let i=0;i<16;i++){const side=i%2?1:-1;
+  taruh(i%3?'oak-tree-50ee7c':'broadleaf-oak-997c22',side*(14+rnd(i+500)*30),side>0?3.95:-.05,-10.5-rnd(i+520)*6,rnd(i)*6,.9+rnd(i+540)*.7);}
+for(let i=0;i<14;i++){const side=i%2?1:-1;
+  taruh(i%2?'bush-8bb596':'round-bush-cd2ac0',side*(12+rnd(i+560)*32),side>0?3.95:-.05,-8.6-rnd(i+580)*2.5,rnd(i)*6,1+rnd(i)*.8);}
+taruh('water-mill-b31972',24,3.95,-13,.5,1.1);
+taruh('thatched-cottage-0e63f5',-26,-.05,-13,-.4,1);
+taruh('wooden-fence-3d8ee7',-18,-.05,-8.4,0,1.4); taruh('wooden-fence-3d8ee7',18,3.95,-8.4,0,1.4);
+// tepi air: reed + lily
+for(let i=0;i<10;i++){const side=i%2?1:-1;
+  taruh('reed-bed-bbbefb',side*(13+rnd(i+600)*24),side>0?3.7:-.3,-5.2,rnd(i)*6,1);}
+for(let i=0;i<6;i++){const side=i%2?1:-1;
+  taruh('lily-pads-b0c5d0',side*(16+rnd(i+620)*20),side>0?4.03:.03,-3.4,rnd(i)*6,1);}
+// selatan foreground konstruksi: kabin, ekskavator, molen, scaffold, properti
+taruh('site-cabin-e9ee10',-17,-.6,10.5,.35,1);
+const ekskavator=taruh('tracked-excavator-8ebd3c',16.5,3.4,10.5,-2.2,.9);
+taruh('concrete-mixer-truck-4a8d94',-13,-.6,13.5,1.25,.9);
+taruh('scaffold-bay-4e051b',11.5,3.95,-7.6,0,1);
+taruh('cement-mixer-on-a-8fb979',10.8,3.95,7.8,.6,1);
+for(const [x,y,z] of [[-10.5,-.05,7.6],[-9.6,-.05,7.9],[10.2,3.95,7.4],[9.3,3.95,7.7],[-12,-.05,6.8]])
+  taruh('site-traffic-cone-d3ce94',x,y,z,0,1.2);
+for(const [x,y,z,r] of [[-11.5,-.05,8.6,.4],[12.6,3.95,8.4,-.3],[-20,-.05,8.2,.9]])
+  taruh('material-pallet-6af263',x,y,z,r,1);
+for(const [x,y,z] of [[-11,-.05,9.6],[13.4,3.95,9.4],[-19.2,-.05,9.2]])
+  taruh('barrel-aadc94',x,y,z,0,1.1);
+taruh('wooden-crate-b9c96a',12,3.95,9.2,.5,1.2); taruh('wooden-crate-b9c96a',-12.4,-.05,9.4,-.4,1.2);
+taruh('spoil-heap-9aaa11',19,3.4,8.6,0,1); taruh('rebar-assembly-889031',-15,-.05,8.8,.2,1);
+// skiff kecil tertambat hilir (kendaraan air Polyfork, bukan hero)
+const skiff=taruh('lake-rowing-skiff-4916e7',-21,.05,3.2,.15,1.15);
+// dek tongkang didandani peti + barrel Polyfork
+taruh('wooden-crate-b9c96a',1.2,.96,.8,.3,1.05,kapal);
+taruh('wooden-crate-b9c96a',2.7,.96,-.7,-.2,1.05,kapal);
+taruh('barrel-aadc94',4.1,.96,.7,0,1.05,kapal);
+taruh('barrel-aadc94',4.1,.96,-.8,0,1.05,kapal);
+// karakter Polyfork: mandor Site Manager + pekerja saksi
+const mandorPF=aktor('site-manager-d60b95',5.2,2.48,WALL_Z+.5,-.35);
+const pekerjaPF=aktor('construction-worker-c1ad8c',13,4.0,-4.6,-.6);
+const pekerja2PF=aktor('groundworker-083f5c',-12.5,-.05,6.4,.8);
+mandor.visible=false; pekerja.visible=false;
+// recolor mandor terkunci: helm kuning, rompi oranye
+mandorPF.traverse(n=>{if(!n.isMesh)return;
+  if(/hat/i.test(n.name)){n.material=n.material.clone();n.material.color.set('#f5c542');}
+  if(/top|coat/i.test(n.name)){n.material=n.material.clone();n.material.color.set('#ff8c3a');}});
+
 // ---------- State per shot (fungsi murni t, fase dari kataMulai) ----------
 const shots=await loadCameraViews('camera.json');
 let words=[]; try{const w=await (await fetch('../../out/words.json')).json();
@@ -247,6 +311,11 @@ window.__setTime=t=>{
     12:[3.5,2.48,WALL_Z+.5],15:[7.6,2.48,WALL_Z+.5]};
   const mp=Mpos[n]??[5.2,2.48,WALL_Z+.5];
   mandor.position.set(mp[0],mp[1]+.02*Math.sin(t*2),mp[2]);
+  mandorPF.position.set(mp[0],mp[1]+(n===12?Math.abs(Math.sin(p*Math.PI*3))*.22:0),mp[2]);
+  mandorPF.rotation.y=(n===7||n===15?.5:n===8?-.9:-.35)+Math.PI;
+  for(const mx of mixers)mx.setTime(t);
+  ekskavator.rotation.y=-2.2+Math.sin(t*.45)*.28;
+  skiff.position.y=.05+.05*Math.sin(t*1.4); skiff.rotation.z=.02*Math.sin(t*1.1);
   mandor.rotation.y = n===7||n===15 ? .5 : n===8 ? -.9 : -.35;
   lengan.kiri.rotation.z=.25; lengan.kanan.rotation.z=-.25;
   lengan.kiri.rotation.x=0; lengan.kanan.rotation.x=0;
