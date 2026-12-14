@@ -35,17 +35,16 @@
   "surveyor-82e5c7",
   "tower-crane-mast-1784a3",
   "tower-crane-top-d8d9c9",
-  "tracked-excavator-8ebd3c",
   "wheeled-loader-29dc45",
   "wooden-crate-b9c96a"
  ],
  "channel": "Clockwork Site",
- "duration": 13,
+ "duration": 16,
  "fps": 30,
  "height": 1920,
  "kicker": "LEVEL 2 \u00b7 TEST GERAK",
- "title": "Site hidup, semua bekerja",
- "vo": "Watch the site come alive. The crane swings over the steel frame. The excavator digs while workers cross the yard. The foreman signals, and every machine answers.",
+ "title": "Alur kerja aman, excavator menggali",
+ "vo": "Watch the workflow, safely staged. The crane swings over the steel frame. The excavator digs, lifts, and dumps. Workers stay behind the barrier. The foreman walks in, stops, and signals.",
  "voLengthScale": 1.3,
  "width": 1080
 }

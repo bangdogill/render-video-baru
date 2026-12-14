@@ -12,7 +12,7 @@
 </style>
 <script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
 </head><body>
-<div id="badge">Clockwork</div><div id="head"><div id="kicker">LEVEL 2 · KONSTRUKSI</div><div id="title">Site hidup, semua bekerja</div></div>
+<div id="badge">Clockwork</div><div id="head"><div id="kicker">LEVEL 2 · KONSTRUKSI</div><div id="title">Alur kerja aman, excavator menggali</div></div>
 <div id="zone"><span></span></div><div id="subtitle" style="position:absolute;left:0;right:0;bottom:230px;text-align:center;color:#fff;font-family:'Josefin Slab',serif;font-size:56px;z-index:6;text-shadow:0 3px 12px rgba(0,0,0,.6)"></div><div id="credit">CC : aset 3D polyfork (4.0)</div>
 <script type="module">
 import * as THREE from 'three';
@@ -40,27 +40,32 @@ const ITEMS=[
 ['c','broadleaf-oak-997c22',-16,-21,10,0.4],['c','oak-tree-50ee7c',-6,-22,11,1],['c','broadleaf-oak-997c22',6,-21.5,9.5,2],['c','oak-tree-50ee7c',16,-21,10.5,0.7],
 ['c','bush-8bb596',-14,-17,2,0],['c','round-bush-cd2ac0',14,-17,2.2,1],
 // tengah: mesin kerja berdekatan, tidak terisolasi
-['k','tracked-excavator-8ebd3c',8,-3,4.6,-0.9,'excavator'],['k','spoil-heap-9aaa11',12.5,-6,2.8,0.3],['k','open-trench-bay-45eddb',4.5,-6.5,1.3,0.15],
-['k','articulated-dump-truck-ee50f3',13,2,3.9,2.6],['k','wheeled-loader-29dc45',-13,-1,3.4,0.9],
+['k','spoil-heap-9aaa11',14.5,-7.5,2.8,0.3],['k','open-trench-bay-45eddb',12,-5.5,1.3,0.15],
+['k','articulated-dump-truck-ee50f3',12.2,1.2,3.9,-0.6],['k','wheeled-loader-29dc45',-13,-1,3.4,0.9],
 ['k','concrete-mixer-truck-4a8d94',-8,6,3.7,1.25],['k','site-cabin-e9ee10',-13.5,10,3.4,0.18],['k','portable-toilet-a3f1a2',-17,6,2.5,0.3],['k','site-generator-298792',-9.5,10.5,1.5,0.4],
 ['k','site-lighting-tower-674c45',15.5,-10,6,0.2],
 // material bertumpuk rapat
-['k','material-pallet-6af263',3,7,1.5,0.3],['k','material-pallet-6af263',4.8,8.2,1.5,-0.2],['k','precast-concrete-stack-8945ac',8,6.5,2,-0.15],
+['k','material-pallet-6af263',7.5,8.5,1.5,0.3],['k','material-pallet-6af263',9.2,9.5,1.5,-0.2],['k','precast-concrete-stack-8945ac',11,7.5,2,-0.15],
 ['k','builder-s-skip-191d35',12,8,1.6,0.2],['k','builder-s-dumpy-bag-89fd1b',1.2,9.5,1.3,0],['k','builder-s-dumpy-bag-89fd1b',2.6,10.3,1.3,0.7],
 ['c','barrel-aadc94',-5.5,8.5,0.9,0],['c','barrel-aadc94',-4.5,9.2,0.9,0.5],['c','wooden-crate-b9c96a',10.5,10,1.2,0.4],
 ['k','rebar-assembly-889031',-6,-4,2.4,1.1],['k','crash-barrier-run-b47d1d',6,12.5,1.1,0.05],
+// ZONA EKSKLUSI alat berat: pagar+barrier mengelilingi excavator/trench/truk, orang di luar
+['k','mesh-site-fence-run-a798a0',4.2,-4,2.2,1.57],['k','mesh-site-fence-run-a798a0',4.2,1.5,2.2,1.57],
+['k','crash-barrier-run-b47d1d',7,5.2,1.1,0],['k','crash-barrier-run-b47d1d',11,5.2,1.1,0],['k','crash-barrier-run-b47d1d',15,5.2,1.1,0],
+['k','site-traffic-cone-d3ce94',4.4,-7,0.9,0],['k','site-traffic-cone-d3ce94',4.4,-1,0.9,0],['k','site-traffic-cone-d3ce94',4.4,4.6,0.9,0],
 // gerbang depan + rambu + cone berderet
 ['k','site-safety-sign-board-5408d5',-3.5,13.5,2.2,0.15],
 ['k','site-traffic-cone-d3ce94',-1.5,14.5,0.9,0],['k','site-traffic-cone-d3ce94',1.5,14.5,0.9,0],['k','site-traffic-cone-d3ce94',4.5,14,0.9,0],
 // tokoh: mandor BESAR depan, pekerja tersebar dengan tugas
-['k','site-manager-d60b95',3.2,13.2,1.85,2.6,'manager'],
-['k','construction-worker-c1ad8c',5.5,-0.5,1.8,-0.7,'walk1'],['k','groundworker-083f5c',10.5,-4.5,1.8,2.4],
+['k','site-manager-d60b95',0.5,13.5,1.85,2.6,'manager'],
+['k','construction-worker-c1ad8c',-3.2,8,1.8,3.14,'walk1'],['k','groundworker-083f5c',-1,6.8,1.8,2.4,'observer'],
 ['k','crane-banksman-3994e0',-10,-4,1.8,0.4],['k','surveyor-82e5c7',0.5,4.5,1.8,-2.6],
-['k','construction-worker-c1ad8c',-6.5,-7.5,1.8,1.2,'walk2']];
+['k','construction-worker-c1ad8c',-10.5,8.5,1.8,1.2,'walk2']];
 const SHOTS={hero:{p:[9,7.5,26],t:[-3,1.5,-6],label:'Dunia konstruksi hidup'},
 atas:{p:[0,52,20],t:[0,0,-3],label:'Tampak atas · halaman padat'},
 mandor:{p:[7,2.3,17.5],t:[2.6,1.35,12],label:'Mandor di gerbang'},
-galian:{p:[1,3,4.5],t:[8.5,1.6,-4],label:'Excavator menggali'},
+galian:{p:[-1,3.4,3.5],t:[9,1.8,-3],label:'Excavator gali-angkat-buang'},
+aman:{p:[-6,4.5,13],t:[6,1.2,0],label:'Zona eksklusi: orang di luar pagar'},
 rangka:{p:[7,5.5,7],t:[-7,3,-13],label:'Rangka + crane'},
 material:{p:[-0.5,3,15],t:[6,1.2,7],label:'Zona material rapat'}};
 const shot=SHOTS[SHOT];document.querySelector('#zone span').textContent=shot.label;
@@ -150,11 +155,74 @@ await Promise.all(ITEMS.map(async([src,id,x,z,h,rot,tag])=>{
   o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});
   scene.add(pivot);if(tag)tagged[tag]={pivot,baseRot:rot,baseX:x,baseZ:z};
   if(gl.animations.length){const mx=new THREE.AnimationMixer(o);
-   const clip=gl.animations.find(a=>/walk/i.test(a.name)&&tag&&tag.startsWith('walk'))
-     ||gl.animations.find(a=>/idle/i.test(a.name))||gl.animations[0];
-   mx.clipAction(clip).play();mixers.push(mx);}
+   const acts={};
+   for(const a of gl.animations){const key=/walk/i.test(a.name)?'walk':/idle/i.test(a.name)?'idle':/run/i.test(a.name)?'run':null;
+    if(key&&!acts[key]){acts[key]=mx.clipAction(a);acts[key].play();acts[key].setEffectiveWeight(key==='idle'?1:0);}}
+   if(!Object.keys(acts).length){acts.idle=mx.clipAction(gl.animations[0]);acts.idle.play();}
+   if(tag&&tagged[tag])tagged[tag].acts=acts;
+   mixers.push(mx);}
  }catch(e){console.log('FAIL',id,e.message);}
 }));
+
+// EXCAVATOR PROSEDURAL berlengan: rig GLB tidak ada, jadi boom/stick/bucket pivot nyata
+const EXC={};
+{
+ const yellow=new THREE.MeshStandardMaterial({color:0xf2a516,roughness:0.55,metalness:0.15});
+ const dark=new THREE.MeshStandardMaterial({color:0x2e3138,roughness:0.8});
+ const steel=new THREE.MeshStandardMaterial({color:0x6b7280,roughness:0.4,metalness:0.6});
+ const glass=new THREE.MeshStandardMaterial({color:0x9fd4e8,roughness:0.15,metalness:0.3});
+ const soilMat=new THREE.MeshStandardMaterial({color:0x5d4126,roughness:1,flatShading:true});
+ const box=(w,h,d,mat,x=0,y=0,z=0)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m;};
+ const cyl=(r,len,mat)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,10),mat);
+  m.castShadow=true;return m;};
+ const root=new THREE.Group();root.position.set(7.5,0,-2.5);scene.add(root);
+ // tracks
+ for(const sx of [-1.05,1.05]){const tr=box(0.85,0.85,4.4,dark,sx,0.45,0);root.add(tr);
+  for(let i=0;i<7;i++){const pad=box(0.95,0.14,0.42,steel,sx,0.12,-1.9+i*0.63);root.add(pad);}}
+ root.add(box(2.5,0.35,3.4,dark,0,1.0,0));
+ const upper=new THREE.Group();upper.position.y=1.18;root.add(upper);EXC.upper=upper;
+ upper.add(box(2.6,1.15,3.2,yellow,0,0.62,-0.35)); // body+counterweight
+ const cab=box(1.15,1.55,1.35,yellow,-0.72,1.55,0.75);upper.add(cab);
+ upper.add(box(1.0,0.95,0.08,glass,-0.72,1.78,1.46));
+ upper.add(box(0.08,0.95,1.1,glass,-1.32,1.78,0.75));
+ upper.add(box(1.3,0.5,1.6,dark,0.62,1.35,-0.9)); // engine vents
+ // boom pivot
+ const boom=new THREE.Group();boom.position.set(0.35,1.05,1.15);upper.add(boom);EXC.boom=boom;
+ const boomMesh=box(0.55,0.75,2.8,yellow,0,0,1.4);boom.add(boomMesh);
+ const hyd=cyl(0.11,2.2,steel);hyd.position.set(0,0.55,1.1);hyd.rotation.x=Math.PI/2-0.35;boom.add(hyd);
+ const stick=new THREE.Group();stick.position.set(0,0,2.8);boom.add(stick);EXC.stick=stick;
+ stick.add(box(0.42,0.55,2.2,yellow,0,0,1.1));
+ const bucket=new THREE.Group();bucket.position.set(0,0,2.2);stick.add(bucket);EXC.bucket=bucket;
+ const bk=box(1.25,0.85,0.95,dark,0,-0.25,0.35);bk.rotation.x=0.5;bucket.add(bk);
+ for(let i=0;i<5;i++){const tooth=box(0.16,0.12,0.55,steel,-0.48+i*0.24,-0.62,0.78);tooth.rotation.x=0.5;bucket.add(tooth);}
+ const soil=new THREE.Group();soil.position.set(0,0.12,0.35);
+ for(let i=0;i<7;i++){const cl=new THREE.Mesh(new THREE.DodecahedronGeometry(0.24-(i%3)*0.05,0),soilMat);
+  cl.position.set(-0.4+(i%4)*0.27,0.05+Math.floor(i/4)*0.22,(i%3)*0.18-0.15);cl.castShadow=true;soil.add(cl);}
+ bucket.add(soil);EXC.soil=soil;
+ // tanah jatuh saat buang ke truk
+ EXC.dirt=[];
+ for(let i=0;i<26;i++){const d=new THREE.Mesh(new THREE.DodecahedronGeometry(0.09+(i%4)*0.025,0),soilMat);
+  d.castShadow=true;d.visible=false;scene.add(d);EXC.dirt.push(d);}
+ // lubang galian gelap di trench
+ const hole=box(3.4,0.18,2.2,new THREE.MeshStandardMaterial({color:0x3a2817,roughness:1}),12,0.1,-5.5);
+ hole.rotation.y=0.15;scene.add(hole);
+}
+// papan sinyal mandor (paddle oranye) dipegang di sisi badan, naik saat sinyal
+const paddle=new THREE.Group();
+{
+ const stickM=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,1.15,8),
+  new THREE.MeshStandardMaterial({color:0x8a6a42,roughness:0.9}));
+ stickM.position.y=0.55;stickM.castShadow=true;paddle.add(stickM);
+ const board=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.62,0.06),
+  new THREE.MeshStandardMaterial({color:0xf5821f,roughness:0.6}));
+ board.position.y=1.35;board.castShadow=true;paddle.add(board);
+ const stripe=new THREE.Mesh(new THREE.BoxGeometry(0.64,0.16,0.07),
+  new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.6}));
+ stripe.position.y=1.35;paddle.add(stripe);
+ paddle.visible=false;scene.add(paddle);
+}
+
 // foreground terpotong tepi: cone + barrier + dumpy bag sangat dekat kamera
 if(SHOT!=='atas'){
  const dir=new THREE.Vector3(...shot.t).sub(new THREE.Vector3(...shot.p)).normalize();
@@ -171,33 +239,78 @@ if(SHOT!=='atas'){
   scene.add(o);}catch(e){console.log('FAIL fg',id);}}
 }
 const camShots=await loadCameraViews('camera.json');
-let words=[];try{const w=await (await fetch('../../out/words.json')).json();if(w[0]&&/watch/i.test(w[0].word))words=w;}catch{}
+let words=[];try{const w=await (await fetch('../../out/words.json')).json();if(w[1]&&/workflow/i.test(w[1].word))words=w;}catch{}
 const subEl=document.getElementById('subtitle');
 const clamp01=v=>Math.min(1,Math.max(0,v));
 window.__setTime=t=>{
  const shotName=applyCameraViews(cam,camShots,t);
  const shotNow=camShots.find(x=>x.name===shotName)||camShots[0];
  document.querySelector('#zone span').textContent=shotNow.label||'';
- // crane berputar pelan terus, beban di ujung ikut ayun
- if(tagged.crane)tagged.crane.pivot.rotation.y=tagged.crane.baseRot+Math.sin(t*0.35)*0.65;
- // excavator: slew + gali (angguk badan siklus gali-angkat-buang)
- if(tagged.excavator){const ex=tagged.excavator;
-  ex.pivot.rotation.y=ex.baseRot+Math.sin(t*0.55)*0.5;
-  ex.pivot.rotation.x=Math.sin(t*1.1)*0.045;
-  ex.pivot.position.y=Math.abs(Math.sin(t*1.1))*0.06;}
- // pekerja jalan bolak-balik, badan menghadap arah jalan
- if(tagged.walk1){const w=tagged.walk1,v=Math.cos(t*0.55);
-  w.pivot.position.x=w.baseX+Math.sin(t*0.55)*2.2;
-  w.pivot.rotation.y=v>=0?Math.PI/2:-Math.PI/2;}
- if(tagged.walk2){const w=tagged.walk2,v=Math.cos(t*0.45+2);
-  w.pivot.position.z=w.baseZ+Math.sin(t*0.45+2)*2.0;
-  w.pivot.rotation.y=v>=0?0:Math.PI;}
- // mandor reaksi: menoleh mengikuti excavator, lompat kecil + angkat tangan saat sinyal (shot mandor)
+ // crane berputar pelan, banksman di luar radius di tanah aman
+ if(tagged.crane)tagged.crane.pivot.rotation.y=tagged.crane.baseRot+Math.sin(t*0.3)*0.55;
+ // EXCAVATOR siklus kerja 4,8 dtk: antisipasi -> GALI bucket masuk tanah+curl ->
+ // ANGKAT -> slew ke truk (overshoot settle) -> BUANG tanah jatuh -> slew balik
+ {
+  const cyc=((t%4.8)+4.8)%4.8;
+  const seg=(a,b)=>{const u=clamp01((cyc-a)/(b-a));return u*u*(3-2*u);};
+  const yawDig=2.08,yawDump=0.82;
+  let yaw=yawDig,boomA=-0.35,stickA=1.0,bucketA=-0.6,soilOn=false,dirtP=-1;
+  if(cyc<0.5){ // antisipasi: mundur sedikit, bucket membuka di atas trench
+   const u=seg(0,0.5);boomA=-0.45+0.1*u;stickA=0.9+0.1*u;bucketA=-1.0+0.4*u;}
+  else if(cyc<1.4){ // GALI: boom turun, stick tarik, bucket curl menyendok tanah
+   const u=seg(0.5,1.4);boomA=-0.35+0.4*u;stickA=1.0-0.25*u;bucketA=-0.6-1.1*u;soilOn=u>0.55;}
+  else if(cyc<2.1){ // ANGKAT beban tanah
+   const u=seg(1.4,2.1);boomA=0.05-0.6*u;stickA=0.75+0.4*u;bucketA=-1.7+0.3*u;soilOn=true;}
+  else if(cyc<3.0){ // SLEW ke truk dengan overshoot lalu settle
+   const u=seg(2.1,3.0);const over=Math.sin(u*Math.PI)*0.045*(1-u);
+   yaw=yawDig+(yawDump-yawDig)*u-over;boomA=-0.55;stickA=1.15;bucketA=-1.4;soilOn=true;}
+  else if(cyc<3.7){ // BUANG: bucket membuka, tanah jatuh ke bak truk
+   const u=seg(3.0,3.7);yaw=yawDump;boomA=-0.55+0.1*u;stickA=1.15-0.4*u;
+   bucketA=-1.4+1.9*u;soilOn=u<0.25;dirtP=u;}
+  else{ // slew balik ke trench, settle
+   const u=seg(3.7,4.8);const over=Math.sin(u*Math.PI)*0.04*(1-u);
+   yaw=yawDump+(yawDig-yawDump)*u+over;boomA=-0.45+0.1*u;stickA=0.75+0.25*u;bucketA=0.5-1.1*u;}
+  EXC.upper.rotation.y=yaw;
+  EXC.boom.rotation.x=boomA;EXC.stick.rotation.x=stickA;EXC.bucket.rotation.x=bucketA;
+  EXC.soil.visible=soilOn;
+  // partikel tanah jatuh dari bucket ke truk saat buang
+  const bp=new THREE.Vector3();EXC.bucket.getWorldPosition(bp);
+  EXC.dirt.forEach((d,i)=>{
+   if(dirtP<0){d.visible=false;return;}
+   const fall=clamp01(dirtP*1.5-(i%7)*0.07);
+   d.visible=fall>0&&fall<1;
+   d.position.set(bp.x+Math.sin(i*2.7)*0.35,Math.max(bp.y-fall*fall*3.2,2.6),bp.z+Math.cos(i*1.9)*0.35);
+   d.rotation.set(i+fall*4,i*2,fall*3);});
+ }
+ // PEKERJA hanya di jalur pejalan aman x=-3,2 dan area kabin, jauh dari zona eksklusi
+ const setWalk=(tag,walking)=>{const a=tagged[tag]&&tagged[tag].acts;if(!a)return;
+  if(a.walk)a.walk.setEffectiveWeight(walking?1:0);
+  if(a.idle)a.idle.setEffectiveWeight(walking?0:1);};
+ if(tagged.walk1){const w=tagged.walk1;const ph=(t%12)/12;const tri=ph<0.5?ph*2:2-ph*2;
+  const ease=tri*tri*(3-2*tri);
+  w.pivot.position.x=-3.2;w.pivot.position.z=8-ease*10;
+  w.pivot.rotation.y=ph<0.5?Math.PI:0;setWalk('walk1',true);}
+ if(tagged.walk2){const w=tagged.walk2;const ph=((t+3)%10)/10;const tri=ph<0.5?ph*2:2-ph*2;
+  const ease=tri*tri*(3-2*tri);
+  w.pivot.position.x=-10.5+ease*4;w.pivot.position.z=8.5;
+  w.pivot.rotation.y=ph<0.5?Math.PI/2:-Math.PI/2;setWalk('walk2',true);}
+ // MANDOR: jalan di jalur aman -> berhenti di luar pagar -> sinyal paddle naik/turun wajar
  if(tagged.manager){const m=tagged.manager;
-  const sinyal=shotName==='mandor';
-  const p=sinyal?clamp01((t-shotNow.start)/Math.max(shotNow.end-shotNow.start,0.01)):0;
-  m.pivot.rotation.y=m.baseRot+Math.sin(t*0.8)*0.35+(sinyal?Math.sin(p*Math.PI)*0.9:0);
-  m.pivot.position.y=sinyal?Math.abs(Math.sin(p*Math.PI*3))*0.28:Math.abs(Math.sin(t*2))*0.02;}
+  const walkU=clamp01(t/5),we=walkU*walkU*(3-2*walkU);
+  const mx=0.5+we*2.2,mz=13.5-we*5.5; // berhenti (2.7, 8.0) di luar barrier selatan z=5,2
+  m.pivot.position.x=mx;m.pivot.position.z=mz;m.pivot.position.y=0;
+  const arrived=t>=5;
+  setWalk('manager',!arrived);
+  const faceExc=Math.atan2(7.5-mx,-2.5-mz);
+  const faceWalk=Math.atan2(2.2,-5.5);
+  m.pivot.rotation.y=arrived?faceExc+Math.sin(t*0.7)*0.06:faceWalk;
+  // paddle di sisi kanan badan, terangkat saat sinyal sesudah tiba
+  paddle.visible=true;
+  const sig=arrived?clamp01((t-5)/0.8):0;
+  const wave=arrived?Math.sin(Math.max(t-5.8,0)*2.2)*0.28*sig:0;
+  const side=new THREE.Vector3(Math.cos(m.pivot.rotation.y),0,-Math.sin(m.pivot.rotation.y));
+  paddle.position.set(mx+side.x*0.38,0.85+sig*0.5,mz+side.z*0.38);
+  paddle.rotation.set(-0.25*sig+wave*0.4,m.pivot.rotation.y,wave);}
  clouds.position.x=Math.sin(t*0.07)*4;
  for(const mx of mixers)mx.setTime(t);
  if(words.length){const g=[];for(let i=0;i<words.length;i+=3)g.push(words.slice(i,i+3));

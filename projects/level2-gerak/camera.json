@@ -2,23 +2,23 @@
  "shots": [
   {
    "name": "hero",
-   "label": "Dunia konstruksi hidup",
-   "kalimat": "Watch the site come alive.",
-   "kataMulai": "Watch the site",
+   "label": "Alur kerja tertata aman",
+   "kalimat": "Watch the workflow, safely staged.",
+   "kataMulai": "Watch the workflow",
    "start": 0,
    "end": 3,
    "fov": 47,
    "easing": "smooth",
    "position": {
     "from": [
-     11,
-     8.5,
-     28
+     13,
+     9,
+     30
     ],
     "to": [
-     7,
-     6.5,
-     24
+     10,
+     7.5,
+     26
     ]
    },
    "target": {
@@ -36,7 +36,7 @@
   },
   {
    "name": "crane",
-   "label": "Crane berputar",
+   "label": "Crane di atas rangka",
    "kalimat": "The crane swings over the steel frame.",
    "kataMulai": "The crane swings",
    "start": 3,
@@ -70,8 +70,8 @@
   },
   {
    "name": "galian",
-   "label": "Excavator menggali",
-   "kalimat": "The excavator digs while workers cross the yard.",
+   "label": "Gali, angkat, buang ke truk",
+   "kalimat": "The excavator digs, lifts, and dumps.",
    "kataMulai": "The excavator digs",
    "start": 6,
    "end": 9.5,
@@ -79,60 +79,94 @@
    "easing": "smooth",
    "position": {
     "from": [
-     0,
-     3.2,
-     6
+     -2,
+     6,
+     12
     ],
     "to": [
-     2.5,
-     2.8,
-     4
+     0,
+     5.5,
+     10
     ]
    },
    "target": {
     "from": [
-     8.5,
+     9,
      1.8,
-     -4
+     -2
     ],
     "to": [
-     8,
-     1.6,
-     -3.5
+     9.5,
+     1.8,
+     -1
+    ]
+   }
+  },
+  {
+   "name": "aman",
+   "label": "Pekerja di luar zona eksklusi",
+   "kalimat": "Workers stay behind the barrier.",
+   "kataMulai": "Workers stay behind",
+   "start": 9.5,
+   "end": 12.5,
+   "fov": 47,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     -2,
+     5,
+     18
+    ],
+    "to": [
+     0,
+     4.5,
+     16
+    ]
+   },
+   "target": {
+    "from": [
+     6,
+     1.2,
+     0
+    ],
+    "to": [
+     6,
+     1.2,
+     -1
     ]
    }
   },
   {
    "name": "mandor",
-   "label": "Mandor memberi sinyal",
-   "kalimat": "The foreman signals, and every machine answers.",
-   "kataMulai": "The foreman signals",
-   "start": 9.5,
-   "end": 13,
+   "label": "Mandor berhenti, memberi sinyal",
+   "kalimat": "The foreman walks in, stops, and signals.",
+   "kataMulai": "The foreman walks",
+   "start": 12.5,
+   "end": 16,
    "fov": 44,
    "easing": "smooth",
    "position": {
     "from": [
-     7.5,
-     2.6,
-     18.5
+     6.5,
+     2.4,
+     13.5
     ],
     "to": [
-     6,
+     5.5,
      2.2,
-     16.5
+     12.5
     ]
    },
    "target": {
     "from": [
-     3,
-     1.4,
-     12.5
+     2.7,
+     1.3,
+     8
     ],
     "to": [
-     2.8,
-     1.5,
-     12
+     2.7,
+     1.4,
+     8
     ]
    }
   }
