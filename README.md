@@ -47,7 +47,7 @@ Patokan framing: hero >= 25% tinggi frame di beat akting, langit <= 35%.
 
 ## Kredit
 Aset 3D: Polyfork (https://polyfork.dev), CC BY 4.0. Kredit wajib tampil
-terbaca di frame (kanan bawah) dengan ukuran standar 18px — kecil, tapi
+terbaca di frame (kanan bawah) dengan ukuran standar 15px — kecil, tapi
 jangan dihilangkan.
 
 ## Pipeline lengkap
