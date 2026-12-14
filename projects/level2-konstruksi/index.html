@@ -1,0 +1,182 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500&family=Josefin+Slab:wght@500&family=Roboto+Slab:wght@600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#7fb8dd;font-family:'Roboto Slab',serif}
+#badge{position:absolute;top:34px;right:40px;color:#f5821f;font-family:Bitter,serif;font-weight:500;font-size:28px;z-index:5;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+#head{position:absolute;top:70px;left:44px;right:44px;z-index:5}
+#kicker{display:inline-block;background:rgba(8,32,64,.6);padding:4px 14px;color:#ffd23f;font-family:Bitter,serif;font-size:30px;letter-spacing:2px}
+#title{color:#fff;font-size:54px;font-weight:600;line-height:1.08;text-shadow:0 3px 14px rgba(0,0,0,.55);max-width:850px}
+#zone{position:absolute;left:0;right:0;bottom:120px;text-align:center;color:#fff;font-family:'Josefin Slab',serif;font-size:56px;z-index:5;text-shadow:0 3px 12px rgba(0,0,0,.55)}
+#zone span{background:linear-gradient(90deg,transparent,rgba(8,32,64,.75),transparent);padding:6px 60px}
+#credit{position:absolute;right:36px;bottom:28px;color:#fff;font-family:'Josefin Slab',serif;font-size:15px;z-index:5;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="badge">Clockwork</div><div id="head"><div id="kicker">LEVEL 2 · KONSTRUKSI</div><div id="title">Site hidup, semua bekerja</div></div>
+<div id="zone"><span></span></div><div id="credit">CC : aset 3D polyfork (4.0)</div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const q=new URLSearchParams(location.search), SHOT=q.get('shot')||'hero', T=parseFloat(q.get('t')||'0');
+// AKAL dunia bagus (bedah dunia Polyfork hidup vs Level2 lama):
+// 1 tanah bertekstur canvas (kerikil, bekas ban, genangan, jalur jalan) bukan bidang polos
+// 2 halaman PADAT bertumpuk: latar bangunan+scaffold+crane, tengah mesin, depan tokoh besar terpotong tepi
+// 3 pohon oak besar membingkai + pagar hoarding + skyline kota jauh: langit terisi, bukan kosong
+// 4 palet jenuh kontras: hijau pohon, kuning mesin, oranye aksen, biru langit; cahaya sore hangat bayangan panjang
+// 5 siap gerak: __setTime(t) crane berputar, excavator slew, pekerja jalan, awan geser
+const SRC={k:'../dunia-construction-site/assets/',c:'../canal-lock/assets/'};
+// [src,id,x,z,h,rot,tag]
+const ITEMS=[
+// latar: bangunan rangka + scaffold + inti beton + formwork (dinding dunia)
+['k','steel-frame-bay-91d3b6',-7,-14,7.5,0],['k','steel-frame-bay-91d3b6',3,-15,7.5,0.06],
+['k','scaffold-bay-4e051b',-13,-12,6.5,0.12],['k','scaffold-bay-4e051b',8.5,-13,6.5,-0.08],
+['k','concrete-core-section-39af7c',-1,-16.5,8.5,0],['k','formwork-wall-panel-run-52e9f5',13,-13,4.5,0.3],
+['k','tower-crane-mast-1784a3',-12,-7,12,0],['k','tower-crane-top-d8d9c9',-12,-6,4.5,0.7,'crane'],
+['k','rebar-assembly-889031',6,-9,3,0.4],['k','fresh-concrete-slab-tile-66b6a8',-4,-9,0.7,0.1],
+// pagar keliling + pohon besar di belakang pagar membingkai langit
+['k','site-hoarding-run-0273b4',-11,-18.5,2.6,0],['k','site-hoarding-run-0273b4',0,-18.5,2.6,0],['k','site-hoarding-run-0273b4',11,-18.5,2.6,0],
+['k','mesh-site-fence-run-a798a0',-17.5,-8,2.4,1.57],['k','mesh-site-fence-run-a798a0',17.5,-8,2.4,1.57],
+['c','broadleaf-oak-997c22',-16,-21,10,0.4],['c','oak-tree-50ee7c',-6,-22,11,1],['c','broadleaf-oak-997c22',6,-21.5,9.5,2],['c','oak-tree-50ee7c',16,-21,10.5,0.7],
+['c','bush-8bb596',-14,-17,2,0],['c','round-bush-cd2ac0',14,-17,2.2,1],
+// tengah: mesin kerja berdekatan, tidak terisolasi
+['k','tracked-excavator-8ebd3c',8,-3,4.6,-0.9,'excavator'],['k','spoil-heap-9aaa11',12.5,-6,2.8,0.3],['k','open-trench-bay-45eddb',4.5,-6.5,1.3,0.15],
+['k','articulated-dump-truck-ee50f3',13,2,3.9,2.6],['k','wheeled-loader-29dc45',-13,-1,3.4,0.9],
+['k','concrete-mixer-truck-4a8d94',-8,6,3.7,1.25],['k','site-cabin-e9ee10',-13.5,10,3.4,0.18],['k','portable-toilet-a3f1a2',-17,6,2.5,0.3],['k','site-generator-298792',-9.5,10.5,1.5,0.4],
+['k','site-lighting-tower-674c45',15.5,-10,6,0.2],
+// material bertumpuk rapat
+['k','material-pallet-6af263',3,7,1.5,0.3],['k','material-pallet-6af263',4.8,8.2,1.5,-0.2],['k','precast-concrete-stack-8945ac',8,6.5,2,-0.15],
+['k','builder-s-skip-191d35',12,8,1.6,0.2],['k','builder-s-dumpy-bag-89fd1b',1.2,9.5,1.3,0],['k','builder-s-dumpy-bag-89fd1b',2.6,10.3,1.3,0.7],
+['c','barrel-aadc94',-5.5,8.5,0.9,0],['c','barrel-aadc94',-4.5,9.2,0.9,0.5],['c','wooden-crate-b9c96a',10.5,10,1.2,0.4],
+['k','rebar-assembly-889031',-6,-4,2.4,1.1],['k','crash-barrier-run-b47d1d',6,12.5,1.1,0.05],
+// gerbang depan + rambu + cone berderet
+['k','site-safety-sign-board-5408d5',-3.5,13.5,2.2,0.15],
+['k','site-traffic-cone-d3ce94',-1.5,14.5,0.9,0],['k','site-traffic-cone-d3ce94',1.5,14.5,0.9,0],['k','site-traffic-cone-d3ce94',4.5,14,0.9,0],
+// tokoh: mandor BESAR depan, pekerja tersebar dengan tugas
+['k','site-manager-d60b95',3.2,13.2,1.85,2.6,'manager'],
+['k','construction-worker-c1ad8c',5.5,-0.5,1.8,-0.7,'walk1'],['k','groundworker-083f5c',10.5,-4.5,1.8,2.4],
+['k','crane-banksman-3994e0',-10,-4,1.8,0.4],['k','surveyor-82e5c7',0.5,4.5,1.8,-2.6],
+['k','construction-worker-c1ad8c',-6.5,-7.5,1.8,1.2,'walk2']];
+const SHOTS={hero:{p:[9,7.5,26],t:[-3,1.5,-6],label:'Dunia konstruksi hidup'},
+atas:{p:[0,52,20],t:[0,0,-3],label:'Tampak atas · halaman padat'},
+mandor:{p:[7,2.3,17.5],t:[2.6,1.35,12],label:'Mandor di gerbang'},
+galian:{p:[1,3,4.5],t:[8.5,1.6,-4],label:'Excavator menggali'},
+rangka:{p:[7,5.5,7],t:[-7,3,-13],label:'Rangka + crane'},
+material:{p:[-0.5,3,15],t:[6,1.2,7],label:'Zona material rapat'}};
+const shot=SHOTS[SHOT];document.querySelector('#zone span').textContent=shot.label;
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(1080,1920);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x7fb8dd);scene.fog=new THREE.Fog(0xa8cfe4,55,130);
+const cam=new THREE.PerspectiveCamera(47,1080/1920,0.1,400);cam.position.set(...shot.p);cam.lookAt(...shot.t);
+scene.add(new THREE.HemisphereLight(0xbfe0ff,0x7a6a48,0.65));
+const sun=new THREE.DirectionalLight(0xffe0b0,2.9);sun.position.set(30,26,14);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-32;sc.right=32;sc.top=32;sc.bottom=-32;sc.far=110;sun.shadow.bias=-0.0004;scene.add(sun);
+// tanah bertekstur canvas
+function groundTex(){const cv=document.createElement('canvas');cv.width=cv.height=1024;const g=cv.getContext('2d');
+ g.fillStyle='#9a7c4e';g.fillRect(0,0,1024,1024);
+ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+ for(let i=0;i<260;i++){g.fillStyle=['#8a6c40','#b08d55','#7d6238','#c2a06a','#6f5633'][i%5];g.globalAlpha=0.5;
+  g.beginPath();g.ellipse(rnd()*1024,rnd()*1024,20+rnd()*90,12+rnd()*50,rnd()*3,0,7);g.fill();}
+ g.globalAlpha=1;
+ for(let i=0;i<9000;i++){g.fillStyle=['#8a7350','#cbb489','#d6c49a','#77603f'][i%4];g.fillRect(rnd()*1024,rnd()*1024,2.5,2.5);}
+ // jalur jalan aspal tengah + garis kuning
+ g.fillStyle='rgba(90,75,50,0.35)';g.fillRect(452,0,120,1024);
+ 
+ // bekas ban melengkung
+ g.strokeStyle='rgba(70,55,35,0.5)';g.lineWidth=13;
+ for(const [x,y,r,a] of [[300,700,240,0.4],[760,300,260,2.6],[650,820,200,4.2]]){g.beginPath();g.arc(x,y,r,a,a+1.5);g.stroke();
+  g.beginPath();g.arc(x,y,r+22,a,a+1.5);g.stroke();}
+ // genangan memantulkan langit
+ for(const [x,y,rx,ry] of [[250,300,85,34],[800,650,105,40],[420,880,70,28]]){
+  const gr=g.createRadialGradient(x,y,4,x,y,rx);gr.addColorStop(0,'#a8d4ec');gr.addColorStop(1,'#6d9dbd');
+  g.fillStyle=gr;g.beginPath();g.ellipse(x,y,rx,ry,0.3,0,7);g.fill();}
+ const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);return t;}
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(52,52),new THREE.MeshStandardMaterial({map:groundTex(),roughness:0.96}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const outer=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0x7fa95c,roughness:1}));
+outer.rotation.x=-Math.PI/2;outer.position.y=-0.05;scene.add(outer);
+// skyline kota jauh + awan gumpal: langit tidak kosong
+const cityMat=new THREE.MeshBasicMaterial({color:0x7e9cb5});
+for(let i=0;i<22;i++){const h=6+((i*13)%12),wd=4+((i*7)%5);
+ const b=new THREE.Mesh(new THREE.BoxGeometry(wd,h,wd),cityMat);
+ b.position.set(-70+i*6.5,h/2,-62-((i*11)%14));scene.add(b);}
+const cloudMat=new THREE.MeshBasicMaterial({color:0xffffff});
+const clouds=new THREE.Group();
+for(const [x,y,z,s] of [[-26,30,-52,0.8],[10,34,-58,1],[32,28,-48,0.7]]){
+ const cl=new THREE.Group();
+ for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(2.6-(i%3)*0.6,0),cloudMat);
+  m.position.set(i*2.6-5,(i%2)*0.9,0);m.scale.y=0.55;cl.add(m);}
+ cl.position.set(x,y,z);cl.scale.setScalar(s);clouds.add(cl);}
+scene.add(clouds);
+// sebaran tanah: batu kerikil, rumput tepi, papan, genangan — tanah tidak pernah polos
+{let sd=13;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+ const stone=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.085,0),
+  new THREE.MeshStandardMaterial({color:0x8d7c62,roughness:1,flatShading:true}),420);
+ const m4=new THREE.Matrix4(),e=new THREE.Euler();
+ for(let i=0;i<420;i++){e.set(rnd()*3,rnd()*3,rnd()*3);
+  m4.compose(new THREE.Vector3(-19+rnd()*38,0.05,-18+rnd()*36),
+   new THREE.Quaternion().setFromEuler(e),new THREE.Vector3(0.6+rnd(),0.5+rnd()*0.6,0.6+rnd()));
+  stone.setMatrixAt(i,m4);}
+ stone.castShadow=true;stone.receiveShadow=true;scene.add(stone);
+ const grass=new THREE.InstancedMesh(new THREE.ConeGeometry(0.16,0.55,5),
+  new THREE.MeshStandardMaterial({color:0x5f9440,roughness:1,flatShading:true}),260);
+ for(let i=0;i<260;i++){const edge=rnd();const x=edge<0.5?-19+rnd()*3.5:(edge<0.8?15.5+rnd()*3.5:-19+rnd()*38);
+  const z=edge<0.8?-18+rnd()*36:14.5+rnd()*3.5;
+  m4.compose(new THREE.Vector3(x,0.24,z),new THREE.Quaternion(),new THREE.Vector3(1,0.7+rnd(),1));
+  grass.setMatrixAt(i,m4);}
+ grass.castShadow=true;scene.add(grass);
+ const plankMat=new THREE.MeshStandardMaterial({color:0xb0824f,roughness:0.9});
+ for(let i=0;i<16;i++){const p=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.09,0.42),plankMat);
+  p.position.set(-16+rnd()*32,0.06,-15+rnd()*30);p.rotation.y=rnd()*3.14;
+  p.castShadow=true;p.receiveShadow=true;scene.add(p);}
+ const pudMat=new THREE.MeshStandardMaterial({color:0x5f9ec4,roughness:0.12,metalness:0.35});
+ for(const [x,z,r] of [[-4,0,1.7],[7,10.5,1.4],[-11,3,1.2],[11,-8,1.5]]){
+  const p=new THREE.Mesh(new THREE.CircleGeometry(r,22),pudMat);
+  p.rotation.x=-Math.PI/2;p.position.set(x,0.035,z);p.scale.y=0.62;p.receiveShadow=true;scene.add(p);}
+ // jalur pejalan hijau aman + garis putih
+ const walk=new THREE.Mesh(new THREE.PlaneGeometry(1.5,34),new THREE.MeshStandardMaterial({color:0x4a7d55,roughness:0.9}));
+ walk.rotation.x=-Math.PI/2;walk.position.set(-3.2,0.03,0);walk.receiveShadow=true;scene.add(walk);
+}
+const loader=new GLTFLoader();const mixers=[];const tagged={};
+await Promise.all(ITEMS.map(async([src,id,x,z,h,rot,tag])=>{
+ try{const gl=await loader.loadAsync(SRC[src]+id+'.glb');const o=gl.scene;
+  const bb=new THREE.Box3().setFromObject(o),size=bb.getSize(new THREE.Vector3());
+  o.scale.setScalar(Math.min(h/Math.max(size.y,0.001),(h*2.4)/Math.max(size.x,size.z,0.001)));
+  const bb2=new THREE.Box3().setFromObject(o),c=bb2.getCenter(new THREE.Vector3());
+  const pivot=new THREE.Group();pivot.position.set(x,0,z);
+  o.position.set(-c.x,-bb2.min.y,-c.z);pivot.add(o);pivot.rotation.y=rot;
+  o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});
+  scene.add(pivot);if(tag)tagged[tag]={pivot,baseRot:rot,baseX:x,baseZ:z};
+  if(gl.animations.length){const mx=new THREE.AnimationMixer(o);
+   const clip=gl.animations.find(a=>/walk/i.test(a.name)&&tag&&tag.startsWith('walk'))
+     ||gl.animations.find(a=>/idle/i.test(a.name))||gl.animations[0];
+   mx.clipAction(clip).play();mixers.push(mx);}
+ }catch(e){console.log('FAIL',id,e.message);}
+}));
+// foreground terpotong tepi: cone + barrier + dumpy bag sangat dekat kamera
+if(SHOT!=='atas'){
+ const dir=new THREE.Vector3(...shot.t).sub(new THREE.Vector3(...shot.p)).normalize();
+ const right=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0)).normalize();
+ const FG=[['k','site-traffic-cone-d3ce94',1.6,-1,6.5,4.6],['k','crash-barrier-run-b47d1d',1.3,1,7.5,4.8],['k','builder-s-dumpy-bag-89fd1b',1.7,1,5.2,5.6]];
+ for(const [src,id,h,side,dist,off] of FG){try{
+  const gl=await loader.loadAsync(SRC[src]+id+'.glb');const o=gl.scene;
+  const bb=new THREE.Box3().setFromObject(o),size=bb.getSize(new THREE.Vector3());
+  o.scale.setScalar(h/Math.max(size.y,0.001));
+  const bb2=new THREE.Box3().setFromObject(o),c=bb2.getCenter(new THREE.Vector3());
+  const pos=new THREE.Vector3(...shot.p).addScaledVector(dir,dist).addScaledVector(right,side*off);
+  o.position.set(pos.x-c.x,-bb2.min.y,pos.z-c.z);o.rotation.y=side*0.4;
+  o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});
+  scene.add(o);}catch(e){console.log('FAIL fg',id);}}
+}
+window.__setTime=t=>{
+ if(tagged.crane)tagged.crane.pivot.rotation.y=tagged.crane.baseRot+Math.sin(t*0.25)*0.5;
+ if(tagged.excavator)tagged.excavator.pivot.rotation.y=tagged.excavator.baseRot+Math.sin(t*0.45)*0.35;
+ if(tagged.walk1)tagged.walk1.pivot.position.x=tagged.walk1.baseX+Math.sin(t*0.5)*1.6;
+ if(tagged.walk2)tagged.walk2.pivot.position.z=tagged.walk2.baseZ+Math.sin(t*0.4+2)*1.4;
+ clouds.position.x=Math.sin(t*0.05)*3;
+ for(const mx of mixers)mx.update(0); // clip diatur di bawah
+ renderer.render(scene,cam);};
+for(const mx of mixers)mx.update(1.2+T);
+window.__setTime(T);
+window.__ready=true;
+</script></body></html>

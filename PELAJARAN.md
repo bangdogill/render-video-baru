@@ -12,3 +12,10 @@
 | Langit polos 35-40% frame | Kamera jauh, horizon di tengah, latar kosong | Kamera rendah dekat + menunduk, foreground tepi, garis pohon latar; ukur % warna langit, target <=20% |
 | Awan bola terlihat seperti UFO | Sphere pipih abu di langit | Buang awan prosedural; latar berlapis cukup garis pohon + bukit |
 | Foreground menutup fokus | Objek tepi terlalu dekat/besar | Foreground di jarak 6-7,5 dari kamera, offset tepi 3,8-4,4 |
+
+## Dunia konstruksi jelek -> akal yang dipakai (14 Des 2026)
+- Gejala: tanah gurun polos, aset terisolasi di bidang kosong, palet abu-coklat, tokoh kecil, bukit kerucut. Video pasti hancur (vonis Hendra).
+- Bedah dunia hidup (demo Polyfork + Kampung Bangun v2): padat bertumpuk 3 lapis, tanah banyak bidang warna, pohon besar membingkai tepi, tokoh besar depan terpotong, warna jenuh kontras, bayangan panjang.
+- Akal di projects/level2-konstruksi/: tanah tekstur canvas (kerikil/bekas ban/genangan) + sebaran batu/rumput/papan instanced; halaman kompak ~55 aset bertumpuk latar rangka+scaffold+crane, tengah mesin, depan mandor+barrier+cone; oak besar belakang hoarding + skyline + awan mengisi langit; skala aset dibatasi footprint (target tinggi saja bikin rangka/precast raksasa); cahaya sore hangat; __setTime(t) crane/excavator/pekerja/awan siap gerak.
+- Langit polos terukur %frame: hero 20,7 atas 0 mandor 20,0 galian 20,8 rangka 23,2 material 19,4.
+- Cacat sisa: skyline masih blok pucat, awan pipih, jalur hijau masih keras, gerak belum ditonton sebagai video.
