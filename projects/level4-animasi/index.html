@@ -1,0 +1,224 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500&family=Josefin+Slab:wght@500&family=Roboto+Slab:wght@600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#7fb8dd;font-family:'Roboto Slab',serif}
+#badge{position:absolute;top:34px;right:40px;color:#f5821f;font-family:Bitter,serif;font-weight:500;font-size:28px;z-index:5;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+#head{position:absolute;top:70px;left:44px;right:44px;z-index:5}
+#kicker{display:inline-block;background:rgba(8,32,64,.6);padding:4px 14px;color:#ffd23f;font-family:Bitter,serif;font-size:30px;letter-spacing:2px}
+#title{color:#fff;font-size:54px;font-weight:600;line-height:1.08;text-shadow:0 3px 14px rgba(0,0,0,.55);max-width:850px}
+#zone{position:absolute;left:0;right:0;bottom:120px;text-align:center;color:#fff;font-family:'Josefin Slab',serif;font-size:56px;z-index:5;text-shadow:0 3px 12px rgba(0,0,0,.55)}
+#zone span{background:linear-gradient(90deg,transparent,rgba(8,32,64,.75),transparent);padding:6px 60px}
+#subtitle{position:absolute;left:0;right:0;bottom:230px;text-align:center;color:#fff;font-family:'Josefin Slab',serif;font-size:56px;z-index:6;text-shadow:0 3px 12px rgba(0,0,0,.6)}
+#subtitle .on{color:#ffd23f}
+#credit{position:absolute;right:36px;bottom:28px;color:#fff;font-family:'Josefin Slab',serif;font-size:15px;z-index:5;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="badge">Clockwork</div><div id="head"><div id="kicker">LEVEL 4 · ANIMASI</div><div id="title">Jalan, angkat, putar, patah, runtuh</div></div>
+<div id="zone"><span></span></div><div id="subtitle"></div><div id="credit">CC : aset 3D polyfork (4.0)</div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {buatShot,terapkanKamera,sinkronWords} from '../../engine/kamera.js';
+// Level 4 animasi: storyboard.md dulu. 5 gerak (jalan/angkat/putar/
+// patah/runtuh), tiap gerak dihitung dari fase shot-nya sendiri supaya
+// tetap benar saat shot disinkronkan ke words.json di render GitHub.
+const q=new URLSearchParams(location.search),T=parseFloat(q.get('t')||'0');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(1080,1920);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x7fb8dd);scene.fog=new THREE.Fog(0xa8cfe4,95,230);
+const cam=new THREE.PerspectiveCamera(40,1080/1920,0.1,400);
+scene.add(new THREE.HemisphereLight(0xbfe0ff,0x7a6a48,0.7));
+const sun=new THREE.DirectionalLight(0xffe0b0,2.9);sun.position.set(26,30,16);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-34;sc.right=34;sc.top=34;sc.bottom=-34;sc.far=120;scene.add(sun);
+const M=(c,r=0.92)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const bx=(w,h,d,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+ o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o;};
+const clamp01=v=>Math.min(1,Math.max(0,v));
+const seg=(p,a,b)=>clamp01((p-a)/(b-a));
+const smooth=v=>{v=clamp01(v);return v*v*(3-2*v);};
+const easeIn=v=>{v=clamp01(v);return v*v;};
+const lerp=(a,b,p)=>a+(b-a)*p;
+// tanah bertekstur + bidang zona
+const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');
+g.fillStyle='#8f6f45';g.fillRect(0,0,256,256);
+for(let i=0;i<2600;i++){g.fillStyle=['#7d5f39','#9c7c50','#6f5433','#a8895c'][i%4];
+ g.fillRect((i*73)%256,(i*149)%256,3,3);}
+const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(10,10);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({map:tex,color:0xc7b299,roughness:0.97}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const pad=(w,d,c,x,z,y=0.035)=>{const o=bx(w,0.07,d,M(c,0.97),x,y,z);o.castShadow=false;scene.add(o);return o;};
+pad(30,2.2,0x4a7d55,-1,10);            // jalur pejalan hijau (jalan)
+pad(17,13,0xb3a07e,0,-9);              // halaman crane + rangka
+pad(10,7,0xa8906c,11,-6);              // zona tes patah
+pad(10,7,0xbfae86,11,5.5);             // zona tes runtuh
+pad(5.5,26,0x8d8578,-11,-1);           // jalan kabin
+// tanda berhenti di jalur hijau
+pad(0.5,2.2,0xf4f1e6,-0.1,10,0.08);
+// aset Polyfork (dunia/orang), mekanisme gerak prosedural
+const loader=new GLTFLoader();const mixers=[];const objs={};
+async function put(id,x,z,h,rot,tag){try{
+ const gl=await loader.loadAsync('assets/'+id+'.glb');const o=gl.scene;
+ const bb=new THREE.Box3().setFromObject(o),size=bb.getSize(new THREE.Vector3());
+ o.scale.setScalar(Math.min(h/Math.max(size.y,0.001),(h*2.6)/Math.max(size.x,size.z,0.001)));
+ const bb2=new THREE.Box3().setFromObject(o),c=bb2.getCenter(new THREE.Vector3());
+ const pivot=new THREE.Group();pivot.position.set(x,0,z);
+ o.position.set(-c.x,-bb2.min.y,-c.z);pivot.add(o);pivot.rotation.y=rot;
+ o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});
+ scene.add(pivot);const rec={pivot,acts:{}};if(tag)objs[tag]=rec;
+ if(gl.animations.length){const mx=new THREE.AnimationMixer(o);
+  for(const a of gl.animations){const key=/walk/i.test(a.name)?'walk':/idle/i.test(a.name)?'idle':null;
+   if(key){rec.acts[key]=mx.clipAction(a);rec.acts[key].play();rec.acts[key].setEffectiveWeight(key==='idle'?1:0);}}
+  mixers.push(mx);}
+ return rec;}catch(e){console.log('FAIL',id,e.message);}}
+await Promise.all([
+ put('construction-worker-c1ad8c',-5.2,10,1.8,Math.PI/2,'worker'),
+ put('site-manager-d60b95',3.5,2.5,1.85,2.8,'manager'),
+ put('steel-frame-bay-91d3b6',-2,-14,6,0,'frame'),
+ put('site-cabin-e9ee10',-11,6,3.2,0.35,'cabin'),
+ put('oak-tree-50ee7c',-17,-16,9.5,0.4),put('oak-tree-50ee7c',22,-13,9,1.8),
+ put('oak-tree-50ee7c',-19,15,8.5,2.4),put('oak-tree-50ee7c',-19,-5,8,1.1),
+ put('site-hoarding-run-0273b4',-9,-18.5,2.3,0),put('site-hoarding-run-0273b4',3,-18.5,2.3,0),
+ put('site-hoarding-run-0273b4',15,-18.5,2.3,0),
+ put('site-traffic-cone-d3ce94',-3,8.4,0.9,0),put('site-traffic-cone-d3ce94',1.8,8.4,0.9,0),
+ put('site-traffic-cone-d3ce94',7,-9.2,0.9,0),put('site-traffic-cone-d3ce94',15,-9.2,0.9,0),
+]);
+await put('crash-barrier-run-b47d1d',11,9.6,0.9,0);   // barrier depan dinding runtuh
+await put('crash-barrier-run-b47d1d',11,1.6,0.9,0);   // barrier antara zona tes
+// ---- CRANE prosedural: mast lattice + jib + trolley + kabel + balok ----
+const craneMat=M(0xf2b705,0.55),darkMat=M(0x3a4148,0.6),steelMat=M(0x7d8894,0.45);
+const crane=new THREE.Group();crane.position.set(-2,0,-6);scene.add(crane);
+crane.add(bx(2.4,0.5,2.4,M(0x9a938a),0,0.25,0));
+for(const sx of[-0.55,0.55])for(const sz of[-0.55,0.55])
+ crane.add(bx(0.16,11,0.16,craneMat,sx,5.75,sz));
+for(let i=0;i<7;i++){const y=1+i*1.55;
+ crane.add(bx(1.26,0.12,0.12,craneMat,0,y,0.55));crane.add(bx(1.26,0.12,0.12,craneMat,0,y,-0.55));
+ crane.add(bx(0.12,0.12,1.26,craneMat,0.55,y,0));crane.add(bx(0.12,0.12,1.26,craneMat,-0.55,y,0));}
+const craneTop=new THREE.Group();craneTop.position.y=11.25;crane.add(craneTop);
+craneTop.add(bx(1.5,0.7,1.5,craneMat,0,0.1,0));                 // rumah putar
+craneTop.add(bx(0.18,2.6,0.18,craneMat,0,1.7,0));               // apex
+const jib=new THREE.Group();craneTop.add(jib);
+jib.add(bx(9.5,0.16,0.16,craneMat,4.75,0.55,0.4));jib.add(bx(9.5,0.16,0.16,craneMat,4.75,0.55,-0.4));
+jib.add(bx(9.5,0.16,0.16,craneMat,4.75,-0.35,0));
+for(let i=0;i<8;i++){const x=0.8+i*1.15;
+ jib.add(bx(0.1,0.95,0.1,craneMat,x,0.1,0.4));jib.add(bx(0.1,0.95,0.1,craneMat,x,0.1,-0.4));
+ jib.add(bx(0.1,0.1,0.9,craneMat,x,0.55,0));}
+jib.add(bx(3.6,0.16,0.16,craneMat,-1.8,0.55,0.4));jib.add(bx(3.6,0.16,0.16,craneMat,-1.8,0.55,-0.4));
+jib.add(bx(0.8,1.6,1.1,M(0x6b7280),-3.4,-0.3,0));                // pemberat
+const bar=(x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);
+ const o=bx(len,0.06,0.06,darkMat,(x1+x2)/2,(y1+y2)/2,0);o.rotation.z=Math.atan2(dy,dx);return o;};
+jib.add(bar(0,3.0,9.3,0.62));jib.add(bar(0,3.0,-3.5,0.62));      // tie bar apex
+const trolley=bx(0.7,0.45,0.9,darkMat,7,-0.62,0);jib.add(trolley);
+// balok baja (I-beam) tergantung: grup di bawah trolley, y berubah saat angkat
+const beam=new THREE.Group();beam.position.set(7,0.55-11.25,0);craneTop.add(beam);
+beam.add(bx(0.34,0.14,4.6,steelMat,0,0.24,0));beam.add(bx(0.34,0.14,4.6,steelMat,0,-0.24,0));
+beam.add(bx(0.12,0.38,4.6,steelMat,0,0,0));
+const hook=bx(0.34,0.5,0.34,darkMat,0,0.85,0);beam.add(hook);
+for(const sz of[-1.7,1.7]){const sl=bx(0.05,1.85,0.05,darkMat,0,0.55,sz/2);
+ sl.rotation.x=Math.atan2(sz,1.1)*0.92;beam.add(sl);}
+const cable=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,1,6),darkMat);
+cable.castShadow=true;craneTop.add(cable);
+// bantalan kayu tempat balok semula di tanah
+for(const dz of[-1.7,1.7])scene.add(bx(0.9,0.28,0.5,M(0x8a6a42),5,0.14,-6+dz));
+// ---- PATAH: balok beton di dua tumpuan + beban blok menekan tengah ----
+const concMat=M(0xb9b3a8,0.95);
+scene.add(bx(0.7,0.9,1.0,concMat,8.5,0.45,-6));scene.add(bx(0.7,0.9,1.0,concMat,13.5,0.45,-6));
+const halfL=new THREE.Group();halfL.position.set(8.5,1.12,-6);scene.add(halfL);
+halfL.add(bx(2.55,0.44,0.7,concMat,1.24,0,0));
+const halfR=new THREE.Group();halfR.position.set(13.5,1.12,-6);scene.add(halfR);
+halfR.add(bx(2.55,0.44,0.7,concMat,-1.24,0,0));
+const crack=bx(0.09,0.46,0.72,M(0x2b2b2b,1),11,1.12,-6);crack.scale.y=0.01;scene.add(crack);
+const load=bx(1.15,1.15,1.15,M(0x8d8578,0.95),11,3.4,-6);scene.add(load);
+// ---- RUNTUH: dinding blok 5x4 ----
+const blocks=[];
+for(let r=0;r<4;r++)for(let c=0;c<5;c++){
+ const b=bx(0.92,0.48,0.42,M(r%2?0xc7b299:0xbf9f78,0.95),9.1+c*0.96,0.26+r*0.5,5.5);
+ b.userData={x:b.position.x,y:b.position.y,r,c,
+  dx:(c-2)*0.22+((r*7+c*3)%5-2)*0.14,dz:1.1+r*0.55+((c*3+r)%4)*0.22,
+  rot:1.25+((r+c)%3)*0.28,delay:(3-r)*0.13+(c%2)*0.05};
+ scene.add(b);blocks.push(b);}
+// debu (bola transparan deterministik) untuk patah + runtuh
+const dustMat=new THREE.MeshStandardMaterial({color:0xd8c9a8,transparent:true,opacity:0,roughness:1});
+const dust=[];
+for(let i=0;i<26;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(0.22+(i%4)*0.09,8,6),dustMat.clone());
+ s.userData={a:i*2.399,r:0.5+(i%5)*0.42,h:0.3+(i%3)*0.35};s.visible=false;scene.add(s);dust.push(s);}
+function setDust(cx,cz,p){for(const s of dust){const u=s.userData;
+ s.visible=p>0&&p<1;s.material.opacity=0.26*Math.sin(Math.PI*clamp01(p));
+ const rr=u.r*(0.4+p*1.5);s.position.set(cx+Math.cos(u.a)*rr,u.h+p*0.9,cz+Math.sin(u.a)*rr*0.7);
+ const sc=0.45+p*0.9;s.scale.set(sc,sc*0.7,sc);}}
+// ---- shot: preset Hendra, jarak dari bounding box fokus ----
+const B=(x1,y1,z1,x2,y2,z2)=>new THREE.Box3(new THREE.Vector3(x1,y1,z1),new THREE.Vector3(x2,y2,z2));
+let shots=[
+ buatShot('medium',B(-5.9,0,8.9,1.1,2.1,11.1),{name:'1-jalan',start:0,end:4,gerak:'push_in',azimuth:0,elevasi:6,margin:0.8,jarakFaktor:0.97,
+  kataMulai:'The worker walks',label:'1 · JALAN di jalur aman'}),
+ buatShot('wide',B(-4.5,0,-8.5,8,13.6,-3.5),{name:'2-angkat',start:4,end:8,gerak:'static',azimuth:20,elevasi:20,margin:1.1,
+  kataMulai:'The crane lifts',label:'2 · ANGKAT balok baja'}),
+ buatShot('wide',B(-6.5,0,-15.5,3,13.6,-2),{name:'3-putar',start:8,end:12,gerak:'pull_out',azimuth:30,elevasi:22,margin:1.0,jarakFaktor:1.06,
+  kataMulai:'Then it swings',label:'3 · PUTAR ke atas rangka'}),
+ buatShot('detail',B(7.8,0,-7.2,14.2,4.0,-4.8),{name:'4-patah',start:12,end:16,gerak:'push_in',azimuth:-12,elevasi:14,margin:1.0,jarakFaktor:0.96,
+  kataMulai:'Too much load',label:'4 · PATAH karena beban'}),
+ buatShot('wide',B(8.2,0,4.2,13.8,2.4,8.4),{name:'5-runtuh',start:16,end:20,gerak:'pull_out',azimuth:-14,elevasi:15,margin:1.0,jarakFaktor:1.06,
+  kataMulai:'And the loose',label:'5 · RUNTUH dinding blok'}),
+];
+let words=[];try{const w=await (await fetch('../../out/words.json')).json();
+ if(w[0]&&/worker/i.test(w[0].word)){words=w;shots=sinkronWords(shots,words);}}catch{}
+console.log('level4 siap:',shots.map(s=>`${s.name} ${s.start.toFixed(1)}-${s.end.toFixed(1)}`).join(' | '));
+const phase=(name,t)=>{const s=shots.find(x=>x.name===name);
+ return clamp01((t-s.start)/Math.max(s.end-s.start,0.001));};
+const subEl=document.getElementById('subtitle');
+window.__setTime=t=>{
+ const name=terapkanKamera(cam,shots,t);
+ document.querySelector('#zone span').textContent=shots.find(s=>s.name===name).label;
+ // 1 JALAN: barat -> tanda berhenti, lalu idle tegak (tidak lompat)
+ const pw=phase('1-jalan',t),walkP=smooth(seg(pw,0.04,0.82));
+ if(objs.worker){objs.worker.pivot.position.x=lerp(-5.2,-0.8,walkP);
+  objs.worker.pivot.rotation.y=Math.PI/2;
+  const walking=pw>0.04&&pw<0.82;
+  if(objs.worker.acts.walk)objs.worker.acts.walk.setEffectiveWeight(walking?1:0);
+  if(objs.worker.acts.idle)objs.worker.acts.idle.setEffectiveWeight(walking?0:1);}
+ // 2 ANGKAT: kabel menegang dulu, balok naik, goyang kecil mereda
+ const pl=phase('2-angkat',t),liftP=smooth(seg(pl,0.18,0.88));
+ const beamY=lerp(0.55,7.0,liftP);
+ beam.position.y=beamY-11.25;
+ beam.rotation.x=Math.sin(pl*9)*0.035*(1-liftP)*seg(pl,0.18,0.4);
+ beam.rotation.z=Math.sin(pl*7+1)*0.03*(1-liftP)*seg(pl,0.18,0.4);
+ // 3 PUTAR: slew 75° ke atas rangka, overshoot kecil lalu settle
+ const ps=phase('3-putar',t),slewRaw=seg(ps,0.08,0.85);
+ const slew=slewRaw>=1?1:smooth(slewRaw)+Math.sin(slewRaw*Math.PI)*0.045*slewRaw;
+ craneTop.rotation.y=THREE.MathUtils.degToRad(75)*slew;
+ // kabel selalu nyambung trolley -> hook
+ const topY=-0.85,hookY=beam.position.y+1.1;
+ cable.scale.y=Math.max(topY-hookY,0.05);
+ cable.position.set(7,(topY+hookY)/2,0);
+ // 4 PATAH: beban turun -> retak -> patah, ujung tengah jatuh ke tanah
+ const pb=phase('4-patah',t);
+ const press=smooth(seg(pb,0.05,0.48)),brk=easeIn(seg(pb,0.56,0.9));
+ load.position.y=pb<0.56?lerp(3.4,1.92,press):lerp(1.92,0.62,brk);
+ load.rotation.z=brk*0.35;
+ crack.scale.y=Math.max(seg(pb,0.42,0.56),0.01);crack.visible=pb<0.6;
+ halfL.rotation.z=-0.42*brk;halfR.rotation.z=0.42*brk;
+ halfL.position.y=1.12-0.55*brk;halfR.position.y=1.12-0.55*brk;
+ // 5 RUNTUH: miring dulu, lalu blok jatuh berurutan ke depan + diam
+ const pc=phase('5-runtuh',t);
+ for(const b of blocks){const u=b.userData;
+  const fall=easeIn(seg(pc,0.22+u.delay,0.62+u.delay));
+  const lean=smooth(seg(pc,0.02,0.24))*0.1*(u.r+1)/4;
+  b.position.x=u.x+u.dx*fall;
+  b.position.y=lerp(u.y,0.24,fall)+Math.sin(fall*Math.PI)*0.12;
+  b.position.z=5.5+u.dz*fall+lean*u.y;
+  b.rotation.x=lean+u.rot*fall;
+  b.rotation.z=((u.c%3)-1)*0.16*fall;}
+ // debu hanya saat kejadian patah/runtuh
+ if(name==='4-patah')setDust(11,-6,seg(pb,0.56,1));
+ else if(name==='5-runtuh')setDust(11,6.6,seg(pc,0.3,1));
+ else setDust(0,0,0);
+ for(const mx of mixers)mx.setTime(t);
+ if(words.length){const grp=[];for(let i=0;i<words.length;i+=3)grp.push(words.slice(i,i+3));
+  const cur=grp.find(x=>t>=x[0].start-0.05&&t<=x[x.length-1].end+0.35);
+  subEl.style.display=cur?'block':'none';
+  if(cur)subEl.innerHTML=cur.map(w=>`<span class="${t>=w.start?'on':''}">${w.word}</span>`).join(' ');}
+ renderer.render(scene,cam);};
+window.__setTime(T);
+window.__ready=true;
+</script></body></html>

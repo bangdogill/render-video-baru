@@ -1,0 +1,22 @@
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+const root=process.cwd();
+const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.glb':'model/gltf-binary'};
+const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://x');const f=path.join(root,decodeURIComponent(u.pathname));res.writeHead(200,{'content-type':mime[path.extname(f)]??'application/octet-stream'});res.end(await readFile(f));}catch{res.writeHead(404);res.end();}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
+const exe='/home/hatch/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.88/chrome-headless-shell-linux64/chrome-headless-shell';
+const browser=await chromium.launch({executablePath:exe,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
+const out='bukti/level-4';await mkdir(out,{recursive:true});
+const page=await browser.newPage({viewport:{width:1080,height:1920}});
+page.on('pageerror',e=>console.log('ERR',e.message));
+page.on('console',m=>console.log(m.text()));
+const shots=['jalan','angkat','putar','patah','runtuh'];
+for(let i=0;i<5;i++)for(let j=0;j<3;j++){const t=i*4+[0.6,2.0,3.5][j];
+ const nm=`${shots[i]}-${['awal','tengah','akhir'][j]}`;
+ await page.goto(`http://127.0.0.1:${port}/projects/level4-animasi/index.html?t=${t}`,{waitUntil:'load'});
+ await page.waitForFunction(()=>window.__ready===true,null,{timeout:90000});
+ await page.waitForTimeout(200);
+ await page.screenshot({path:`${out}/${nm}.png`});console.log(nm,'ok');}
+await browser.close();server.close();
