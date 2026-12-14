@@ -1,0 +1,21 @@
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+const root=process.cwd();
+const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.glb':'model/gltf-binary'};
+const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://x');const f=path.join(root,decodeURIComponent(u.pathname));res.writeHead(200,{'content-type':mime[path.extname(f)]??'application/octet-stream'});res.end(await readFile(f));}catch{res.writeHead(404);res.end();}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
+const exe='/home/hatch/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.88/chrome-headless-shell-linux64/chrome-headless-shell';
+const browser=await chromium.launch({executablePath:exe,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
+const out='bukti/level-5-gempa';await mkdir(out,{recursive:true});
+const page=await browser.newPage({viewport:{width:1080,height:1920}});
+page.on('pageerror',e=>console.log('ERR',e.message));
+page.on('console',m=>console.log(m.text()));
+const shots=['1-hook','2-seed','3-kaku','4-lentur','5-timbal','6-banding','7-ujian','8-payoff'];
+for(let i=0;i<8;i++){const t=i*3+1.6;
+ await page.goto(`http://127.0.0.1:${port}/projects/level5-gempa/index.html?t=${t}`,{waitUntil:'load'});
+ await page.waitForFunction(()=>window.__ready===true,null,{timeout:90000});
+ await page.waitForTimeout(200);
+ await page.screenshot({path:`${out}/${shots[i]}.png`});console.log(shots[i],'ok');}
+await browser.close();server.close();
