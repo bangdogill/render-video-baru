@@ -56,7 +56,9 @@ Naskah (`vo` di config.json) -> VO Inggris offline Piper
 timestamp kata-per-kata faster-whisper (`engine/word-timestamps.py`,
 model base CPU int8, teks dari naskah bila jumlah kata sama) ->
 render frame three.js + overlay HTML header (kicker+judul+badge, 12% atas)
-dan footer subtitle kotak gelap kata menyala mengikuti VO (18% bawah),
+dan footer subtitle kata menyala kuning mengikuti VO (18% bawah) dengan
+background gradasi biru gelap transparan sama seperti header
+(`rgba(10,24,38,.72)` memudar ke 0, footer dari bawah),
 timing dari words.json -> gabung VO + loudness -14 LUFS
 (`engine/burn-subtitle.mjs`; `BURN_ASS=1` untuk bakar ASS karaoke alternatif).
 
