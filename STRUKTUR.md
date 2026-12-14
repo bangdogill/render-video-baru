@@ -5,7 +5,7 @@
 2. Jalankan `node engine/cek-storyboard.mjs projects/<nama>/storyboard.json` sampai lolos.
 3. Tampilkan storyboard sebagai tabel di Ruang, lalu BERHENTI sampai Hendra ACC.
 4. `vo` di config.json = gabungan semua `narration`, berurutan, tanpa diubah.
-5. Buat VO dan words.json. `start`/`end` di camera.json diambil dari waktu kata pertama dan terakhir tiap babak, bukan dikira-kira.
+5. Buat VO dan words.json. Tiap shot di camera.json ditandai `kataMulai` (frasa kata pertama babak itu) atau `kalimat` (narasi penuh babak itu); engine menghitung `start`/`end` dari timestamp kata penanda di words.json sebelum capture, bukan dikira-kira. `start`/`end` tertulis hanya cadangan bila words.json belum ada.
 6. Render 1 still per babak, tampilkan, tunggu ACC. Baru render penuh.
 
 ## Babak (urutan tetap, target sekitar 60 detik)

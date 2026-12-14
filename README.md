@@ -37,6 +37,17 @@ di dalam `__setTime`).
   low-tracking, over-shoulder-mesin, diagram, wide-payoff).
 - `start`/`end` — detik shot mulai dan selesai. Shot aktif = shot terakhir
   yang `start`-nya sudah lewat; potongan antar-shot adalah cut keras.
+- `kataMulai` — frasa kata pertama shot itu di narasi (mis.
+  `"In the material yard"`), atau `kalimat` — kalimat narasi penuh shot itu.
+  **Sinkron narasi (wajib untuk shot yang menunjuk kalimat):** bila shot
+  punya penanda dan `out/words.json` hasil faster-whisper sudah ada,
+  `engine/camera-views.js` menghitung `start`/`end` dari timestamp kata
+  penanda itu sebelum capture — shot pindah tepat saat narasi pindah
+  kalimat, shot berpenanda terakhir berjalan sampai kata terakhir + 0,4 dtk.
+  Penanda dicari berurutan, jadi frasa mirip tidak tertukar. `start`/`end`
+  tertulis hanya cadangan bila words.json belum ada atau penanda tidak
+  ketemu (engine memberi peringatan di log). Jangan mengira-kira waktu shot
+  dari jumlah kata: tempo VO nyata selalu meleset dari perkiraan.
 - `position.from/to` — posisi kamera [x, y, z] awal dan akhir shot
   (`to` boleh dihilangkan untuk kamera diam).
 - `target.from/to` — titik yang dilihat kamera [x, y, z] awal dan akhir.
