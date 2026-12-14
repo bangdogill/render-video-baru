@@ -43,13 +43,13 @@
       "focus": "clamp",
       "action": "clamp glows orange",
       "assets": [
-        "MISSING: clamp/penjepit kabel (tidak ada di kit; opsi buat dari bentuk dasar three.js)"
+        "clamp oranye dari bentuk dasar three.js (dibuat, still kutai-clamp-closeup.png)"
       ],
       "source": "JSCE 2014: clamp cable band menghubungkan hanger ke kabel utama https://www.jstage.jst.go.jp/article/journalofjsce/2/1/2_1/_pdf"
     },
     {
       "id": "warning",
-      "narration": "Five years after opening, inspectors found the deck sagging. Still, cars kept crossing.",
+      "narration": "Before the collapse, the deck had sagged seventy-two centimetres. Yet traffic kept crossing.",
       "camera": "medium",
       "focus": "deck",
       "action": "deck dips, cars keep moving",
@@ -57,7 +57,7 @@
         "bare-steel-lattice-tower-f844a8",
         "mobil Polyfork (cek id saat scene)"
       ],
-      "source": "BELUM SESUAI FAKTA: narasi \"five years\" meleset — selesai 2001, inspeksi terakhir 2011 menemukan defleksi dek 72 cm, lalu lintas satu lajur tetap jalan (Academia/JSCE). Perlu koreksi narasi sebelum ACC."
+      "source": "Inspeksi 2011 menemukan defleksi dek 72 cm, lalu lintas satu lajur tetap jalan saat perbaikan (Academia/JSCE 2014)"
     },
     {
       "id": "collapse",
@@ -67,18 +67,18 @@
       "action": "clamps snap in a chain, deck falls",
       "assets": [
         "bare-steel-lattice-tower-f844a8",
-        "MISSING: clamp/penjepit kabel"
+        "clamp oranye dari bentuk dasar three.js"
       ],
       "source": "JSCE 2014 + Wikipedia: 26 Nov 2011, kegagalan clamp memicu runtuh; saksi menyebut dek jatuh ±30 detik"
     },
     {
       "id": "cause",
-      "narration": "The clamps were made of brittle cast iron. Jacking up the deck added stress they could not take.",
+      "narration": "The clamps were cast iron with low toughness. Jacking up the deck added stress they could not take.",
       "camera": "closeup",
       "focus": "clamp",
       "action": "crack spreads through the clamp",
       "assets": [
-        "MISSING: clamp/penjepit kabel"
+        "clamp oranye dari bentuk dasar three.js"
       ],
       "source": "JSCE 2014: clamp besi cor ulet FCD-600 ketangguhan rendah, akumulasi tegangan + fatigue/korosi; NCE 2012: prosedur jacking pemulihan camber dikritik laporan resmi https://www.newcivilengineer.com/archive/indonesian-authorities-name-bridge-collapse-firms-02-02-2012/"
     },
