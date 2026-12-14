@@ -1,0 +1,532 @@
+{
+ "shots": [
+  {
+   "name": "hook",
+   "kalimat": "Minutes later, this ship climbs a hill.",
+   "kataMulai": "Minutes later, this",
+   "start": 0,
+   "end": 2.6,
+   "fov": 50,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     13,
+     12,
+     16
+    ],
+    "to": [
+     11,
+     11.5,
+     15
+    ]
+   },
+   "target": {
+    "from": [
+     3,
+     4.3,
+     0
+    ],
+    "to": [
+     2.5,
+     4.5,
+     0
+    ]
+   }
+  },
+  {
+   "name": "stakes",
+   "kalimat": "Earlier, the higher river blocked its path.",
+   "kataMulai": "Earlier, the higher",
+   "start": 2.6,
+   "end": 5.4,
+   "fov": 52,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     -10,
+     20,
+     32
+    ],
+    "to": [
+     -8,
+     19,
+     30
+    ]
+   },
+   "target": {
+    "from": [
+     -5,
+     2.5,
+     0
+    ],
+    "to": [
+     -4,
+     2.5,
+     0
+    ]
+   }
+  },
+  {
+   "name": "fail",
+   "kalimat": "Sailing straight up only pushed it back.",
+   "kataMulai": "Sailing straight up",
+   "start": 5.4,
+   "end": 8.0,
+   "fov": 50,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     -26,
+     8,
+     20
+    ],
+    "to": [
+     -24,
+     8.5,
+     19
+    ]
+   },
+   "target": {
+    "from": [
+     -15,
+     1.2,
+     0
+    ],
+    "to": [
+     -15.5,
+     1.2,
+     0
+    ]
+   }
+  },
+  {
+   "name": "promise",
+   "kalimat": "So engineers built a water elevator instead.",
+   "kataMulai": "So engineers built",
+   "start": 8.0,
+   "end": 10.2,
+   "fov": 46,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     8,
+     7,
+     13
+    ],
+    "to": [
+     7,
+     6.8,
+     12
+    ]
+   },
+   "target": {
+    "from": [
+     2,
+     4.2,
+     3
+    ],
+    "to": [
+     1.5,
+     4.2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "enter",
+   "kalimat": "First, the ship enters a concrete box.",
+   "kataMulai": "First, the ship",
+   "start": 10.2,
+   "end": 13.2,
+   "fov": 50,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     -17,
+     18,
+     26
+    ],
+    "to": [
+     -14,
+     17,
+     24
+    ]
+   },
+   "target": {
+    "from": [
+     -4,
+     1.5,
+     0
+    ],
+    "to": [
+     -3,
+     1.8,
+     0
+    ]
+   }
+  },
+  {
+   "name": "sealed",
+   "kalimat": "Sealed inside, how can it rise now?",
+   "kataMulai": "Sealed inside, how",
+   "start": 13.2,
+   "end": 15.2,
+   "fov": 48,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     -14,
+     17,
+     22
+    ],
+    "to": [
+     -13,
+     17.5,
+     21
+    ]
+   },
+   "target": {
+    "from": [
+     -4,
+     2,
+     0
+    ],
+    "to": [
+     -3.5,
+     2.2,
+     0
+    ]
+   }
+  },
+  {
+   "name": "seed",
+   "kalimat": "This small valve controls the whole lift.",
+   "kataMulai": "This small valve",
+   "start": 15.2,
+   "end": 17.2,
+   "fov": 44,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     6,
+     5.4,
+     10.5
+    ],
+    "to": [
+     6,
+     5.2,
+     9.2
+    ]
+   },
+   "target": {
+    "from": [
+     6,
+     3.9,
+     4.1
+    ],
+    "to": [
+     6,
+     3.9,
+     4.1
+    ]
+   }
+  },
+  {
+   "name": "open-valve",
+   "kalimat": "Opening it lets the upper river in.",
+   "kataMulai": "Opening it lets",
+   "start": 17.2,
+   "end": 19.8,
+   "fov": 46,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     10.5,
+     6.2,
+     12
+    ],
+    "to": [
+     9.5,
+     6,
+     11
+    ]
+   },
+   "target": {
+    "from": [
+     6.4,
+     3.9,
+     3.8
+    ],
+    "to": [
+     6.2,
+     3.8,
+     3.6
+    ]
+   }
+  },
+  {
+   "name": "equalize",
+   "kalimat": "Because higher water pushes in, levels equalize.",
+   "kataMulai": "Because higher water",
+   "start": 19.8,
+   "end": 23.4,
+   "fov": 50,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     -8,
+     18,
+     27
+    ],
+    "to": [
+     -6,
+     18,
+     25
+    ]
+   },
+   "target": {
+    "from": [
+     0,
+     2.4,
+     0
+    ],
+    "to": [
+     0,
+     2.8,
+     0
+    ]
+   }
+  },
+  {
+   "name": "ropes",
+   "kalimat": "The ropes tighten as buoyancy takes hold.",
+   "kataMulai": "The ropes tighten",
+   "start": 23.4,
+   "end": 25.6,
+   "fov": 48,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     12,
+     14,
+     19
+    ],
+    "to": [
+     11,
+     14.5,
+     18
+    ]
+   },
+   "target": {
+    "from": [
+     2,
+     4.6,
+     0
+    ],
+    "to": [
+     2,
+     4.8,
+     0
+    ]
+   }
+  },
+  {
+   "name": "peak",
+   "kalimat": "Rising water lifts it. No crane did.",
+   "kataMulai": "Rising water lifts",
+   "start": 25.6,
+   "end": 29.4,
+   "fov": 50,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     -20,
+     21,
+     27
+    ],
+    "to": [
+     -17,
+     21,
+     25
+    ]
+   },
+   "target": {
+    "from": [
+     0,
+     4,
+     0
+    ],
+    "to": [
+     0,
+     4.3,
+     0
+    ]
+   }
+  },
+  {
+   "name": "reaction",
+   "kalimat": "No engine lifted it. Only water did.",
+   "kataMulai": "No engine lifted",
+   "start": 29.4,
+   "end": 31.4,
+   "fov": 46,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     8,
+     6.8,
+     13
+    ],
+    "to": [
+     7.2,
+     6.6,
+     12
+    ]
+   },
+   "target": {
+    "from": [
+     2.5,
+     4.6,
+     3
+    ],
+    "to": [
+     2,
+     4.5,
+     3
+    ]
+   }
+  },
+  {
+   "name": "gates-open",
+   "kalimat": "Now level, the upper gates swing open.",
+   "kataMulai": "Now level, the",
+   "start": 31.4,
+   "end": 34.4,
+   "fov": 50,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     17,
+     17,
+     27
+    ],
+    "to": [
+     16,
+     17,
+     25
+    ]
+   },
+   "target": {
+    "from": [
+     6,
+     4.4,
+     0
+    ],
+    "to": [
+     7,
+     4.6,
+     0
+    ]
+   }
+  },
+  {
+   "name": "retest",
+   "kalimat": "The same hill that stopped it, passed.",
+   "kataMulai": "The same hill",
+   "start": 34.4,
+   "end": 37.2,
+   "fov": 50,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     6,
+     13,
+     28
+    ],
+    "to": [
+     8,
+     13.5,
+     26
+    ]
+   },
+   "target": {
+    "from": [
+     15,
+     5,
+     0
+    ],
+    "to": [
+     16,
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "name": "match",
+   "kalimat": "One small valve controlled all that water.",
+   "kataMulai": "One small valve",
+   "start": 37.2,
+   "end": 39.2,
+   "fov": 44,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     6,
+     5.4,
+     10.5
+    ],
+    "to": [
+     6,
+     5.2,
+     9.2
+    ]
+   },
+   "target": {
+    "from": [
+     6,
+     3.9,
+     4.1
+    ],
+    "to": [
+     6,
+     3.9,
+     4.1
+    ]
+   }
+  },
+  {
+   "name": "payoff",
+   "kalimat": "Ships climb hills by floating, not lifting.",
+   "kataMulai": "Ships climb hills",
+   "start": 39.2,
+   "end": 42.4,
+   "fov": 50,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     13,
+     13,
+     17
+    ],
+    "to": [
+     16,
+     15,
+     24
+    ]
+   },
+   "target": {
+    "from": [
+     1,
+     4.8,
+     0
+    ],
+    "to": [
+     2,
+     4.8,
+     0
+    ]
+   }
+  }
+ ]
+}

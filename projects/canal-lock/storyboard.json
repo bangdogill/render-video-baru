@@ -1,0 +1,181 @@
+{
+ "title": "A Ship Climbs a Hill",
+ "beats": [
+  {
+   "id": "hook",
+   "narration": "Minutes later, this ship climbs a hill.",
+   "camera": "wide",
+   "focus": "hook",
+   "action": "Minutes later, this ship climbs a hill.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "stakes",
+   "narration": "Earlier, the higher river blocked its path.",
+   "camera": "wide",
+   "focus": "stakes",
+   "action": "Earlier, the higher river blocked its path.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "fail",
+   "narration": "Sailing straight up only pushed it back.",
+   "camera": "wide",
+   "focus": "fail",
+   "action": "Sailing straight up only pushed it back.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "promise",
+   "narration": "So engineers built a water elevator instead.",
+   "camera": "closeup",
+   "focus": "promise",
+   "action": "So engineers built a water elevator instead.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "enter",
+   "narration": "First, the ship enters a concrete box.",
+   "camera": "wide",
+   "focus": "enter",
+   "action": "First, the ship enters a concrete box.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "sealed",
+   "narration": "Sealed inside, how can it rise now?",
+   "camera": "wide",
+   "focus": "sealed",
+   "action": "Sealed inside, how can it rise now?",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "seed",
+   "narration": "This small valve controls the whole lift.",
+   "camera": "closeup",
+   "focus": "seed",
+   "action": "This small valve controls the whole lift.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "open-valve",
+   "narration": "Opening it lets the upper river in.",
+   "camera": "wide",
+   "focus": "open-valve",
+   "action": "Opening it lets the upper river in.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "equalize",
+   "narration": "Because higher water pushes in, levels equalize.",
+   "camera": "wide",
+   "focus": "equalize",
+   "action": "Because higher water pushes in, levels equalize.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "ropes",
+   "narration": "The ropes tighten as buoyancy takes hold.",
+   "camera": "wide",
+   "focus": "ropes",
+   "action": "The ropes tighten as buoyancy takes hold.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "peak",
+   "narration": "Rising water lifts it. No crane did.",
+   "camera": "wide",
+   "focus": "peak",
+   "action": "Rising water lifts it. No crane did.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "reaction",
+   "narration": "No engine lifted it. Only water did.",
+   "camera": "closeup",
+   "focus": "reaction",
+   "action": "No engine lifted it. Only water did.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "gates-open",
+   "narration": "Now level, the upper gates swing open.",
+   "camera": "wide",
+   "focus": "gates-open",
+   "action": "Now level, the upper gates swing open.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "retest",
+   "narration": "The same hill that stopped it, passed.",
+   "camera": "wide",
+   "focus": "retest",
+   "action": "The same hill that stopped it, passed.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "match",
+   "narration": "One small valve controlled all that water.",
+   "camera": "closeup",
+   "focus": "match",
+   "action": "One small valve controlled all that water.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  },
+  {
+   "id": "payoff",
+   "narration": "Ships climb hills by floating, not lifting.",
+   "camera": "wide",
+   "focus": "payoff",
+   "action": "Ships climb hills by floating, not lifting.",
+   "assets": [
+    "prosedural three.js (bak/gerbang/katup/tongkang/mandor)"
+   ],
+   "source": "Parks Canada, How locks work: bak kedap, gerbang dua ujung, katup/sluice gravitasi, level disamakan sebelum gerbang dibuka https://parks.canada.ca/lhn-nhs/on/rideau/visit/locks"
+  }
+ ]
+}
