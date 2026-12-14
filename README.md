@@ -46,7 +46,9 @@ di dalam `__setTime`).
 Patokan framing: hero >= 25% tinggi frame di beat akting, langit <= 35%.
 
 ## Kredit
-Aset 3D: Polyfork (https://polyfork.dev), CC BY 4.0.
+Aset 3D: Polyfork (https://polyfork.dev), CC BY 4.0. Kredit wajib tampil
+terbaca di frame (kanan bawah) dengan ukuran standar 18px — kecil, tapi
+jangan dihilangkan.
 
 ## Pipeline lengkap
 Naskah (`vo` di config.json) -> VO Inggris offline Piper
