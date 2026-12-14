@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500&family=Josefin+Slab:wght@500&family=Roboto+Slab:wght@600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#7fb8dd;font-family:'Roboto Slab',serif}
+#badge{position:absolute;top:34px;right:40px;color:#f5821f;font-family:Bitter,serif;font-weight:500;font-size:28px;z-index:5;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+#head{position:absolute;top:70px;left:44px;right:44px;z-index:5}
+#kicker{display:inline-block;background:rgba(8,32,64,.6);padding:4px 14px;color:#ffd23f;font-family:Bitter,serif;font-size:30px;letter-spacing:2px}
+#title{color:#fff;font-size:54px;font-weight:600;line-height:1.08;text-shadow:0 3px 14px rgba(0,0,0,.55);max-width:850px}
+#zone{position:absolute;left:0;right:0;bottom:120px;text-align:center;color:#fff;font-family:'Josefin Slab',serif;font-size:56px;z-index:5;text-shadow:0 3px 12px rgba(0,0,0,.55)}
+#zone span{background:linear-gradient(90deg,transparent,rgba(8,32,64,.75),transparent);padding:6px 60px}
+#subtitle{position:absolute;left:0;right:0;bottom:230px;text-align:center;color:#fff;font-family:'Josefin Slab',serif;font-size:56px;z-index:6;text-shadow:0 3px 12px rgba(0,0,0,.6)}
+#subtitle .on{color:#ffd23f}
+#credit{position:absolute;right:36px;bottom:28px;color:#fff;font-family:'Josefin Slab',serif;font-size:15px;z-index:5;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="badge">Clockwork</div><div id="head"><div id="kicker">LEVEL 3 · KAMERA</div><div id="title">Sepuluh shot, satu site rapi</div></div>
+<div id="zone"><span></span></div><div id="subtitle"></div><div id="credit">CC : aset 3D polyfork (4.0)</div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {buatShot,terapkanKamera,sinkronWords} from '../../engine/kamera.js';
+// Level 3 kamera: storyboard.md dulu, baru scene ini. 10 shot wide/medium/
+// closeup/inside/map, jarak dari bounding box fokus (engine/kamera.js),
+// margin cukup supaya objek fokus utuh dari awal sampai akhir gerak kamera.
+const q=new URLSearchParams(location.search),T=parseFloat(q.get('t')||'0');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(1080,1920);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x7fb8dd);scene.fog=new THREE.Fog(0xa8cfe4,95,230);
+const cam=new THREE.PerspectiveCamera(40,1080/1920,0.1,400);
+scene.add(new THREE.HemisphereLight(0xbfe0ff,0x7a6a48,0.7));
+const sun=new THREE.DirectionalLight(0xffe0b0,2.9);sun.position.set(26,30,16);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-32;sc.right=32;sc.top=32;sc.bottom=-32;sc.far=120;scene.add(sun);
+const M=(c,r=0.92)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const bx=(w,h,d,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+ o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o;};
+const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');
+g.fillStyle='#8f6f45';g.fillRect(0,0,256,256);
+for(let i=0;i<2600;i++){g.fillStyle=['#7d5f39','#9c7c50','#6f5433','#a8895c'][i%4];
+ g.fillRect((i*73)%256,(i*149)%256,3,3);}
+const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(10,10);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(76,76),new THREE.MeshStandardMaterial({map:tex,color:0xc7b299,roughness:0.97}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const pad=(w,d,c,x,z)=>{const o=bx(w,0.07,d,M(c,0.97),x,0.035,z);o.castShadow=false;scene.add(o);};
+pad(15,12,0xb3a07e,-8,-10);pad(15,12,0xa8906c,10.5,-10.5);
+pad(12,9,0xc2b08a,-11,6);pad(12,11,0xbfae86,11.5,5);
+pad(5.5,34,0x8d8578,0.5,-1);pad(30,2,0x4a7d55,0,13.5);pad(2,20,0x4a7d55,-4.5,3);
+const clouds=[];
+for(let i=0;i<0;i++){const cl=new THREE.Group();
+ for(let j=0;j<4;j++){const s=new THREE.Mesh(new THREE.SphereGeometry(1.6+((i+j)%3)*0.7,10,8),M(0xffffff,1));
+  s.scale.y=0.42;s.position.set(j*1.9-2.8,((i+j)%2)*0.35,0);cl.add(s);}
+ cl.position.set(-40+i*13,34+(i%3)*3,-72-(i%2)*8);scene.add(cl);clouds.push(cl);}
+const loader=new GLTFLoader();const mixers=[];const objs={};
+async function put(id,x,z,h,rot,tag){try{
+ const gl=await loader.loadAsync('assets/'+id+'.glb');const o=gl.scene;
+ const bb=new THREE.Box3().setFromObject(o),size=bb.getSize(new THREE.Vector3());
+ o.scale.setScalar(Math.min(h/Math.max(size.y,0.001),(h*2.6)/Math.max(size.x,size.z,0.001)));
+ const bb2=new THREE.Box3().setFromObject(o),c=bb2.getCenter(new THREE.Vector3());
+ const pivot=new THREE.Group();pivot.position.set(x,0,z);
+ o.position.set(-c.x,-bb2.min.y,-c.z);pivot.add(o);pivot.rotation.y=rot;
+ o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});
+ scene.add(pivot);if(tag)objs[tag]=pivot;
+ if(gl.animations.length){const mx=new THREE.AnimationMixer(o);
+  const idle=gl.animations.find(a=>/idle/i.test(a.name))||gl.animations[0];
+  mx.clipAction(idle).play();mixers.push(mx);}
+ return pivot;}catch(e){console.log('FAIL',id,e.message);}}
+await Promise.all([
+ put('steel-frame-bay-91d3b6',-9,-10,7.5,0,'frame'),
+ put('scaffold-bay-4e051b',-3.2,-10,5.5,1.57,'scaffold'),
+ put('tracked-excavator-8ebd3c',8,-10.5,4.2,-0.6,'excavator'),
+ put('wheeled-loader-29dc45',14.5,-8.5,3.4,2.5,'truck'),
+ put('spoil-heap-9aaa11',12,-14,2.4,0.3,'spoil'),
+ put('open-trench-bay-45eddb',6.5,-14.5,1.1,0.1,'trench'),
+ put('site-cabin-e9ee10',-11,6,3.2,0.35,'cabin'),
+ put('concrete-mixer-truck-4a8d94',12.5,7.5,3.6,1.25,'mixer'),
+ put('material-pallet-6af263',9,3.5,1.5,0.3,'pallet'),
+ put('site-manager-d60b95',0,11,1.85,0,'manager'),
+ put('site-safety-sign-board-5408d5',2.6,12.3,2.0,Math.PI,'sign'),
+ put('site-traffic-cone-d3ce94',-2.2,12.6,0.9,0,'cone1'),
+ put('site-traffic-cone-d3ce94',4.3,12.9,0.9,0,'cone2'),
+ put('construction-worker-c1ad8c',-13.5,-3,1.8,0.7,'worker1'),
+ put('construction-worker-c1ad8c',8.5,5.5,1.8,-0.6,'worker2'),
+ put('oak-tree-50ee7c',-17,-16,9.5,0.4,'tree1'),
+ put('oak-tree-50ee7c',20,-17,9,1.8,'tree2'),
+ put('oak-tree-50ee7c',-19,16,8.5,2.4,'tree3'),
+ put('site-hoarding-run-0273b4',-9,-17.5,2.3,0,'hoard1'),
+ put('site-hoarding-run-0273b4',3,-17.5,2.3,0,'hoard2'),
+ put('site-hoarding-run-0273b4',15,-17.5,2.3,0,'hoard3'),
+]);
+for(let i=0;i<4;i++)await put('mesh-site-fence-run-a798a0',5+i*3.6,-4.6,1.9,0);
+for(let i=0;i<3;i++)await put('mesh-site-fence-run-a798a0',3.2,-7-i*3.6,1.9,Math.PI/2);
+await put('crash-barrier-run-b47d1d',10,-3.4,0.9,0);
+const door=new THREE.Group();door.position.set(-8.3,0,9.3);door.rotation.y=-0.55;scene.add(door);
+const doorMat=M(0x5d6b76,0.6);
+door.add(bx(0.22,2.6,0.22,doorMat,-0.85,1.3,0));
+door.add(bx(0.22,2.6,0.22,doorMat,0.85,1.3,0));
+door.add(bx(1.95,0.26,0.22,doorMat,0,2.68,0));
+const scv=document.createElement('canvas');scv.width=512;scv.height=384;const sg=scv.getContext('2d');
+sg.fillStyle='#f4f1e6';sg.fillRect(0,0,512,384);sg.fillStyle='#d83a1e';sg.fillRect(0,0,512,92);
+sg.fillStyle='#fff';sg.font='bold 54px sans-serif';sg.textAlign='center';sg.fillText('SAFETY FIRST',256,64);
+sg.fillStyle='#1c2a36';sg.font='bold 44px sans-serif';
+sg.fillText('HELMET ON',256,170);sg.fillText('STAY BEHIND',256,238);sg.fillText('THE FENCE',256,306);
+const signFace=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.28),
+ new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(scv),roughness:0.7}));
+signFace.position.set(2.6,1.25,12.62);scene.add(signFace);
+const boxOf=o=>new THREE.Box3().setFromObject(o);
+const union=(a,b)=>boxOf(a).union(boxOf(b));
+const siteBox=new THREE.Box3(new THREE.Vector3(-16,0,-17),new THREE.Vector3(17,7.5,14));
+const digBox=new THREE.Box3(new THREE.Vector3(3,0,-16),new THREE.Vector3(17.5,4.5,-4.5));
+let shots=[
+ buatShot('wide',siteBox,{name:'1-wide',start:0,end:3,gerak:'push_in',azimuth:12,elevasi:30,margin:0.8,jarakFaktor:0.96,
+  kataMulai:'Wide shows the',label:'1 · WIDE site utuh'}),
+ buatShot('wide',union(objs.frame,objs.scaffold),{name:'2-wide',start:3,end:6,gerak:'pull_out',azimuth:22,margin:1.28,jarakFaktor:1.12,
+  kataMulai:'The steel frame',label:'2 · WIDE rangka baja'}),
+ buatShot('medium',boxOf(objs.manager),{name:'3-medium',start:6,end:9,gerak:'push_in',azimuth:-18,margin:1.3,jarakFaktor:0.9,
+  kataMulai:'Medium puts you',label:'3 · MEDIUM mandor'}),
+ buatShot('medium',union(objs.excavator,objs.truck),{name:'4-medium',start:9,end:12,gerak:'static',azimuth:6,elevasi:16,margin:1.12,
+  kataMulai:'The excavator loads',label:'4 · MEDIUM excavator + loader'}),
+ buatShot('detail',union(objs.sign,objs.cone2),{name:'5-closeup',start:12,end:15,gerak:'push_in',azimuth:8,margin:1.25,jarakFaktor:0.92,
+  kataMulai:'Detail reads one',label:'5 · CLOSEUP sign keselamatan'}),
+ buatShot('detail',boxOf(objs.mixer),{name:'6-closeup',start:15,end:18,gerak:'pull_out',azimuth:28,margin:1.3,jarakFaktor:1.12,
+  kataMulai:'The mixer truck',label:'6 · CLOSEUP truk molen utuh'}),
+ buatShot('medium',boxOf(objs.manager),{name:'7-inside',start:18,end:21,gerak:'push_in',azimuth:0,margin:1.3,jarakFaktor:0.94,
+  kataMulai:'Inside the frame',label:'7 · INSIDE rangka baja'}),
+ buatShot('medium',boxOf(objs.manager),{name:'8-inside',start:21,end:24,gerak:'static',azimuth:0,margin:1.3,
+  kataMulai:'From the cabin',label:'8 · INSIDE pintu kabin'}),
+ buatShot('top',siteBox,{name:'9-map',start:24,end:27,gerak:'pull_out',azimuth:0,margin:1.18,jarakFaktor:1.1,
+  kataMulai:'Top view maps',label:'9 · MAP tata letak zona'}),
+ buatShot('top',digBox,{name:'10-map',start:27,end:30,gerak:'push_in',azimuth:0,margin:1.02,jarakFaktor:0.96,
+  kataMulai:'The fenced dig',label:'10 · MAP zona galian berpagar'}),
+];
+shots[6].fov=50;shots[6].position={from:[-11,1.7,-6],to:[-10.4,1.7,-6.6]};
+shots[6].target={from:[6,2,-9],to:[6,2,-9]};
+shots[7].fov=55;shots[7].position={from:[-10.2,1.8,12.4],to:[-10.2,1.8,12.4]};
+shots[7].target={from:[4,1.6,-8],to:[4,1.6,-8]};
+let words=[];try{const w=await (await fetch('../../out/words.json')).json();
+ if(w[0]&&/wide/i.test(w[0].word)){words=w;shots=sinkronWords(shots,words);}}catch{}
+console.log('level3 siap:',shots.map(s=>`${s.name} ${s.start.toFixed(1)}-${s.end.toFixed(1)} fov${s.fov}`).join(' | '));
+const subEl=document.getElementById('subtitle');
+window.__setTime=t=>{
+ const name=terapkanKamera(cam,shots,t);
+ const shot=shots.find(s=>s.name===name);
+ document.querySelector('#zone span').textContent=shot.label;
+ clouds.forEach((c,i)=>{c.position.x=-30+i*10+((t*0.35+i*3)%8);});
+ for(const mx of mixers)mx.setTime(t);
+ if(words.length){const g=[];for(let i=0;i<words.length;i+=3)g.push(words.slice(i,i+3));
+  const grp=g.find(x=>t>=x[0].start-0.05&&t<=x[x.length-1].end+0.35);
+  subEl.style.display=grp?'block':'none';
+  if(grp)subEl.innerHTML=grp.map(w=>`<span class="${t>=w.start?'on':''}">${w.word}</span>`).join(' ');}
+ renderer.render(scene,cam);};
+window.__setTime(T);
+window.__ready=true;
+</script></body></html>

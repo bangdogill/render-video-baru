@@ -1,0 +1,30 @@
+{
+ "assets": [
+  "wheeled-loader-29dc45",
+  "concrete-mixer-truck-4a8d94",
+  "construction-worker-c1ad8c",
+  "crash-barrier-run-b47d1d",
+  "material-pallet-6af263",
+  "mesh-site-fence-run-a798a0",
+  "oak-tree-50ee7c",
+  "open-trench-bay-45eddb",
+  "scaffold-bay-4e051b",
+  "site-cabin-e9ee10",
+  "site-hoarding-run-0273b4",
+  "site-manager-d60b95",
+  "site-safety-sign-board-5408d5",
+  "site-traffic-cone-d3ce94",
+  "spoil-heap-9aaa11",
+  "steel-frame-bay-91d3b6",
+  "tracked-excavator-8ebd3c"
+ ],
+ "channel": "Clockwork Site",
+ "duration": 32,
+ "fps": 30,
+ "height": 1920,
+ "kicker": "LEVEL 3 · KAMERA",
+ "title": "Sepuluh shot, satu site rapi",
+ "vo": "Wide shows the whole construction site. The steel frame rises on the west. Medium puts you beside the foreman. The excavator digs beside the loader. Detail reads one safety sign clearly. The mixer truck stands ready nearby. Inside the frame, the site opens. From the cabin door, work continues. Top view maps every work zone. The fenced dig zone stays clear.",
+ "voLengthScale": 1.3,
+ "width": 1080
+}

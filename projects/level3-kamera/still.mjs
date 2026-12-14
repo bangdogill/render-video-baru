@@ -1,0 +1,21 @@
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+const root=process.cwd();
+const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.glb':'model/gltf-binary'};
+const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://x');const f=path.join(root,decodeURIComponent(u.pathname));res.writeHead(200,{'content-type':mime[path.extname(f)]??'application/octet-stream'});res.end(await readFile(f));}catch{res.writeHead(404);res.end();}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
+const exe='/home/hatch/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.88/chrome-headless-shell-linux64/chrome-headless-shell';
+const browser=await chromium.launch({executablePath:exe,args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
+const out='bukti/level-3';await mkdir(out,{recursive:true});
+const page=await browser.newPage({viewport:{width:1080,height:1920}});
+page.on('pageerror',e=>console.log('ERR',e.message));
+page.on('console',m=>console.log(m.text()));
+const names=['01-wide-site','02-wide-rangka','03-medium-mandor','04-medium-excavator','05-closeup-sign','06-closeup-mixer','07-inside-rangka','08-inside-kabin','09-map-site','10-map-galian'];
+for(let i=0;i<10;i++){const t=i*3+1.5;
+ await page.goto(`http://127.0.0.1:${port}/projects/level3-kamera/index.html?t=${t}`,{waitUntil:'load'});
+ await page.waitForFunction(()=>window.__ready===true,null,{timeout:90000});
+ await page.waitForTimeout(250);
+ await page.screenshot({path:`${out}/${names[i]}.png`});console.log(names[i],'ok');}
+await browser.close();server.close();
