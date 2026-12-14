@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500&family=Josefin+Slab:wght@500&family=Roboto+Slab:wght@600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#87b5d6;font-family:'Roboto Slab',serif}
+#badge{position:absolute;top:34px;right:40px;color:#f5821f;font-family:Bitter,serif;font-weight:500;font-size:28px;z-index:5;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+#head{position:absolute;top:70px;left:44px;right:44px;z-index:5}
+#kicker{display:inline-block;background:rgba(8,32,64,.55);padding:4px 14px;color:#ffd23f;font-family:Bitter,serif;font-size:30px;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+#title{color:#fff;font-size:52px;font-weight:600;line-height:1.08;text-shadow:0 3px 12px rgba(0,0,0,.45);max-width:820px}
+#zone{position:absolute;left:0;right:0;bottom:120px;text-align:center;color:#fff;font-family:'Josefin Slab',serif;font-size:56px;z-index:5;text-shadow:0 3px 12px rgba(0,0,0,.5)}
+#zone span{background:linear-gradient(90deg,transparent,rgba(8,32,64,.72),transparent);padding:6px 60px}
+#credit{position:absolute;right:36px;bottom:28px;color:#fff;font-family:'Josefin Slab',serif;font-size:15px;z-index:5;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="badge">Clockwork</div><div id="head"><div id="kicker"></div><div id="title"></div></div>
+<div id="zone"><span></span></div><div id="credit">CC : aset 3D polyfork (4.0)</div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const q=new URLSearchParams(location.search), W=q.get('world')||'konstruksi', SHOT=q.get('shot')||'atas';
+// item: [src,id,x,z,targetH,rotY]  src: k=konstruksi c=canal l=level2
+const SRC={k:'../dunia-construction-site/assets/',c:'../canal-lock/assets/',l:'assets/'};
+const WORLDS={
+konstruksi:{kicker:'DUNIA 1 · KONSTRUKSI',title:'Site rapi, zona jelas',sky:0x8ec7e8,ground:0xcbb489,sun:0xfff2d8,sunI:2.6,fog:[55,120],
+ zones:[['GERBANG',0,17,20,7,0xb7a37c],['KABIN',-13,9,13,9,0xc2b08a],['MATERIAL',13,9,13,9,0xbfae86],['RANGKA BAJA',-8,-7,20,15,0xb3a07e],['GALIAN',12,-9,14,13,0xa8906c]],
+ road:[0,2,5,34,0x8d8578],
+ items:[['k','site-hoarding-run-0273b4',-8,19,2.2,0],['k','site-hoarding-run-0273b4',8,19,2.2,0],['k','site-safety-sign-board-5408d5',-4.5,16.5,2,0.2],['k','site-traffic-cone-d3ce94',-2,15,0.8,0],['k','site-traffic-cone-d3ce94',2,15,0.8,0],['k','site-manager-d60b95',0,14.2,1.8,3.14],
+ ['k','site-cabin-e9ee10',-13,9,3.2,0.15],['k','portable-toilet-a3f1a2',-18,12,2.4,0],['k','site-generator-298792',-8,12.5,1.4,0.4],
+ ['k','material-pallet-6af263',10,11,1.4,0.3],['k','precast-concrete-stack-8945ac',16,10,1.8,-0.2],['k','concrete-mixer-truck-4a8d94',13,5.5,3.4,1.35],['k','builder-s-skip-191d35',17,14,1.5,0.2],
+ ['k','steel-frame-bay-91d3b6',-9,-8,7,0],['k','scaffold-bay-4e051b',-2.5,-6,5.5,0.1],['k','concrete-core-section-39af7c',-15,-12,6,0],['k','rebar-assembly-889031',-4,-12,2.2,0.5],['k','tower-crane-mast-1784a3',-14,-3,11,0],
+ ['k','tracked-excavator-8ebd3c',12,-9,4.2,-0.7],['k','spoil-heap-9aaa11',17,-13,2.4,0],['k','open-trench-bay-45eddb',8,-14,1.2,0.2],['k','articulated-dump-truck-ee50f3',15,-2,3.6,2.8],
+ ['k','construction-worker-c1ad8c',-6,-2,1.8,0.6],['k','groundworker-083f5c',9,-5,1.8,-0.8],['k','crane-banksman-3994e0',-11,1,1.8,0.2],['k','oak-tree-50ee7c',-19,17,6,0],['k','oak-tree-50ee7c',19,17,6,1]],
+ shots:{atas:{p:[0,70,24],t:[0,0,-2],label:'Tampak atas · 5 zona'},1:{p:[0,3.4,27],t:[0,2.6,13],label:'Zona gerbang'},2:{p:[-4,3.2,19],t:[-13,2.6,9],label:'Zona kabin'},3:{p:[4,3.4,19],t:[13,2.6,8],label:'Zona material'},4:{p:[2,5.5,13],t:[-9,4.5,-8],label:'Zona rangka baja'},5:{p:[2,4,3],t:[12,2.8,-9],label:'Zona galian'}}},
+sungai:{kicker:'DUNIA 2 · SUNGAI DESA',title:'Air memutar roda, desa hidup',sky:0xf6d9a8,ground:0x77a95c,sun:0xffe3b0,sunI:2.4,fog:[50,115],
+ zones:[['KINCIR AIR',-12,-10,16,12,0x6f9e56],['RUMAH DESA',11,-11,16,11,0x7fae62],['TEPI SUNGAI',0,1,40,6,0x8ab06a],['DERMAGA',-9,11,15,9,0x74a35c],['KEBUN',12,11,15,9,0x86b368]],
+ river:[0,5.5,46,6.5,0x3f8fb5],road:[0,-4,4,26,0xc9b083],
+ items:[['c','water-mill-b31972',-12,-10,7,0.5],['c','oak-tree-50ee7c',-18,-5,6.5,0],['c','broadleaf-oak-997c22',-6,-14,6,1],
+ ['c','thatched-cottage-0e63f5',11,-11,5.5,-0.25],['l','two-story-house-40f6dc',17,-8,6.5,0.2],['c','wooden-fence-3d8ee7',7,-6,1.1,0],['c','barrel-aadc94',8,-8,1,0],['c','wooden-crate-b9c96a',14,-6.5,1.1,0.4],
+ ['c','reed-bed-bbbefb',-14,2.5,1.6,0],['c','reed-bed-bbbefb',6,8.8,1.6,0.7],['c','lily-pads-b0c5d0',-4,5.5,0.35,0],['c','lily-pads-b0c5d0',12,6,0.35,1],
+ ['c','lake-rowing-skiff-4916e7',-9,7.5,1.4,0.25],['l','fisherman-in-waders-6dc25e',-5,10.5,1.8,3.4],['c','wooden-crate-b9c96a',-12,11,1.1,0.2],['c','barrel-aadc94',-13.5,12,1,0],
+ ['l','apple-tree-ef0ba0',10,11,4.5,0],['l','orchard-apple-tree-b21f85',16,13,4.5,1],['c','bush-8bb596',13,8,1.4,0],['l','flower-bed-708e73',8,14,0.8,0],['c','round-bush-cd2ac0',-17,13,1.8,0],['c','oak-tree-50ee7c',19,16,6.5,0.5]],
+ shots:{atas:{p:[0,70,24],t:[0,0,-2],label:'Tampak atas · sungai membelah desa'},1:{p:[-2,3.6,4],t:[-12,4,-10],label:'Zona kincir air'},2:{p:[2,3.4,3],t:[12,3.6,-11],label:'Zona rumah desa'},3:{p:[0,3,17],t:[0,2.2,4],label:'Tepi sungai'},4:{p:[0,3.2,20],t:[-9,2.2,9],label:'Zona dermaga'},5:{p:[3,3.4,22],t:[12,2.8,11],label:'Zona kebun'}}},
+ladang:{kicker:'DUNIA 3 · LADANG',title:'Panen disimpan, sumur di tengah',sky:0xf2c99a,ground:0x9db45e,sun:0xffd9a0,sunI:2.3,fog:[50,115],
+ zones:[['LUMBUNG',-12,-10,16,12,0x93aa58],['PASAR',12,-10,16,12,0xa8ba66],['SUMUR',0,-1,12,9,0xb5a06e],['KEBUN APEL',-12,11,16,10,0x8aa854],['PEKARANGAN',12,11,16,10,0x9fb763]],
+ road:[0,3,4.5,40,0xc9b083],
+ items:[['l','stilted-granary-3e7d7d',-12,-10,6,0.3],['l','farmer-304a43',-7,-5,1.8,0.8],['l','wooden-bridge-9d2308',-16,-4,2,0.9],
+ ['l','market-stall-94937d',9,-10,3,0.15],['l','market-stall-94937d',15,-11,3,-0.3],['c','wooden-crate-b9c96a',12,-6.5,1.1,0.3],['c','barrel-aadc94',13.5,-6.5,1,0],
+ ['l','village-well-f8e361',0,-1,2.6,0],['l','village-chicken-9ba715',3.5,2,0.7,0.6],['l','village-chicken-9ba715',-3.5,1.5,0.7,-0.8],
+ ['l','apple-tree-ef0ba0',-15,10,4.8,0],['l','orchard-apple-tree-b21f85',-9,13,4.8,1],['l','apple-tree-ef0ba0',-12,15.5,4.2,2],['l','flower-bed-708e73',-6,9,0.8,0],
+ ['l','clothes-line-ee47e4',12,11,2.4,0.2],['l','two-story-house-40f6dc',17,14,6, -0.3],['l','grass-tuft-5ccff0',8,15,0.7,0],['l','wildflower-68d3a1',15,8,0.7,0],['c','oak-tree-50ee7c',-19,16,6.5,0],['c','round-bush-cd2ac0',6,16,1.8,0]],
+ shots:{atas:{p:[0,70,24],t:[0,0,-2],label:'Tampak atas · 5 zona ladang'},1:{p:[-2,3.6,4],t:[-12,3.8,-10],label:'Zona lumbung'},2:{p:[3,3.2,3],t:[12,2.8,-10],label:'Zona pasar'},3:{p:[0,2.8,11],t:[0,2.4,-1],label:'Sumur tengah'},4:{p:[-3,3.4,22],t:[-12,3.2,11],label:'Kebun apel'},5:{p:[3,3.4,22],t:[12,2.8,11],label:'Pekarangan'}}}
+};
+const w=WORLDS[W], shot=w.shots[SHOT];
+document.getElementById('kicker').textContent=w.kicker;
+document.getElementById('title').textContent=w.title;
+document.querySelector('#zone span').textContent=shot.label;
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(1080,1920);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(w.sky);scene.fog=new THREE.Fog(w.sky,w.fog[0],w.fog[1]);
+const cam=new THREE.PerspectiveCamera(46,1080/1920,0.1,300);cam.position.set(...shot.p);cam.lookAt(...shot.t);
+scene.add(new THREE.HemisphereLight(0xcfe8ff,0x8a7a55,0.95));
+const sun=new THREE.DirectionalLight(w.sun,w.sunI);sun.position.set(24,34,18);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-30;sun.shadow.camera.right=30;sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;scene.add(sun);
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.95});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(90,90),mat(w.ground));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+function flat(x,z,wd,d,c,y=0.03){const m=new THREE.Mesh(new THREE.PlaneGeometry(wd,d),mat(c));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;scene.add(m);return m;}
+for(const [name,x,z,wd,d,c] of w.zones){flat(x,z,wd,d,c);
+ // label zona di tanah, terbaca dari tampak atas
+ const cv=document.createElement('canvas');cv.width=512;cv.height=96;const g=cv.getContext('2d');
+ g.fillStyle='rgba(20,30,20,0.55)';g.fillRect(56,14,400,68);g.fillStyle='#fff';g.font='bold 40px sans-serif';g.textAlign='center';g.fillText(name,256,62);
+ const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+ const lab=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(wd*0.65,7),Math.min(wd*0.65,7)*96/512),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
+ lab.rotation.x=-Math.PI/2;lab.position.set(x,0.06,z+d/2-1.1);scene.add(lab);}
+if(w.road)flat(w.road[0],w.road[1],w.road[2],w.road[3],w.road[4],0.045);
+if(w.river){const r=flat(w.river[0],w.river[1],w.river[2],w.river[3],w.river[4],0.05);r.material.roughness=0.25;r.material.metalness=0.1;}
+for(let i=0;i<14;i++){const a=i/14*Math.PI*2,r=38+((i*7)%9);
+ const hill=new THREE.Mesh(new THREE.ConeGeometry(9+(i%4)*2,5+(i%3)*2,7),mat(new THREE.Color(w.ground).multiplyScalar(0.82).getHex()));
+ hill.position.set(Math.cos(a)*r,1.6,Math.sin(a)*r-6);scene.add(hill);}
+const loader=new GLTFLoader();const mixers=[];
+await Promise.all(w.items.map(async([src,id,x,z,h,rot])=>{
+ try{const gl=await loader.loadAsync(SRC[src]+id+'.glb');const o=gl.scene;
+  const bb=new THREE.Box3().setFromObject(o),size=bb.getSize(new THREE.Vector3());
+  const s=h/Math.max(size.y,0.001);o.scale.setScalar(s);
+  const bb2=new THREE.Box3().setFromObject(o),c=bb2.getCenter(new THREE.Vector3());
+  o.position.set(x-c.x,-bb2.min.y,z-c.z);o.rotation.y=rot;
+  // rotasi sesudah centering: putar mengelilingi titik (x,z)
+  const pivot=new THREE.Group();pivot.position.set(x,0,z);o.position.set(-c.x,-bb2.min.y,-c.z);pivot.add(o);pivot.rotation.y=rot;
+  o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});
+  scene.add(pivot);
+  if(gl.animations.length){const mx=new THREE.AnimationMixer(o);const clip=gl.animations.find(a=>/idle/i.test(a.name))||gl.animations[0];mx.clipAction(clip).play();mixers.push(mx);}
+ }catch(e){console.log('FAIL',id,e.message);}
+}));
+for(const mx of mixers)mx.update(1.2);
+renderer.render(scene,cam);
+window.__ready=true;
+</script></body></html>
