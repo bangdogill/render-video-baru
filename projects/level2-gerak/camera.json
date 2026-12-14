@@ -1,0 +1,140 @@
+{
+ "shots": [
+  {
+   "name": "hero",
+   "label": "Dunia konstruksi hidup",
+   "kalimat": "Watch the site come alive.",
+   "kataMulai": "Watch the site",
+   "start": 0,
+   "end": 3,
+   "fov": 47,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     11,
+     8.5,
+     28
+    ],
+    "to": [
+     7,
+     6.5,
+     24
+    ]
+   },
+   "target": {
+    "from": [
+     -2,
+     2,
+     -6
+    ],
+    "to": [
+     -3,
+     1.5,
+     -6
+    ]
+   }
+  },
+  {
+   "name": "crane",
+   "label": "Crane berputar",
+   "kalimat": "The crane swings over the steel frame.",
+   "kataMulai": "The crane swings",
+   "start": 3,
+   "end": 6,
+   "fov": 46,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     4,
+     6,
+     12
+    ],
+    "to": [
+     1,
+     5.5,
+     10
+    ]
+   },
+   "target": {
+    "from": [
+     -10,
+     6,
+     -8
+    ],
+    "to": [
+     -11,
+     6.5,
+     -9
+    ]
+   }
+  },
+  {
+   "name": "galian",
+   "label": "Excavator menggali",
+   "kalimat": "The excavator digs while workers cross the yard.",
+   "kataMulai": "The excavator digs",
+   "start": 6,
+   "end": 9.5,
+   "fov": 46,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     0,
+     3.2,
+     6
+    ],
+    "to": [
+     2.5,
+     2.8,
+     4
+    ]
+   },
+   "target": {
+    "from": [
+     8.5,
+     1.8,
+     -4
+    ],
+    "to": [
+     8,
+     1.6,
+     -3.5
+    ]
+   }
+  },
+  {
+   "name": "mandor",
+   "label": "Mandor memberi sinyal",
+   "kalimat": "The foreman signals, and every machine answers.",
+   "kataMulai": "The foreman signals",
+   "start": 9.5,
+   "end": 13,
+   "fov": 44,
+   "easing": "smooth",
+   "position": {
+    "from": [
+     7.5,
+     2.6,
+     18.5
+    ],
+    "to": [
+     6,
+     2.2,
+     16.5
+    ]
+   },
+   "target": {
+    "from": [
+     3,
+     1.4,
+     12.5
+    ],
+    "to": [
+     2.8,
+     1.5,
+     12
+    ]
+   }
+  }
+ ]
+}
