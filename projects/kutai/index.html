@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Jembatan Kutai</title>
+<link rel="stylesheet" href="../../engine/overlay.css">
+<script type="importmap">{"imports":{
+  "three":"../../node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<div id="header"><div id="kicker"></div><div id="title"></div><div id="badge"></div></div>
+<div id="footer"><div id="subtitle"></div></div>
+<div id="credit">CC : aset 3D polyfork (4.0)</div>
+<script type="module">
+import * as THREE from 'three';
+
+// Jembatan gantung dirakit three.js meniru gaya aset Polyfork
+// bare-steel-lattice-tower-f844a8 (menara lattice baja, 2 kabel utama,
+// batang penggantung, dek truss) TANPA ramp/jalan cabang/pilar ramp.
+// Dek + batang penggantung dipisah per segmen (grup per segmen) supaya
+// babak runtuh bisa berantai segmen demi segmen.
+const cfg = await (await fetch('config.json')).json();
+document.getElementById('kicker').textContent = cfg.kicker;
+document.getElementById('title').textContent = cfg.title;
+document.getElementById('badge').textContent = cfg.channel;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#bfe3f2');
+scene.fog = new THREE.Fog('#cfe9f5', 90, 220);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 400);
+scene.add(new THREE.HemisphereLight('#ffffff', '#7a8a5f', 1.15));
+const sun = new THREE.DirectionalLight('#fff2d8', 2.4);
+sun.position.set(30, 42, 26); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -55; sun.shadow.camera.right = 55;
+sun.shadow.camera.top = 55; sun.shadow.camera.bottom = -55;
+scene.add(sun);
+
+const M = (c, r = .85) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+const baja = M('#5b6b76', .6), bajaGelap = M('#3d4a54', .6), kabel = M('#2e3a42', .5);
+const oranye = M('#ff7a1a', .55);
+function box(w, h, d, mat, x, y, z, parent = scene) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+  parent.add(m); return m;
+}
+function batang(p1, p2, tebal, mat, parent = scene) {
+  const a = new THREE.Vector3(...p1), b = new THREE.Vector3(...p2);
+  const len = a.distanceTo(b);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(tebal, tebal, len, 8), mat);
+  m.position.copy(a).add(b).multiplyScalar(.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.sub(a).normalize());
+  m.castShadow = true; parent.add(m); return m;
+}
+
+// --- Sungai Mahakam: air di tengah, DUA tepi daratan kiri-kanan ---
+const DEK_Y = 6, TEPI = 15; // tepi sungai di x = -15 dan +15
+const air = new THREE.Mesh(new THREE.PlaneGeometry(TEPI * 2, 220), M('#3f8fb5', .35));
+air.rotation.x = -Math.PI / 2; air.position.y = 0; air.receiveShadow = true; scene.add(air);
+for (const s of [-1, 1]) {
+  // daratan tepi: permukaan sejajar dek, jalan lurus tersambung tanpa celah
+  box(46, DEK_Y, 220, M('#7fae5d', 1), s * (TEPI + 23), DEK_Y / 2 - .12, 0);
+  box(46, .24, 5.2, M('#4a4f55', .95), s * (TEPI + 23), DEK_Y - .12, 0); // jalan lurus
+  box(46, .26, .28, M('#f5d76e', .9), s * (TEPI + 23), DEK_Y - .11, 0);  // marka tengah
+  // pohon tepi sungai
+  for (let i = 0; i < 26; i++) {
+    const x = s * (TEPI + 4 + Math.random() * 34), z = -70 + Math.random() * 140;
+    if (Math.abs(z) < 7) continue;
+    batang([x, DEK_Y, z], [x, DEK_Y + 1.6, z], .16, M('#6b4a2f', 1));
+    const daun = new THREE.Mesh(new THREE.SphereGeometry(1.5 + Math.random(), 10, 8), M('#4e8a3d', 1));
+    daun.position.set(x, DEK_Y + 2.6, z); daun.castShadow = true; scene.add(daun);
+  }
+}
+// bukit latar jauh
+for (const [x, z, s, c] of [[-55, -95, 42, '#7fae6d'], [10, -105, 52, '#8fbc7c'], [65, -95, 40, '#76a567']]) {
+  const h = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), M(c, 1));
+  h.scale.set(s, s * .3, s * .5); h.position.set(x, 0, z); scene.add(h);
+}
+
+// --- Menara lattice baja (2 menara, meniru gaya aset) ---
+const MENARA_X = 18, MENARA_T = 21;
+for (const mx of [-MENARA_X, MENARA_X]) {
+  for (const mz of [-2.7, 2.7]) {
+    box(.7, MENARA_T, .7, baja, mx - .8, MENARA_T / 2, mz);
+    box(.7, MENARA_T, .7, baja, mx + .8, MENARA_T / 2, mz);
+    for (let y = 2; y < MENARA_T; y += 3) {
+      box(2.3, .35, .35, bajaGelap, mx, y, mz);
+      batang([mx - .8, y - 1.5, mz], [mx + .8, y + 1.5, mz], .11, bajaGelap);
+      batang([mx + .8, y - 1.5, mz], [mx - .8, y + 1.5, mz], .11, bajaGelap);
+    }
+  }
+  for (const y of [DEK_Y + 3.4, 13, MENARA_T - .4]) box(.6, .6, 6.1, baja, mx, y, 0);
+  box(3.4, 1.2, 7.4, M('#9aa3a8', .95), mx, .6, 0); // fondasi di air
+}
+
+// --- Kabel utama: lengkung catenary, angkur di kedua tepi ---
+const kabelY = x => {
+  const ax = Math.abs(x);
+  if (ax <= MENARA_X) return 9.2 + (MENARA_T - 9.2) * (x / MENARA_X) ** 2;
+  const t = (ax - MENARA_X) / 14; return MENARA_T + (DEK_Y + .6 - MENARA_T) * t * t;
+};
+for (const cz of [-2.45, 2.45]) {
+  const pts = [];
+  for (let x = -32; x <= 32; x += 2) pts.push(new THREE.Vector3(x, kabelY(x), cz));
+  const tube = new THREE.Mesh(
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, .17, 8), kabel);
+  tube.castShadow = true; scene.add(tube);
+}
+
+// --- Dek per segmen + batang penggantung tersambung + clamp oranye ---
+// Tiap segmen satu grup: dek, truss sisi, 2 batang penggantung, 2 clamp.
+// Grup segmen bisa dijatuhkan satu-satu untuk runtuh berantai.
+const segmen = [];
+const SEG_N = 16, SEG_W = 4; // x dari -32 sampai +32, tersambung jalan tepi
+for (let i = 0; i < SEG_N; i++) {
+  const cx = -32 + SEG_W * (i + .5);
+  const g = new THREE.Group(); g.position.set(cx, 0, 0); scene.add(g);
+  box(SEG_W - .06, .5, 5.2, M('#4a4f55', .95), 0, DEK_Y - .25, 0, g);       // dek jalan
+  box(SEG_W - .06, .06, .28, M('#f5d76e', .9), 0, DEK_Y + .03, 0, g);       // marka
+  for (const sz of [-2.45, 2.45]) {
+    box(SEG_W, .35, .35, baja, 0, DEK_Y + 1.15, sz, g);                     // rel truss atas
+    box(SEG_W, .3, .3, bajaGelap, 0, DEK_Y + .15, sz, g);                   // rel truss bawah
+    for (const dx of [-SEG_W / 2 + .2, 0, SEG_W / 2 - .2])
+      box(.22, 1.15, .22, baja, dx, DEK_Y + .6, sz, g);
+    // batang penggantung: dari kabel utama TURUN TERSAMBUNG ke dek segmen ini
+    const ky = kabelY(cx);
+    batang([0, ky, sz], [0, DEK_Y, sz], .09, kabel, g);
+    box(.55, .7, .55, oranye, 0, ky, sz, g);                                // clamp oranye
+  }
+  segmen.push(g);
+}
+window.__segmen = segmen;
+
+// --- Kamera: samping agak serong sedikit di atas / tampak atas ---
+const params = new URLSearchParams(location.search);
+function setView(v) {
+  if (v === 'atas') { camera.position.set(0, 105, 34); camera.lookAt(0, 0, 0); }
+  else { camera.position.set(34, 24, 74); camera.lookAt(0, 8, 0); }
+}
+setView(params.get('view') ?? 'utuh');
+window.__setTime = () => renderer.render(scene, camera);
+window.__ready = true;
+renderer.render(scene, camera);
+</script></body></html>
