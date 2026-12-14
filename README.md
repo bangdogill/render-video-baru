@@ -60,11 +60,11 @@ Font dari Google Fonts (lisensi aman), dimuat saat render:
 
 ## Tempo VO (settingan Hendra, 14 Des 2026)
 Tempo bawaan Piper terasa ngebut, jadi standar sistem memakai
-`length_scale` 1.2 (lebih besar = lebih lambat, tetap natural).
+`length_scale` 1.3 (lebih besar = lebih lambat, tetap natural).
 Atur per proyek lewat `"voLengthScale"` di `config.json` proyek —
 `engine/make-vo.sh` membacanya otomatis dari config yang naskah `vo`-nya
 sama persis dengan teks yang disuarakan. Bisa juga ditimpa manual:
-argumen ke-3 `engine/make-vo.sh "teks" vo.wav 1.3` atau env
+argumen ke-3 `engine/make-vo.sh "teks" vo.wav 1.4` atau env
 `VO_LENGTH_SCALE`. Durasi video mengikuti VO: `engine/capture.mjs`
 mengukur `out/vo.wav` dan merender sepanjang VO + ekor 0,4 detik
 (`config.duration` hanya cadangan bila belum ada VO), jadi VO yang

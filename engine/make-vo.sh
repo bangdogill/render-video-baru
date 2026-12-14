@@ -3,10 +3,10 @@
 # Pemakaian: engine/make-vo.sh "teks VO" vo.wav [length_scale]
 #
 # Tempo VO diatur length_scale Piper: 1.0 = tempo bawaan (terasa ngebut),
-# lebih besar = lebih lambat. Standar sistem 1.2 (perintah Hendra 14 Des 2026).
+# lebih besar = lebih lambat. Standar sistem 1.3 (perintah Hendra 14 Des 2026).
 # Urutan pengaturan: argumen ke-3 > env VO_LENGTH_SCALE >
 # "voLengthScale" di config.json proyek yang naskah "vo"-nya sama persis
-# dengan teks ini > standar 1.2. Jadi tempo bisa diubah per proyek
+# dengan teks ini > standar 1.3. Jadi tempo bisa diubah per proyek
 # cukup lewat config.json, tanpa mengubah workflow.
 set -euo pipefail
 TEXT="$1"; OUT="${2:-out/vo.wav}"
@@ -24,7 +24,7 @@ for path in sorted(glob.glob("projects/*/config.json")):
         print(cfg["voLengthScale"])
         break
 else:
-    print(1.2)
+    print(1.3)
 PY
 )"
 fi
