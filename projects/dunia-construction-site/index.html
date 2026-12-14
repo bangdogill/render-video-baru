@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Dunia Construction Site</title>
+<link rel="stylesheet" href="../../engine/overlay.css">
+<script type="importmap">{"imports":{
+  "three":"https://unpkg.com/three@0.180.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.180.0/examples/jsm/"}}</script>
+</head><body>
+<div id="header"><div id="kicker"></div><div id="title"></div><div id="badge"></div></div>
+<div id="footer"><div id="subtitle"></div></div>
+<div id="credit">CC : aset 3D polyfork (4.0)</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { loadCameraViews, applyCameraViews } from '../../engine/camera-views.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#bfe3f2');
+scene.fog = new THREE.Fog('#cfe9f5', 45, 110);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 300);
+scene.add(new THREE.HemisphereLight('#ffffff', '#8a7a5f', 1.15));
+const sun = new THREE.DirectionalLight('#fff2d8', 2.4);
+sun.position.set(18, 26, 14);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -26; sun.shadow.camera.right = 26;
+sun.shadow.camera.top = 26; sun.shadow.camera.bottom = -26;
+scene.add(sun);
+
+// --- Bagian latar: bukit + langit berlapis di belakang site ---
+for (const [x, z, s, c] of [[-26, -38, 22, '#7fae6d'], [2, -44, 30, '#8fbc7c'], [28, -38, 20, '#76a567']]) {
+  const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16),
+    new THREE.MeshStandardMaterial({ color: c, roughness: 1 }));
+  hill.scale.set(s, s * 0.32, s * 0.6); hill.position.set(x, 0, z);
+  scene.add(hill);
+}
+// --- Fondasi tanah: rumput luar, tanah site, jalan masuk ---
+const flat = (w, d, color, x, z, y = 0, ry = 0) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
+    new THREE.MeshStandardMaterial({ color, roughness: 1 }));
+  m.rotation.x = -Math.PI / 2; m.rotation.z = ry;
+  m.position.set(x, y, z); m.receiveShadow = true; scene.add(m); return m;
+};
+flat(160, 160, '#8fbf74', 0, -10, -0.05);
+flat(34, 27, '#b08954', 0, -1, 0);              // tanah site
+flat(30, 23, '#a87f4e', 0, -1, 0.01);           // lapisan tanah kerja
+flat(16, 4.2, '#8d8578', -6, 6.5, 0.03, 0.5);   // jalan masuk dari gerbang
+flat(12, 3.6, '#968b78', 5, 4.5, 0.03, -0.15);  // jalur mesin ke galian
+
+const loader = new GLTFLoader();
+const load = id => loader.loadAsync(`assets/${id}.glb`);
+const IDS = ['site-manager-d60b95','construction-worker-c1ad8c','groundworker-083f5c',
+ 'crane-banksman-3994e0','surveyor-82e5c7','tracked-excavator-8ebd3c',
+ 'concrete-mixer-truck-4a8d94','articulated-dump-truck-ee50f3','wheeled-loader-29dc45',
+ 'tower-crane-mast-1784a3','tower-crane-top-d8d9c9','steel-frame-bay-91d3b6',
+ 'scaffold-bay-4e051b','concrete-core-section-39af7c','formwork-wall-panel-run-52e9f5',
+ 'site-cabin-e9ee10','site-hoarding-run-0273b4','mesh-site-fence-run-a798a0',
+ 'open-trench-bay-45eddb','site-traffic-cone-d3ce94','spoil-heap-9aaa11',
+ 'rebar-assembly-889031','material-pallet-6af263','precast-concrete-stack-8945ac',
+ 'builder-s-dumpy-bag-89fd1b','builder-s-skip-191d35','site-safety-sign-board-5408d5',
+ 'crash-barrier-run-b47d1d','site-generator-298792','site-lighting-tower-674c45',
+ 'portable-toilet-a3f1a2','fresh-concrete-slab-tile-66b6a8','oak-tree-50ee7c'];
+const G = {};
+await Promise.all(IDS.map(async id => { G[id] = await load(id); }));
+
+function place(id, x, z, ry = 0, s = 1, y = 0) {
+  const o = G[id].scene.clone(true);
+  o.position.set(x, y, z); o.rotation.y = ry; o.scale.setScalar(s);
+  o.traverse(n => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+  scene.add(o); return o;
+}
+function actor(id, x, z, ry) {
+  const o = G[id].scene;
+  o.position.set(x, 0, z); o.rotation.y = ry;
+  o.traverse(n => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+  scene.add(o);
+  const mixer = new THREE.AnimationMixer(o);
+  const actions = {};
+  for (const a of G[id].animations) actions[a.name.toLowerCase()] = mixer.clipAction(a);
+  return { o, mixer, actions };
+}
+
+// --- Pagar keliling: hoarding belakang + samping, pagar mesh depan ---
+for (const x of [-12, -8, -4, 0, 4, 8, 12]) place('site-hoarding-run-0273b4', x, -13.5);
+for (const z of [-10, -6, -2, 2, 6]) {
+  place('site-hoarding-run-0273b4', -15, z, Math.PI / 2);
+  place('site-hoarding-run-0273b4', 15, z, Math.PI / 2);
+}
+for (const x of [-13, -9, 1, 5, 9, 13]) place('mesh-site-fence-run-a798a0', x, 11); // celah gerbang di x -5..-1
+place('site-safety-sign-board-5408d5', -0.5, 10.2, -0.2);
+place('crash-barrier-run-b47d1d', 3.5, 10.4, 0.05);
+
+// --- Zona bangunan (tengah-belakang): steel frame, core, scaffold, formwork ---
+for (const x of [-6, -2]) for (const z of [-10.5, -6.5]) place('steel-frame-bay-91d3b6', x, z);
+place('concrete-core-section-39af7c', 1.8, -9.5);
+place('scaffold-bay-4e051b', -4, -4.1);
+place('scaffold-bay-4e051b', 0.2, -4.1);
+place('formwork-wall-panel-run-52e9f5', 4.6, -6, 0.35);
+const craneMast = place('tower-crane-mast-1784a3', -10.5, -10, 0, 0.62);
+const craneTop = place('tower-crane-top-d8d9c9', -10.5, -10, 0.6, 0.62, 9.1);
+
+// --- Zona galian (kanan): trench, excavator, dump truck, loader, spoil ---
+place('open-trench-bay-45eddb', 8, -4);
+const excavator = place('tracked-excavator-8ebd3c', 7.5, 0.5, 2.9);
+place('articulated-dump-truck-ee50f3', 12, -7.5, 0.5);
+place('wheeled-loader-29dc45', 2.5, -0.5, -1.1);
+place('spoil-heap-9aaa11', 11, 1.5, 0.4);
+place('spoil-heap-9aaa11', 4.5, -5.5, 1.2);
+for (const [x, z] of [[5, -1.5], [10.5, -1.5], [5, -6.5], [10.5, -6.5], [-3, 9], [0.5, 8.6]])
+  place('site-traffic-cone-d3ce94', x, z);
+
+// --- Zona material (kiri): pallet, precast, rebar, dumpy bag, skip, mixer ---
+place('material-pallet-6af263', -11.5, 1.5, 0.2);
+place('material-pallet-6af263', -11.5, -1, -0.15);
+place('precast-concrete-stack-8945ac', -8.5, -2.5, 0.1);
+place('rebar-assembly-889031', -11, -4.5, 0.3);
+place('builder-s-dumpy-bag-89fd1b', -9, 3.8);
+place('builder-s-dumpy-bag-89fd1b', -7.8, 4.4, 0.7);
+place('builder-s-skip-191d35', -13, 5.5, 0.4);
+const mixerTruck = place('concrete-mixer-truck-4a8d94', -6.5, 7.5, 1.25);
+place('fresh-concrete-slab-tile-66b6a8', -2.5, 6.5, 0.1);
+
+// --- Zona kabin (kanan depan) ---
+place('site-cabin-e9ee10', 10.5, 7, Math.PI / 2);
+place('portable-toilet-a3f1a2', 13.5, 3.5, -0.4);
+place('site-generator-298792', 12.5, 0.5, 0.3);
+place('site-lighting-tower-674c45', 13.8, -3.5);
+
+// --- Vegetasi latar + foreground tepi frame ---
+for (const [x, z, s] of [[-19,-16,1.4],[-13,-17,1.1],[-6,-16.5,1.3],[2,-17,1.15],[9,-16.5,1.35],[16,-16,1.2],[20,-14,1.4],[-19,-6,1.2],[19,-5,1.25]])
+  place('oak-tree-50ee7c', x, z, x * 0.7, s);
+place('oak-tree-50ee7c', -17.5, 9, 0.5, 1.5);
+place('oak-tree-50ee7c', 17.5, 8, 2.1, 1.45);
+
+// --- Karakter: mandor jalan masuk, pekerja di zonanya masing-masing ---
+const mandor = actor('site-manager-d60b95', -9, 9.5, 0.9);
+mandor.actions.walk?.play(); mandor.actions.idle?.play();
+const worker = actor('construction-worker-c1ad8c', -4.8, 5.2, 2.4);
+worker.actions.idle?.play();
+const ground = actor('groundworker-083f5c', 4.8, 2.8, Math.PI / 2);
+ground.actions.walk?.play();
+const banksman = actor('crane-banksman-3994e0', -7.5, -2.8, -2.6);
+banksman.actions.idle?.play();
+const surveyor = actor('surveyor-82e5c7', 1.5, -2.8, 3.0);
+surveyor.actions.idle?.play();
+const mixerAnim = new THREE.AnimationMixer(mixerTruck);
+for (const a of G['concrete-mixer-truck-4a8d94'].animations) mixerAnim.clipAction(a).play();
+
+const subtitleEl = document.getElementById('subtitle');
+const cfg = await (await fetch('config.json')).json();
+const cameraShots = await loadCameraViews();
+document.getElementById('kicker').textContent = cfg.kicker ?? '';
+document.getElementById('title').textContent = cfg.title ?? '';
+document.getElementById('badge').textContent = cfg.channel ?? '';
+let words = [];
+try { words = await (await fetch('../../out/words.json')).json(); } catch {}
+const groups = [];
+for (let i = 0; i < words.length; i += 4) groups.push(words.slice(i, i + 4));
+function renderSubtitle(t) {
+  const g = groups.find(g => t >= g[0].start - 0.1 && t <= g[g.length - 1].end + 0.25);
+  subtitleEl.style.display = g ? 'block' : 'none';
+  if (!g) return;
+  subtitleEl.innerHTML = g.map(w =>
+    `<span class="${t >= w.start ? 'on' : ''}">${w.word}</span>`).join(' ');
+}
+const clamp01 = v => Math.min(1, Math.max(0, v));
+const smooth = v => { v = clamp01(v); return v * v * (3 - 2 * v); };
+
+window.__setTime = t => {
+  // Mandor jalan dari gerbang ke tengah site (0-9 dtk), lalu berhenti melihat bangunan.
+  const p = smooth(t / 9);
+  mandor.o.position.set(-9 + p * 7, 0, 9.5 - p * 6);
+  mandor.o.rotation.y = 0.9 - smooth((t - 9) / 1.5) * 2.2;
+  if (mandor.actions.walk) mandor.actions.walk.weight = t < 9 ? 1 : 0;
+  if (mandor.actions.idle) mandor.actions.idle.weight = t < 9 ? 0 : 1;
+  mandor.mixer.setTime(t);
+  // Groundworker bolak-balik di tepi galian.
+  const gp = (Math.sin(t * 0.55) + 1) / 2;
+  ground.o.position.x = 4.8 + gp * 3.4;
+  ground.o.rotation.y = Math.cos(t * 0.55) > 0 ? Math.PI / 2 : -Math.PI / 2;
+  ground.mixer.setTime(t);
+  worker.mixer.setTime(t); banksman.mixer.setTime(t); surveyor.mixer.setTime(t);
+  mixerAnim.setTime(t);
+  // Mesin bekerja: excavator slew, crane berputar pelan.
+  excavator.rotation.y = 2.9 + Math.sin(t * 0.5) * 0.55;
+  craneTop.rotation.y = 0.6 + t * 0.045;
+  applyCameraViews(camera, cameraShots, t);
+  renderSubtitle(t);
+  renderer.render(scene, camera);
+};
+window.__setTime(0);
+await document.fonts.ready;
+window.__setTime(0);
+window.__ready = true;
+</script></body></html>
