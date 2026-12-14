@@ -1,0 +1,567 @@
+[
+ {
+  "word": "It",
+  "start": 0.0,
+  "end": 0.18
+ },
+ {
+  "word": "fell",
+  "start": 0.18,
+  "end": 0.44
+ },
+ {
+  "word": "while",
+  "start": 0.44,
+  "end": 0.78
+ },
+ {
+  "word": "workers",
+  "start": 0.78,
+  "end": 1.22
+ },
+ {
+  "word": "were",
+  "start": 1.22,
+  "end": 1.52
+ },
+ {
+  "word": "fixing",
+  "start": 1.52,
+  "end": 1.84
+ },
+ {
+  "word": "it.",
+  "start": 1.84,
+  "end": 2.16
+ },
+ {
+  "word": "In",
+  "start": 2.16,
+  "end": 2.52
+ },
+ {
+  "word": "Tenggarong,",
+  "start": 2.52,
+  "end": 3.16
+ },
+ {
+  "word": "Indonesia,",
+  "start": 3.56,
+  "end": 4.12
+ },
+ {
+  "word": "this",
+  "start": 4.76,
+  "end": 4.88
+ },
+ {
+  "word": "bridge",
+  "start": 4.88,
+  "end": 5.18
+ },
+ {
+  "word": "saved",
+  "start": 5.18,
+  "end": 5.58
+ },
+ {
+  "word": "people",
+  "start": 5.58,
+  "end": 6.0
+ },
+ {
+  "word": "a",
+  "start": 6.0,
+  "end": 6.14
+ },
+ {
+  "word": "long",
+  "start": 6.14,
+  "end": 6.46
+ },
+ {
+  "word": "detour",
+  "start": 6.46,
+  "end": 6.94
+ },
+ {
+  "word": "across",
+  "start": 6.94,
+  "end": 7.28
+ },
+ {
+  "word": "the",
+  "start": 7.28,
+  "end": 7.58
+ },
+ {
+  "word": "Mahakam",
+  "start": 7.58,
+  "end": 8.08
+ },
+ {
+  "word": "River.",
+  "start": 8.08,
+  "end": 8.44
+ },
+ {
+  "word": "Two",
+  "start": 8.9,
+  "end": 9.02
+ },
+ {
+  "word": "giant",
+  "start": 9.02,
+  "end": 9.44
+ },
+ {
+  "word": "cables",
+  "start": 9.44,
+  "end": 9.88
+ },
+ {
+  "word": "hung",
+  "start": 9.88,
+  "end": 10.24
+ },
+ {
+  "word": "between",
+  "start": 10.24,
+  "end": 10.58
+ },
+ {
+  "word": "two",
+  "start": 10.58,
+  "end": 10.9
+ },
+ {
+  "word": "towers.",
+  "start": 10.9,
+  "end": 11.3
+ },
+ {
+  "word": "Steel",
+  "start": 11.7,
+  "end": 11.9
+ },
+ {
+  "word": "rods",
+  "start": 11.9,
+  "end": 12.18
+ },
+ {
+  "word": "hung",
+  "start": 12.18,
+  "end": 12.7
+ },
+ {
+  "word": "from",
+  "start": 12.7,
+  "end": 12.94
+ },
+ {
+  "word": "those",
+  "start": 12.94,
+  "end": 13.18
+ },
+ {
+  "word": "cables",
+  "start": 13.18,
+  "end": 13.66
+ },
+ {
+  "word": "and",
+  "start": 13.66,
+  "end": 13.98
+ },
+ {
+  "word": "held",
+  "start": 13.98,
+  "end": 14.28
+ },
+ {
+  "word": "up",
+  "start": 14.28,
+  "end": 14.48
+ },
+ {
+  "word": "the",
+  "start": 14.48,
+  "end": 14.68
+ },
+ {
+  "word": "road.",
+  "start": 14.68,
+  "end": 14.98
+ },
+ {
+  "word": "And",
+  "start": 15.34,
+  "end": 15.48
+ },
+ {
+  "word": "each",
+  "start": 15.48,
+  "end": 15.76
+ },
+ {
+  "word": "rod",
+  "start": 15.76,
+  "end": 16.08
+ },
+ {
+  "word": "was",
+  "start": 16.08,
+  "end": 16.42
+ },
+ {
+  "word": "gripped",
+  "start": 16.42,
+  "end": 16.84
+ },
+ {
+  "word": "by",
+  "start": 16.84,
+  "end": 17.02
+ },
+ {
+  "word": "a",
+  "start": 17.02,
+  "end": 17.14
+ },
+ {
+  "word": "small",
+  "start": 17.14,
+  "end": 17.44
+ },
+ {
+  "word": "clamp.",
+  "start": 17.44,
+  "end": 17.84
+ },
+ {
+  "word": "Remember",
+  "start": 18.3,
+  "end": 18.66
+ },
+ {
+  "word": "that",
+  "start": 18.66,
+  "end": 18.96
+ },
+ {
+  "word": "clamp.",
+  "start": 18.96,
+  "end": 19.36
+ },
+ {
+  "word": "Before",
+  "start": 19.36,
+  "end": 19.98
+ },
+ {
+  "word": "the",
+  "start": 19.98,
+  "end": 20.2
+ },
+ {
+  "word": "collapse,",
+  "start": 20.2,
+  "end": 20.5
+ },
+ {
+  "word": "the",
+  "start": 21.12,
+  "end": 21.2
+ },
+ {
+  "word": "deck",
+  "start": 21.2,
+  "end": 21.4
+ },
+ {
+  "word": "had",
+  "start": 21.4,
+  "end": 21.64
+ },
+ {
+  "word": "sagged",
+  "start": 21.64,
+  "end": 22.3
+ },
+ {
+  "word": "seventy-two",
+  "start": 22.3,
+  "end": 22.92
+ },
+ {
+  "word": "centimetres.",
+  "start": 22.92,
+  "end": 23.66
+ },
+ {
+  "word": "Yet",
+  "start": 24.24,
+  "end": 24.46
+ },
+ {
+  "word": "traffic",
+  "start": 24.46,
+  "end": 25.0
+ },
+ {
+  "word": "kept",
+  "start": 25.0,
+  "end": 25.54
+ },
+ {
+  "word": "crossing.",
+  "start": 25.54,
+  "end": 25.94
+ },
+ {
+  "word": "In",
+  "start": 25.94,
+  "end": 26.44
+ },
+ {
+  "word": "November",
+  "start": 26.44,
+  "end": 26.76
+ },
+ {
+  "word": "2011,",
+  "start": 26.76,
+  "end": 27.84
+ },
+ {
+  "word": "during",
+  "start": 28.58,
+  "end": 28.8
+ },
+ {
+  "word": "repairs,",
+  "start": 28.8,
+  "end": 29.26
+ },
+ {
+  "word": "one",
+  "start": 29.98,
+  "end": 30.14
+ },
+ {
+  "word": "clamp",
+  "start": 30.14,
+  "end": 30.4
+ },
+ {
+  "word": "broke.",
+  "start": 30.4,
+  "end": 30.82
+ },
+ {
+  "word": "Then",
+  "start": 31.24,
+  "end": 31.46
+ },
+ {
+  "word": "the",
+  "start": 31.46,
+  "end": 31.62
+ },
+ {
+  "word": "next.",
+  "start": 31.62,
+  "end": 31.98
+ },
+ {
+  "word": "In",
+  "start": 32.22,
+  "end": 32.36
+ },
+ {
+  "word": "under",
+  "start": 32.36,
+  "end": 32.68
+ },
+ {
+  "word": "a",
+  "start": 32.68,
+  "end": 32.8
+ },
+ {
+  "word": "minute,",
+  "start": 32.8,
+  "end": 33.14
+ },
+ {
+  "word": "the",
+  "start": 33.64,
+  "end": 33.76
+ },
+ {
+  "word": "bridge",
+  "start": 33.76,
+  "end": 34.0
+ },
+ {
+  "word": "was",
+  "start": 34.0,
+  "end": 34.26
+ },
+ {
+  "word": "gone.",
+  "start": 34.26,
+  "end": 34.62
+ },
+ {
+  "word": "The",
+  "start": 35.08,
+  "end": 35.16
+ },
+ {
+  "word": "clamps",
+  "start": 35.16,
+  "end": 35.5
+ },
+ {
+  "word": "were",
+  "start": 35.5,
+  "end": 35.86
+ },
+ {
+  "word": "cast",
+  "start": 35.86,
+  "end": 36.14
+ },
+ {
+  "word": "iron",
+  "start": 36.14,
+  "end": 36.5
+ },
+ {
+  "word": "with",
+  "start": 36.5,
+  "end": 36.76
+ },
+ {
+  "word": "low",
+  "start": 36.76,
+  "end": 36.98
+ },
+ {
+  "word": "toughness.",
+  "start": 36.98,
+  "end": 37.52
+ },
+ {
+  "word": "Jacking",
+  "start": 38.22,
+  "end": 38.6
+ },
+ {
+  "word": "up",
+  "start": 38.6,
+  "end": 38.72
+ },
+ {
+  "word": "the",
+  "start": 38.72,
+  "end": 38.96
+ },
+ {
+  "word": "deck",
+  "start": 38.96,
+  "end": 39.2
+ },
+ {
+  "word": "added",
+  "start": 39.2,
+  "end": 39.56
+ },
+ {
+  "word": "stress",
+  "start": 39.56,
+  "end": 39.92
+ },
+ {
+  "word": "they",
+  "start": 39.92,
+  "end": 40.28
+ },
+ {
+  "word": "could",
+  "start": 40.28,
+  "end": 40.44
+ },
+ {
+  "word": "not",
+  "start": 40.44,
+  "end": 40.62
+ },
+ {
+  "word": "take.",
+  "start": 40.62,
+  "end": 40.94
+ },
+ {
+  "word": "Building",
+  "start": 41.26,
+  "end": 41.54
+ },
+ {
+  "word": "happens",
+  "start": 41.54,
+  "end": 41.94
+ },
+ {
+  "word": "once.",
+  "start": 41.94,
+  "end": 42.34
+ },
+ {
+  "word": "Maintenance",
+  "start": 43.0,
+  "end": 43.56
+ },
+ {
+  "word": "never",
+  "start": 43.56,
+  "end": 43.88
+ },
+ {
+  "word": "ends.",
+  "start": 43.88,
+  "end": 44.3
+ },
+ {
+  "word": "What",
+  "start": 44.78,
+  "end": 44.9
+ },
+ {
+  "word": "repair",
+  "start": 44.9,
+  "end": 45.28
+ },
+ {
+  "word": "are",
+  "start": 45.28,
+  "end": 45.58
+ },
+ {
+  "word": "you",
+  "start": 45.58,
+  "end": 45.72
+ },
+ {
+  "word": "putting",
+  "start": 45.72,
+  "end": 45.94
+ },
+ {
+  "word": "off?",
+  "start": 45.94,
+  "end": 46.32
+ }
+]
