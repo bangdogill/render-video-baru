@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Cofferdam</title>
+<link rel="stylesheet" href="../../engine/overlay.css">
+<style>
+#factcard{position:absolute;left:44px;right:44px;bottom:330px;z-index:5;
+  background:rgba(10,28,44,.82);border-left:8px solid #e86a17;border-radius:14px;
+  padding:26px 30px;color:#fff;font-family:'Josefin Slab',serif;font-size:34px;
+  line-height:1.3;opacity:0;pointer-events:none}
+#factcard .src{font-size:25px;color:#ffd98a;margin-top:10px}
+#tag{position:absolute;left:44px;top:210px;z-index:5;color:#fff;
+  font-family:'Josefin Slab',serif;font-size:26px;letter-spacing:3px;
+  background:rgba(10,28,44,.55);padding:6px 16px;border-radius:8px;opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="header"><div id="kicker"></div><div id="title"></div><div id="badge"></div></div>
+<div id="tag">ILUSTRASI &bull; DIPERCEPAT</div>
+<div id="factcard">A cofferdam is a temporary watertight enclosure, pumped dry so the foundation is built in the open air.<div class="src">source: bettesworthconstruction.com</div></div>
+<div id="footer"><div id="subtitle"></div></div>
+<div id="credit">CC : aset 3D polyfork (4.0)</div>
+<script type="module">
+import * as THREE from 'three';
+import { loadCameraViews, applyCameraViews } from '../../engine/camera-views.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+
+// Cofferdam 14 shot, section-cut explainer. Interior ring KERING (lantai y=0),
+// dinding sheet pile 6 m, permukaan sungai di luar y=5,15. Dinding depan
+// dipotong rendah (cutaway, tepi merah) kecuali shot 6 ring tertutup.
+// Semua gerak fungsi murni t; state per shot dari camera.json (start/end
+// hasil sinkron words.json saat render). Hook shot 1 + cutaway shot 9
+// komposisi ACC Hendra 17 Des 2026 — jangan geser.
+const cfg = await (await fetch('config.json')).json();
+kicker.textContent = cfg.kicker; title.textContent = cfg.title; badge.textContent = cfg.channel;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#a9d6ee');
+scene.fog = new THREE.Fog('#c2e2f2', 55, 140);
+const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, .1, 300);
+scene.add(new THREE.HemisphereLight('#ffffff', '#6a7a58', .6));
+const sun = new THREE.DirectionalLight('#fff1d6', 3.1);
+sun.position.set(-18, 30, 22); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-26,right:26,top:26,bottom:-26,far:100});
+scene.add(sun);
+const fill = new THREE.DirectionalLight('#cfe6ff', .55); fill.position.set(24,14,30); scene.add(fill);
+
+const M = (c,r=.9) => new THREE.MeshStandardMaterial({color:c, roughness:r, flatShading:true});
+const baja=M('#71828d',.55), baja2=M('#5f707c',.55), bajaGelap=M('#42525d',.55),
+  oranye=M('#e86a17',.5), kayu=M('#7a5230',.9), rumput=M('#5d8a46',1),
+  rumput2=M('#4c7839',1), pasir=M('#b39b6d',1), tanah=M('#8a6f4d',1),
+  beton=M('#b9bcc0',.95), beton2=M('#9ea3a8',.95), kuning=M('#e8a81c',.55);
+const seedMat=new THREE.MeshStandardMaterial({color:'#e86a17',roughness:.45,
+  emissive:'#8a3d00',emissiveIntensity:.25,flatShading:true});
+function box(w,h,d,mat,x,y,z,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m;}
+function cyl(r1,r2,h,mat,x,y,z,parent=scene,seg=12){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),mat);
+  m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m;}
+function batang(a,b,r,mat,parent=scene){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,A.distanceTo(B),8),mat);
+  m.position.copy(A).add(B).multiplyScalar(.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());
+  m.castShadow=true;parent.add(m);return m;}
+function setBar(m,a,b){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);
+  m.position.copy(A).add(B).multiplyScalar(.5);
+  m.scale.set(1,A.distanceTo(B),1);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());}
+const rnd=n=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v);};
+const clamp01=v=>Math.max(0,Math.min(1,v));
+const ss=(a,b,v)=>{const u=clamp01((v-a)/(b-a));return u*u*(3-2*u);};
+const lerp=(a,b,u)=>a+(b-a)*u;
+
+// ---------- Geometri kunci ----------
+const RX=3.6, RZ=2.8, WALL_H=6, WATER_Y=5.15;
+
+// ---------- Dasar kering interior ----------
+function floorTexture(){
+  const c=document.createElement('canvas'); c.width=c.height=512;
+  const g=c.getContext('2d'); g.fillStyle='#9a7d55'; g.fillRect(0,0,512,512);
+  for(let i=0;i<2600;i++){const x=rnd(i)*512,y=rnd(i+3000)*512,s=2+rnd(i+6000)*7;
+    g.fillStyle=['#8a6f4d','#ab8c5f','#7d6444','#b89a6c'][i%4];
+    g.beginPath(); g.ellipse(x,y,s,s*.6,rnd(i+9)*3,0,7); g.fill();}
+  g.strokeStyle='rgba(70,52,32,.55)'; g.lineWidth=2;
+  for(let i=0;i<26;i++){let x=rnd(i+100)*512,y=rnd(i+200)*512; g.beginPath(); g.moveTo(x,y);
+    for(let k=0;k<5;k++){x+=(rnd(i*7+k)-.5)*90; y+=(rnd(i*13+k)-.5)*90; g.lineTo(x,y);} g.stroke();}
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+  t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(2,2); return t;
+}
+const lantai=new THREE.Mesh(new THREE.BoxGeometry(RX*2+.4,.3,RZ*2+.4),
+  new THREE.MeshStandardMaterial({map:floorTexture(),roughness:1}));
+lantai.position.y=-.15; lantai.receiveShadow=true; scene.add(lantai);
+for(let i=0;i<70;i++){
+  const s=.05+rnd(i+50)*.13;
+  const b=new THREE.Mesh(new THREE.DodecahedronGeometry(s),M(i%3?'#8d8578':'#6f6a5e',1));
+  b.position.set(-RX+.3+rnd(i)*(RX*2-.6),s*.5,-RZ+.3+rnd(i+900)*(RZ*2-.6));
+  b.rotation.set(rnd(i)*3,rnd(i+1)*3,0); b.castShadow=b.receiveShadow=true; scene.add(b);
+}
+const genangan=new THREE.Mesh(new THREE.CircleGeometry(.85,20),
+  new THREE.MeshStandardMaterial({color:'#3d7ea6',roughness:.15,transparent:true,opacity:.85}));
+genangan.rotation.x=-Math.PI/2; genangan.position.set(-2.2,.012,1.55); scene.add(genangan);
+
+// ---------- Dinding sheet pile beralur (tiap lembar terdaftar) ----------
+const bajaXray=new THREE.MeshStandardMaterial({color:'#8fa5b2',roughness:.4,transparent:true,opacity:.38,depthWrite:false});
+const sheets=[]; let seedSheet=null, firstSheet=null, hammerSheet=null;
+function lembar(x,z,ry,h,mat,xrayTop=false,parent=scene){
+  const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=ry; parent.add(g);
+  box(.58,h,.09,mat,0,h/2,0,g);
+  box(.16,h,.2,mat,0,h/2,.02,g);
+  box(.1,h,.16,bajaGelap,.29,h/2,0,g);
+  if(xrayTop){
+    box(.58,WALL_H-h,.09,bajaXray,0,h+(WALL_H-h)/2,0,g);
+    box(.16,WALL_H-h,.2,bajaXray,0,h+(WALL_H-h)/2,.02,g);
+  }
+  const s={g,x,z,h}; sheets.push(s); return s;
+}
+const SHEET=.6;
+for(let x=-RX+SHEET/2;x<RX;x+=SHEET){          // belakang: bawah solid, atas X-ray
+  const seed=Math.abs(x+0.9)<.31;
+  const s=lembar(x,-RZ,0,seed?WALL_H:1.8, seed?seedMat:(Math.round(x*10)%2?baja:baja2), !seed);
+  if(seed)seedSheet=s;
+}
+for(const sd of [-1,1])                          // samping penuh
+  for(let z=-RZ+SHEET/2;z<RZ;z+=SHEET){
+    const s=lembar(sd*RX,z,Math.PI/2,WALL_H, Math.round(z*10)%2?baja2:baja);
+    if(sd===-1&&Math.abs(z-.2)<.31)firstSheet=s;
+    if(sd===-1&&Math.abs(z+1.0)<.31)hammerSheet=s;
+  }
+const frontLow=[];
+for(let x=-RX+SHEET/2;x<RX;x+=SHEET){          // depan: sudut penuh, tengah cutaway rendah
+  const sudut=Math.abs(x)>RX-1.25;
+  const s=lembar(x,RZ,0,sudut?WALL_H:1.05, Math.round(x*10)%2?baja:baja2);
+  if(!sudut)frontLow.push(s);
+}
+// depan tengah versi penuh (hanya shot 6: ring tertutup terbaca)
+const frontFull=new THREE.Group(); scene.add(frontFull);
+for(const s of frontLow){
+  const g=new THREE.Group(); g.position.set(s.x,0,RZ); frontFull.add(g);
+  box(.58,WALL_H,.09,baja,0,WALL_H/2,0,g); box(.16,WALL_H,.2,baja,0,WALL_H/2,.02,g);
+  box(.1,WALL_H,.16,bajaGelap,.29,WALL_H/2,0,g);
+}
+frontFull.visible=false;
+// urutan keliling ring (untuk bangun bertahap + cabut satu-satu)
+[...sheets].sort((a,b)=>Math.atan2(a.z/RZ,a.x/RX)-Math.atan2(b.z/RZ,b.x/RX))
+  .forEach((s,i)=>s.order=i/(sheets.length-1));
+const redEdge=box(RX*2-2.4,.12,.24,M('#c93b2e',.6),0,1.11,RZ);
+const levelLine=box(RX*2-.2,.09,.05,M('#7fd4f2',.4),0,WATER_Y,-RZ+.14);
+const meterMarks=new THREE.Group(); scene.add(meterMarks);
+for(let i=0;i<=5;i++) box(.5,.07,.05,M('#f2f2f2',.8),-RX+.45,i,-RZ+.14,meterMarks);
+
+// ---------- Penopang (waler + strut) ----------
+const braces=new THREE.Group(); scene.add(braces);
+box(RX*2-.3,.34,.3,bajaGelap,0,4.35,-RZ+.32,braces);
+for(const s of [-1,1]) box(.3,.34,RZ*2-.3,bajaGelap,s*(RX-.32),4.35,0,braces);
+batang([-RX+.3,4.35,-RZ+.3],[-1.4,4.35,-.6],.13,bajaGelap,braces);
+batang([RX-.3,4.35,-RZ+.3],[1.4,4.35,-.6],.13,bajaGelap,braces);
+box(RX*2-.6,.24,.24,baja,0,4.62,-1.55,braces);
+batang([-RX+.3,3.1,-RZ+.3],[-RX+.3,4.35,-.4],.11,baja,braces);
+batang([RX-.3,3.1,-RZ+.3],[RX-.3,4.35,-.4],.11,baja,braces);
+
+// ---------- Air sungai di LUAR ring ----------
+const airVolMat=new THREE.MeshStandardMaterial({color:'#2e7fa8',roughness:.2,
+  transparent:true,opacity:.30,depthWrite:false});
+const airSurfMat=new THREE.MeshStandardMaterial({color:'#4aa8cf',roughness:.18,
+  transparent:true,opacity:.88});
+function airVolume(w,d,x,z){
+  const v=new THREE.Mesh(new THREE.BoxGeometry(w,WATER_Y,d),airVolMat);
+  v.position.set(x,WATER_Y/2,z); scene.add(v);
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(w,d),airSurfMat);
+  s.rotation.x=-Math.PI/2; s.position.set(x,WATER_Y,z); s.receiveShadow=true; scene.add(s);
+}
+airVolume(7.5,RZ*2+7,-RX-3.85,-1.2);
+airVolume(7.5,RZ*2+7, RX+3.85,-1.2);
+airVolume(RX*2+15,6.5,0,-RZ-3.4);
+for(const s of [-1,1]) box(.22,.1,RZ*2,M('#eaf7ff',.6),s*(RX+.16),WATER_Y+.02,0);
+box(RX*2,.1,.22,M('#eaf7ff',.6),0,WATER_Y+.02,-RZ-.16);
+box(46,.5,18,pasir,0,-.55,-9);
+box(60,1.4,10,rumput,0,WATER_Y-.4,-16.5);
+box(60,.5,3,rumput2,0,WATER_Y+.35,-13.2);
+function pohonProsedural(x,z,s=1){
+  batang([x,WATER_Y+.4,z],[x,WATER_Y+.4+1.6*s,z],.15*s,kayu);
+  const d=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5*s,0),M('#3f7534',1));
+  d.position.set(x,WATER_Y+.4+2.6*s,z); d.castShadow=true; scene.add(d);
+}
+for(let i=0;i<12;i++) pohonProsedural(-26+i*4.8+rnd(i)*2,-19-rnd(i+3)*3,.55+rnd(i+7)*.4);
+for(const [x,z,s,c] of [[-30,-42,30,'#5f8a52'],[6,-48,40,'#6b9a5e'],[34,-40,26,'#59824e']]){
+  const h=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),M(c,1));
+  h.scale.set(s,s*.34,s*.4); h.position.set(x,WATER_Y+1.2,z); scene.add(h);
+}
+// arus permukaan (garis busa bergerak, fungsi t)
+const arus=[];
+for(let i=0;i<22;i++){
+  const m=box(.55+rnd(i+40)*.7,.04,.07,new THREE.MeshStandardMaterial({color:'#dff3ff',transparent:true,opacity:.55,roughness:.5}),0,WATER_Y+.05,0);
+  arus.push({m,x0:-11+rnd(i)*22,z:-6.5+rnd(i+9)*2.6,v:.7+rnd(i+3)*.8});
+}
+
+// ---------- Air di DALAM ring (level berubah per shot) ----------
+const airDalam=new THREE.Group(); scene.add(airDalam);
+const airDalamVol=new THREE.Mesh(new THREE.BoxGeometry(RX*2-.25,1,RZ*2-.25),airVolMat.clone());
+airDalamVol.material.opacity=.26; airDalam.add(airDalamVol);
+const airDalamSurf=new THREE.Mesh(new THREE.PlaneGeometry(RX*2-.25,RZ*2-.25),airSurfMat);
+airDalamSurf.rotation.x=-Math.PI/2; airDalam.add(airDalamSurf);
+function setAirDalam(level){
+  airDalam.visible=level>.06;
+  airDalamVol.scale.y=Math.max(level,.01); airDalamVol.position.y=level/2;
+  airDalamSurf.position.y=level;
+}
+setAirDalam(0);
+
+// ---------- Penanda titik pilar (shot 2) ----------
+const buoy=new THREE.Group(); scene.add(buoy);
+cyl(.42,.55,.7,oranye,0,WATER_Y+.2,0,buoy);
+cyl(.05,.05,2.2,bajaGelap,0,WATER_Y+1.5,0,buoy);
+box(.95,.55,.06,M('#c93b2e',.6),.5,WATER_Y+2.3,0,buoy);
+const ripple=new THREE.Mesh(new THREE.RingGeometry(.8,.95,28),
+  new THREE.MeshBasicMaterial({color:'#eaf7ff',transparent:true,opacity:.8,side:THREE.DoubleSide}));
+ripple.rotation.x=-Math.PI/2; ripple.position.y=WATER_Y+.06; scene.add(ripple);
+
+// ---------- Tongkang + crane (shot 3,4,13) ----------
+const barge=new THREE.Group(); scene.add(barge);
+box(4.6,.9,6.4,bajaGelap,0,0,0,barge);
+box(4.2,.25,6.0,kayu,0,.55,0,barge);
+box(1.6,1.3,1.8,M('#e8e4da',.8),.9,1.3,-2.2,barge);
+for(let i=0;i<4;i++) box(.55,3.4,.14,baja,-1.2,.9+i*.02,1.6-i*.62,barge).rotation.x=.12;
+const craneBase=new THREE.Group(); craneBase.position.set(.6,.65,.6); barge.add(craneBase);
+cyl(.75,.9,.8,kuning,0,.4,0,craneBase);
+const craneBoom=new THREE.Group(); craneBoom.position.set(0,.8,0); craneBase.add(craneBoom);
+batang([0,0,-.35],[4.6,4.6,-.35],.11,kuning,craneBoom);
+batang([0,0,.35],[4.6,4.6,.35],.11,kuning,craneBoom);
+batang([0,0,0],[4.6,4.6,0],.07,bajaGelap,craneBoom);
+batang([0,1.6,0],[4.6,4.6,0],.035,bajaGelap,craneBoom);
+barge.position.set(-8.6,WATER_Y-.15,.4);
+const kabel=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1,6),bajaGelap);
+kabel.castShadow=true; scene.add(kabel);
+const BOOM_TIP=new THREE.Vector3(-8.6+.6+4.6,WATER_Y-.15+.65+.8+4.6,.4+.6);
+
+// ---------- Palu getar (shot 4) ----------
+const hammer=new THREE.Group(); scene.add(hammer);
+box(.95,1.25,.8,kuning,0,.75,0,hammer);
+box(1.15,.3,.95,bajaGelap,0,1.5,0,hammer);
+box(.7,.55,.5,bajaGelap,0,-.1,0,hammer);
+cyl(.16,.16,.7,bajaGelap,-.3,1.95,0,hammer); cyl(.16,.16,.7,bajaGelap,.3,1.95,0,hammer);
+
+// ---------- Pompa + selang ----------
+const pump=new THREE.Group(); scene.add(pump);
+box(.95,.7,.7,M('#d8a41c',.6),2.5,.35,-2.15,pump);
+cyl(.2,.2,.5,bajaGelap,2.5,.95,-2.15,pump);
+const selangPts=[new THREE.Vector3(2.5,.8,-2.15),new THREE.Vector3(2.9,2.4,-2.55),
+  new THREE.Vector3(2.75,4.6,-2.7),new THREE.Vector3(2.9,6.25,-2.85),
+  new THREE.Vector3(3.3,5.6,-3.9)];
+const selang=new THREE.Mesh(
+  new THREE.TubeGeometry(new THREE.CatmullRomCurve3(selangPts),32,.11,8),M('#2e3438',.8));
+selang.castShadow=true; pump.add(selang);
+// semburan buangan pompa (parabola, fungsi t)
+const semburan=[];
+for(let i=0;i<14;i++){
+  const b=new THREE.Mesh(new THREE.SphereGeometry(.075,8,8),
+    new THREE.MeshStandardMaterial({color:'#bfe9ff',transparent:true,opacity:.9,roughness:.15}));
+  scene.add(b); semburan.push(b);
+}
+
+// ---------- Ekskavator kecil prosedural (shot 10) ----------
+const excavator=new THREE.Group(); scene.add(excavator);
+for(const s of [-1,1]){ box(1.9,.5,.42,M('#33393f',.8),0,.28,s*.62,excavator);
+  for(let i=0;i<5;i++) cyl(.19,.19,.44,bajaGelap,-.75+i*.38,.28,s*.62,excavator).rotation.x=Math.PI/2; }
+box(1.7,.3,1.5,bajaGelap,0,.68,0,excavator);
+const slew=new THREE.Group(); slew.position.y=.83; excavator.add(slew);
+box(1.65,.95,1.45,kuning,-.1,.5,0,slew);
+box(.85,.95,.8,M('#2e4a5a',.35),.28,1.35,-.28,slew);
+box(.9,.18,.85,kuning,.28,1.9,-.28,slew);
+const boom=new THREE.Group(); boom.position.set(.75,.75,.25); slew.add(boom);
+const boomMesh=box(2.3,.34,.3,kuning,1.05,.25,0,boom); boomMesh.rotation.z=.32;
+const stick=new THREE.Group(); stick.position.set(2.05,.95,0); boom.add(stick);
+const stickMesh=box(1.8,.26,.24,kuning,.8,-.3,0,stick); stickMesh.rotation.z=-.55;
+const bucketG=new THREE.Group(); bucketG.position.set(1.55,-.95,0); stick.add(bucketG);
+box(.62,.5,.72,bajaGelap,.18,-.18,0,bucketG);
+for(let i=0;i<4;i++) box(.3,.09,.1,baja,.55,-.42,-.27+i*.18,bucketG);
+const bucketSoil=new THREE.Mesh(new THREE.DodecahedronGeometry(.3),tanah);
+bucketSoil.position.set(.15,.12,0); bucketSoil.scale.y=.6; bucketG.add(bucketSoil);
+excavator.position.set(-.35,0,-.75); excavator.rotation.y=-2.09; excavator.scale.setScalar(.82);
+const pileGali=new THREE.Mesh(new THREE.ConeGeometry(1.05,.85,9),tanah);
+pileGali.position.set(.55,.4,1.75); pileGali.castShadow=pileGali.receiveShadow=true; scene.add(pileGali);
+const lubang=new THREE.Mesh(new THREE.CircleGeometry(.95,18),M('#5f4a33',1));
+lubang.rotation.x=-Math.PI/2; lubang.position.set(-1.95,.015,1.85); scene.add(lubang);
+
+// ---------- Pilar + tulangan (shot 11-14) ----------
+const pier=new THREE.Group(); pier.position.set(-.2,0,-.5); scene.add(pier);
+box(2.5,.7,2.5,beton2,0,.35,0,pier);
+const pierColGeo=new THREE.BoxGeometry(1.55,1,1.55); pierColGeo.translate(0,.5,0);
+const pierCol=new THREE.Mesh(pierColGeo,beton); pierCol.position.y=.7;
+pierCol.castShadow=pierCol.receiveShadow=true; pier.add(pierCol);
+const crosshead=box(3.6,.75,1.9,beton,0,7.55,0,pier);
+const rebar=new THREE.Group(); pier.add(rebar);
+for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
+  cyl(.035,.035,6.9,M('#6e4a33',.6),Math.cos(a)*.62,4.1,Math.sin(a)*.62,rebar,6);}
+for(let i=0;i<9;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.66,.03,6,4),M('#6e4a33',.6));
+  ring.rotation.x=Math.PI/2; ring.rotation.z=Math.PI/4;
+  ring.position.y=1.1+i*.72; ring.scale.set(1,1,.4); rebar.add(ring);}
+const formwork=new THREE.Group(); pier.add(formwork);
+for(const [x,z,ry] of [[0,.92,0],[0,-.92,0],[.92,0,Math.PI/2],[-.92,0,Math.PI/2]]){
+  const p=box(1.95,2.4,.1,M('#a87f4f',.9),x,1.9,z,formwork); p.rotation.y=ry;
+}
+
+// ---------- Ikan oranye di air luar ----------
+const ikan=[];
+function buatIkan(x,y,z,arah,skala=1,sumbu='z'){
+  const g=new THREE.Group();
+  const badan=new THREE.Mesh(new THREE.SphereGeometry(.34,10,8),new THREE.MeshStandardMaterial({color:'#f07d1e',roughness:.5,emissive:'#7a3c05',emissiveIntensity:.95,flatShading:true}));
+  badan.scale.set(1.7,.85,.45); badan.castShadow=true; g.add(badan);
+  const ekor=new THREE.Mesh(new THREE.ConeGeometry(.3,.55,4),M('#f59a3c',.6));
+  ekor.rotation.z=Math.PI/2; ekor.scale.z=.25; ekor.position.x=-.75; g.add(ekor);
+  const sirip=new THREE.Mesh(new THREE.ConeGeometry(.16,.34,4),M('#f59a3c',.6));
+  sirip.position.set(-.05,.32,0); sirip.scale.z=.25; g.add(sirip);
+  for(const s of [-1,1]){
+    const mata=new THREE.Mesh(new THREE.SphereGeometry(.055,8,8),M('#1c242a',.4));
+    mata.position.set(.42,.09,s*.15); g.add(mata);
+  }
+  g.scale.setScalar(skala); g.position.set(x,y,z); scene.add(g);
+  ikan.push({g,x,y,z,arah,sumbu,fase:rnd(x*10+z)*6.28});
+  return g;
+}
+buatIkan(-RX-1.1,2.6,2.0,1,1.35); buatIkan(-RX-2.0,3.7,.2,1,1.0);
+buatIkan(RX+1.15,3.0,1.9,-1,1.4);  buatIkan(RX+2.1,4.1,-.4,-1,.95);
+buatIkan(RX+1.3,1.7,-2.2,-1,.75); buatIkan(-RX-1.4,4.1,-2.4,1,.7);
+buatIkan(-2.0,3.5,-4.7,1,1.6,'x'); buatIkan(1.9,4.25,-5.1,-1,1.35,'x'); buatIkan(2.4,2.7,-4.5,-1,1.1,'x');
+for(const [yy,zz] of [[4.55,-4.2],[3.85,-4.9],[2.95,-4.3]])
+  for(let i=0;i<5;i++) box(.7+rnd(i+yy*10)*.8,.045,.045,M('#dff3ff',.5),-2.8+i*1.45+rnd(i+yy)*.5,yy,zz);
+const gelembung=[];
+for(let i=0;i<26;i++){
+  const s=i%2?1:-1;
+  const b=new THREE.Mesh(new THREE.SphereGeometry(.05+rnd(i)*.07,8,8),
+    new THREE.MeshStandardMaterial({color:'#dff3ff',transparent:true,opacity:.6,roughness:.1}));
+  b.position.set(s*(RX+.7+rnd(i+4)*2.6),rnd(i+8)*WATER_Y,-2.6+rnd(i+12)*5.2);
+  scene.add(b); gelembung.push({b,y0:b.position.y,v:.25+rnd(i+20)*.4});
+}
+
+// ---------- Section tanah foreground ----------
+box(30,1.0,6,M('#7d6444',1),0,-.5,RZ+3.1);
+box(30,1.0,6,M('#66513a',1),0,-1.5,RZ+3.1);
+box(30,1.2,6,M('#4f3f2e',1),0,-2.6,RZ+3.1);
+for(let i=0;i<36;i++){const st=new THREE.Mesh(new THREE.DodecahedronGeometry(.09+rnd(i+700)*.16),M('#8d8578',1));
+  st.position.set(-7+rnd(i+710)*14,-.05,RZ+.5+rnd(i+720)*4.6); st.castShadow=true; scene.add(st);}
+
+// ---------- Polyfork: pekerja + properti ----------
+const loader=new GLTFLoader(); const G={};
+await Promise.all(cfg.assets.map(async id=>{G[id]=await loader.loadAsync(`assets/${id}.glb`);}));
+const mixers=[];
+function taruh(id,x,y,z,ry=0,scale=1,parent=scene){
+  const o=SkeletonUtils.clone(G[id].scene);
+  o.position.set(x,y,z); o.rotation.y=ry; o.scale.setScalar(scale);
+  o.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;}});
+  parent.add(o); return o;
+}
+function aktor(id,x,y,z,ry=0,scale=1.35){
+  const o=taruh(id,x,y,z,ry,scale);
+  const mixer=new THREE.AnimationMixer(o); mixers.push(mixer);
+  const idle=G[id].animations.find(a=>/idle/i.test(a.name))||G[id].animations[0];
+  if(idle)mixer.clipAction(idle).play();
+  return o;
+}
+const mandor=aktor('site-manager-d60b95',-1.15,0,.75,.5);
+mandor.traverse(n=>{if(!n.isMesh)return;
+  if(/hat/i.test(n.name)){n.material=n.material.clone();n.material.color.set('#f5c542');}
+  if(/top|coat/i.test(n.name)){n.material=n.material.clone();n.material.color.set('#ff8c3a');}});
+const pekerja2=aktor('construction-worker-c1ad8c',.85,0,1.05,-.45);
+const pekerja3=aktor('groundworker-083f5c',-2.35,0,.15,.95,1.3);
+const kru=[{o:mandor,home:[-1.15,0,.75,.5]},{o:pekerja2,home:[.85,0,1.05,-.45]},
+           {o:pekerja3,home:[-2.35,0,.15,.95]}];
+const dryProps=new THREE.Group(); scene.add(dryProps);
+taruh('site-traffic-cone-d3ce94',-2.9,0,1.9,.3,1.15,dryProps);
+taruh('site-traffic-cone-d3ce94',1.95,0,1.95,-.2,1.15,dryProps);
+taruh('wooden-crate-b9c96a',-2.75,0,-1.95,.4,1.05,dryProps);
+taruh('barrel-aadc94',-1.95,0,-2.2,0,1.05,dryProps);
+taruh('oak-tree-50ee7c',-15,WATER_Y+.5,-16.5,.4,.75);
+taruh('oak-tree-50ee7c',14.5,WATER_Y+.5,-16.8,-.3,.7);
+taruh('bush-8bb596',-8,WATER_Y+.45,-13.6,.7,1.2);
+taruh('bush-8bb596',7.5,WATER_Y+.45,-13.8,2.1,1.1);
+
+// ---------- State per shot (fungsi murni t) ----------
+const shots=await loadCameraViews('camera.json');
+const captions=['UNDER THE RIVER','RIGHT HERE','TEMPORARY WALL','DRIVEN DEEP','SHEETS LOCK',
+ 'ONE SMALL PIECE','BRACES HOLD','PUMPS EMPTY IT','DRY LAND','BUILD NORMALLY','PIER RISES',
+ 'STILL PUMPING','WALL COMES OUT','BORROWED DRY LAND'];
+const subtitleEl=document.getElementById('subtitle');
+const factEl=document.getElementById('factcard');
+const tagEl=document.getElementById('tag');
+let captionTerakhir='';
+function setKru(posisi){ // posisi: [[x,z,ry],...] atau null=home
+  kru.forEach((k,i)=>{
+    const p=posisi?posisi[i]:null;
+    k.o.position.set(p?p[0]:k.home[0],0,p?p[1]:k.home[2]);
+    k.o.rotation.y=p?p[2]:k.home[3];
+  });
+}
+window.__setTime=(t)=>{
+  applyCameraViews(camera,shots,t);
+  let idx=0; shots.forEach((s,i)=>{if(t>=s.start)idx=i;});
+  const sh=shots[idx], p=clamp01((t-sh.start)/Math.max(sh.end-sh.start,.01));
+  if(captions[idx]!==captionTerakhir){
+    captionTerakhir=captions[idx];
+    const kata=captionTerakhir.split(' ');
+    subtitleEl.innerHTML=kata.map((w,i)=>i===kata.length-1?`<span class="on">${w}</span>`:w).join(' ');
+  }
+  tagEl.style.opacity=(idx>=2&&idx<=12)?1:0;
+  factEl.style.opacity=idx===13?ss(.15,.45,p):0;
+
+  // --- reset ke state dasar (hook) ---
+  for(const s of sheets){s.g.visible=true;s.g.position.y=0;}
+  frontFull.visible=false; redEdge.visible=true;
+  levelLine.visible=meterMarks.visible=true;
+  braces.visible=true; braces.position.y=0;
+  pump.visible=true; pump.position.y=0;
+  barge.visible=false; kabel.visible=false; hammer.visible=false;
+  buoy.visible=false; ripple.visible=false;
+  excavator.visible=false; pileGali.visible=false; lubang.visible=false;
+  pier.visible=false; genangan.visible=true; dryProps.visible=true;
+  setAirDalam(0); setKru(null);
+  for(const k of kru)k.o.visible=true;
+  seedMat.emissiveIntensity=.5;
+  let sembur=false;
+
+  if(idx===1){ // sungai + titik pilar kosong
+    for(const s of sheets)s.g.visible=false;
+    braces.visible=pump.visible=dryProps.visible=genangan.visible=false;
+    redEdge.visible=levelLine.visible=meterMarks.visible=false;
+    for(const k of kru)k.o.visible=false;
+    setAirDalam(WATER_Y);
+    buoy.visible=ripple.visible=true;
+    buoy.position.y=Math.sin(t*1.6)*.12; buoy.rotation.z=Math.sin(t*1.3)*.06;
+    const rp=(t*.45)%1; ripple.scale.setScalar(1+rp*2.6);
+    ripple.material.opacity=.85*(1-rp);
+  }
+  else if(idx===2){ // tongkang crane menurunkan lembar pertama
+    for(const s of sheets)s.g.visible=(s===firstSheet);
+    braces.visible=pump.visible=dryProps.visible=genangan.visible=false;
+    redEdge.visible=levelLine.visible=meterMarks.visible=false;
+    for(const k of kru)k.o.visible=false;
+    setAirDalam(WATER_Y);
+    barge.visible=kabel.visible=true;
+    firstSheet.g.position.y=lerp(3.4,.55,ss(0,.9,p));
+    setBar(kabel,BOOM_TIP.toArray(),[firstSheet.x,firstSheet.g.position.y+WALL_H,firstSheet.z]);
+  }
+  else if(idx===3){ // palu getar menekan lembar masuk dasar
+    for(const s of sheets){
+      s.g.visible=s.order<.58&&s!==seedSheet;
+      s.g.position.y=s.order>.42?lerp(1.1,.25,ss(0,1,p))*(s.order-.42)*4:0;
+    }
+    hammerSheet.g.visible=true;
+    const turun=lerp(1.5,0,ss(0,.92,p));
+    hammerSheet.g.position.y=turun+Math.sin(t*42)*.018;
+    braces.visible=pump.visible=dryProps.visible=genangan.visible=false;
+    redEdge.visible=levelLine.visible=meterMarks.visible=false;
+    for(const k of kru)k.o.visible=false;
+    setAirDalam(WATER_Y);
+    barge.visible=kabel.visible=hammer.visible=true;
+    hammer.position.set(hammerSheet.x,hammerSheet.g.position.y+WALL_H+.15,hammerSheet.z);
+    hammer.rotation.y=Math.PI/2;
+    setBar(kabel,BOOM_TIP.toArray(),[hammerSheet.x,hammer.position.y+2.3,hammerSheet.z]);
+  }
+  else if(idx===4){ // ECU lembar oranye mengunci ke tetangga
+    for(const s of sheets)s.g.visible=s.order<.9||s===seedSheet;
+    seedSheet.g.position.y=lerp(1.8,0,ss(.12,.82,p));
+    seedMat.emissiveIntensity=.5+ss(.82,.95,p)*1.1;
+    braces.visible=pump.visible=dryProps.visible=genangan.visible=false;
+    redEdge.visible=false;
+    for(const k of kru)k.o.visible=false;
+    setAirDalam(WATER_Y);
+  }
+  else if(idx===5){ // ring tertutup mengelilingi petak air
+    frontFull.visible=true; redEdge.visible=false;
+    for(const s of frontLow)s.g.visible=false;
+    braces.visible=pump.visible=dryProps.visible=genangan.visible=false;
+    for(const k of kru)k.o.visible=false;
+    setAirDalam(WATER_Y);
+  }
+  else if(idx===6){ // penopang melintang dipasang
+    braces.position.y=lerp(2.4,0,ss(0,.72,p));
+    pump.visible=dryProps.visible=genangan.visible=false;
+    for(const k of kru)k.o.visible=false;
+    setAirDalam(WATER_Y);
+  }
+  else if(idx===7){ // pompa membuang air di dalam saja
+    setAirDalam(lerp(WATER_Y,.35,ss(.08,.92,p)));
+    pump.position.y=Math.sin(t*30)*.012;
+    dryProps.visible=genangan.visible=false;
+    for(const k of kru)k.o.visible=false;
+    sembur=true;
+  }
+  else if(idx===8){ /* cutaway kering = state dasar ACC */ }
+  else if(idx===9){ // ekskavator menggali dasar kering, kru jauh
+    excavator.visible=pileGali.visible=lubang.visible=true;
+    setKru([[2.35,-1.35,-.9],[2.85,.55,-1.2],[2.0,1.75,-1.5]]);
+    const cyc=(p*2)%1; // 2 siklus gali dalam shot
+    const gali=ss(0,.38,cyc), angkat=ss(.38,.62,cyc), buang=ss(.62,.85,cyc), balik=ss(.85,1,cyc);
+    slew.rotation.y=lerp(-.15,.7,angkat)-lerp(0,.85,balik);
+    boom.rotation.z=lerp(-.34,.3,angkat-balik*.9);
+    stick.rotation.z=lerp(.55,-.25,gali)+lerp(0,.7,buang)-lerp(0,.7,balik);
+    bucketG.rotation.z=lerp(-.2,-1.15,gali)+lerp(0,1.5,buang)-lerp(0,1.5,balik);
+    bucketSoil.visible=cyc>.34&&cyc<.8;
+    pileGali.scale.setScalar(.75+.45*ss(0,1,p));
+  }
+  else if(idx===10){ // tulangan + cor pilar naik
+    pier.visible=true;
+    const h=lerp(.7,4.5,ss(0,.95,p));
+    pierCol.scale.y=h; crosshead.visible=false;
+    rebar.visible=true; formwork.visible=p<.75;
+    setKru([[2.35,-1.35,-.9],[2.85,.55,-1.2],[2.0,1.75,-1.5]]);
+  }
+  else if(idx===11){ // pilar lewati permukaan air, pompa rembesan tetap jalan
+    pier.visible=true;
+    const h=lerp(4.5,6.7,ss(0,.9,p));
+    pierCol.scale.y=h; rebar.visible=false; formwork.visible=false;
+    crosshead.visible=h>6.2; crosshead.position.y=.7+h+.38;
+    pump.position.y=Math.sin(t*30)*.012;
+    sembur=true;
+    setKru([[1.35,-1.5,-.4],[2.85,.55,-1.2],[2.0,1.75,-1.5]]);
+  }
+  else if(idx===12){ // crane cabut lembar satu-satu, air kembali perlahan
+    pier.visible=true; pierCol.scale.y=6.7; rebar.visible=false; formwork.visible=false;
+    crosshead.visible=true; crosshead.position.y=7.78;
+    braces.visible=pump.visible=dryProps.visible=genangan.visible=false;
+    redEdge.visible=false;
+    for(const k of kru)k.o.visible=false;
+    let angkatSheet=null,angkatU=0;
+    for(const s of sheets){
+      const u=ss(s.order*.55,s.order*.55+.4,p);
+      s.g.position.y=u*7.6; s.g.visible=u<.98;
+      if(u>.05&&u<.95&&u>angkatU){angkatU=u;angkatSheet=s;}
+    }
+    setAirDalam(lerp(.35,WATER_Y,ss(.4,.97,p)));
+    barge.visible=true;
+    if(angkatSheet){kabel.visible=true;
+      setBar(kabel,BOOM_TIP.toArray(),
+        [angkatSheet.x,angkatSheet.g.position.y+WALL_H,angkatSheet.z]);}
+  }
+  else if(idx===13){ // payoff: pilar di sungai mengalir
+    for(const s of sheets)s.g.visible=false;
+    braces.visible=pump.visible=dryProps.visible=genangan.visible=false;
+    redEdge.visible=levelLine.visible=meterMarks.visible=false;
+    for(const k of kru)k.o.visible=false;
+    pier.visible=true; pierCol.scale.y=6.7; rebar.visible=false; formwork.visible=false;
+    crosshead.visible=true; crosshead.position.y=7.78;
+    setAirDalam(WATER_Y);
+  }
+
+  // semburan pompa: parabola dari ujung selang ke air luar
+  for(let i=0;i<semburan.length;i++){
+    const b=semburan[i]; b.visible=sembur;
+    if(sembur){const u=(t*1.4+i/semburan.length)%1;
+      b.position.set(lerp(3.3,4.9,u),lerp(5.6,WATER_Y,u)+Math.sin(u*Math.PI)*.55,lerp(-3.9,-4.7,u));}
+  }
+  // arus permukaan sungai
+  for(const a of arus){
+    const x=-12+((a.x0+12+t*a.v)%24);
+    a.m.position.set(x,WATER_Y+.05,a.z);
+    a.m.visible=true;
+  }
+  for(const f of ikan){
+    const gerak=Math.sin(t*.55+f.fase);
+    if(f.sumbu==='x'){f.g.position.x=f.x+gerak*1.05*f.arah; f.g.position.z=f.z;}
+    else f.g.position.z=f.z+gerak*1.15*f.arah;
+    f.g.position.y=f.y+Math.sin(t*1.3+f.fase)*.12;
+    f.g.rotation.y=f.sumbu==='x'
+      ? (Math.cos(t*.55+f.fase)*f.arah>=0?0:Math.PI)
+      : (Math.cos(t*.55+f.fase)*f.arah>=0?-Math.PI/2:Math.PI/2);
+    f.g.rotation.z=Math.sin(t*6+f.fase)*.08;
+  }
+  for(const g of gelembung) g.b.position.y=((g.y0+t*g.v)%WATER_Y);
+  for(const m of mixers) m.setTime(t);
+  renderer.render(scene,camera);
+};
+await document.fonts.ready;
+window.__setTime(1.6);
+window.__ready=true;
+</script>
+</body></html>
