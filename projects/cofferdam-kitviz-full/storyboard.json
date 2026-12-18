@@ -1,0 +1,173 @@
+{
+ "title": "How Engineers Build Inside a River",
+ "beats": [
+  {
+   "id": "hook",
+   "narration": "These workers are standing under a river.",
+   "camera": "inside",
+   "focus": "dasar kering + dinding baja + air/ikan di atas kepala",
+   "action": "pekerja berdiri kering, ikan berenang setinggi kepala di luar dinding",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  },
+  {
+   "id": "stakes",
+   "narration": "But the bridge pier belongs right here.",
+   "camera": "wide",
+   "focus": "titik pilar kosong di tengah arus",
+   "action": "arus sungai melewati titik pilar",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  },
+  {
+   "id": "wall",
+   "narration": "So engineers first build a temporary wall.",
+   "camera": "wide",
+   "focus": "tongkang + crane menurunkan lembar baja pertama",
+   "action": "lembar baja turun ke air",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  },
+  {
+   "id": "drive",
+   "narration": "Steel sheets are driven deep into the riverbed.",
+   "camera": "medium",
+   "focus": "palu getar + lembar baja masuk dasar",
+   "action": "lembar baja tertekan masuk",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  },
+  {
+   "id": "seed",
+   "narration": "Each sheet locks tightly into the next.",
+   "camera": "closeup",
+   "focus": "lembar oranye mengunci ke lembar sebelah",
+   "action": "kunci antar-lembar menutup",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  },
+  {
+   "id": "ring",
+   "narration": "Together, they trap one small piece of river.",
+   "camera": "wide",
+   "focus": "ring baja tertutup mengelilingi petak air",
+   "action": "ring menutup penuh",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  },
+  {
+   "id": "braces",
+   "narration": "Braces stop the river crushing it inward.",
+   "camera": "inside",
+   "focus": "segmen engineering-force-diagram: penampang ring, panah gold tekanan air membesar ke bawah, penopang gold mendorong keluar, p = ρgh",
+   "action": "penopang turun masuk, panah tekanan tumbuh ke bawah, panah putih penopang mendorong dinding keluar",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  },
+  {
+   "id": "pump",
+   "narration": "Then pumps empty only the water inside.",
+   "camera": "medium",
+   "focus": "segmen engineering-force-diagram: level air di dalam ring turun, air luar tetap tinggi, selang pompa membuang keluar",
+   "action": "permukaan air dalam turun bertahap sampai hampir habis, selang pompa kuning membuang ke sungai luar",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  },
+  {
+   "id": "dry",
+   "narration": "Outside stays high. Inside becomes dry land.",
+   "camera": "inside",
+   "focus": "segmen engineering-force-diagram: tanah kering + pilar + pekerja di dalam, Δh beda tinggi air luar vs dalam, rumus p = ρgh",
+   "action": "pekerja muncul di tanah kering, dimensi Δh dan label Dry ground tampil, lalu fade kembali ke dunia 3D",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  },
+  {
+   "id": "dig",
+   "narration": "Now crews can dig and build normally.",
+   "camera": "inside",
+   "focus": "ekskavator kecil menggali dasar kering",
+   "action": "galian berjalan, pekerja jauh dari alat",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  },
+  {
+   "id": "pier",
+   "narration": "The concrete pier rises from the riverbed.",
+   "camera": "medium",
+   "focus": "tulangan + cor beton pilar naik",
+   "action": "pilar tumbuh bertahap",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  },
+  {
+   "id": "seep",
+   "narration": "Small pumps keep removing seeping water.",
+   "camera": "closeup",
+   "focus": "pompa kecil + rembesan di kaki dinding",
+   "action": "pompa membuang rembesan terus",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  },
+  {
+   "id": "remove",
+   "narration": "Once strong, the temporary wall comes out.",
+   "camera": "wide",
+   "focus": "crane mencabut lembar baja, air kembali perlahan",
+   "action": "lembar baja terangkat keluar",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  },
+  {
+   "id": "lesson",
+   "narration": "They borrowed dry land inside the river.",
+   "camera": "wide",
+   "focus": "pilar berdiri di sungai mengalir",
+   "action": "sungai mengalir mengelilingi pilar jadi",
+   "assets": [
+    "kit Faceted kita (pekerja/excavator/tower crane/pilar/tulangan/pompa/pohon via jsDelivr repo bangdogill/faceted-3d-studio-kit)",
+    "geometri sendiri (ring sheet pile/air/ikan/tongkang/palu/panel engineering-viz)"
+   ],
+   "source": "Cofferdam: kurungan lembar baja saling mengunci, dipompa kering, fondasi dibangun di darat kering https://bettesworthconstruction.com/how-cofferdams-keep-water-out-during-bridge-foundation-construction/ ; urutan pancang-penopang-pompa bertahap-gali-cabut https://www.everyeng.com/blog/how-engineers-pump-rivers-dry-to-build-deep-underwater-pillars"
+  }
+ ]
+}
